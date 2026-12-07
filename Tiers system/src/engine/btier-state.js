@@ -453,6 +453,7 @@ function wrapEngine(engine, opts = {}) {
   });
   safe('player talks', () => require('./player-talk').install(engine)); // outside the player extras: it answers its own command
   safe('player bonds', () => require('./player-bonds').install(engine, log));
+  safe('ranked queues', () => require('./ux-ranked').install(engine));
   if (opts.events) safe('custom tournaments', () => require('./ct-engine').install(engine, opts.events, { log })); // outside the Normal-career switch: a world's tournaments run in every new career
   // Career story: the game keeps only the latest season review, so every one is kept in a player career's save
   const nextSeason = engine.startNextSeason;

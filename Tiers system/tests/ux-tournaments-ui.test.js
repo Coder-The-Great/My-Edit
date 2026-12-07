@@ -68,4 +68,15 @@ state.uxClub.shows[0].live = { rounds: [], alive: [{ id: 'a', name: 'Player A' }
 html = page.BIG_LISTS.season.render();
 assert(html.includes('Player A') && html.includes('Player B') && !html.includes('The draw has not been made yet.'), 'current showdown pairing is shown before its result');
 assert(renders > 0);
-console.log('ux-tournaments-ui ok');
+state.season = 3;
+state.seasonHistory = [{ season: 2, endDate: '2026-11-15' }, { season: 1, endDate: '2025-11-15' }];
+state.uxMajors.events.push({ id: 11, name: 'Archived Major', startDate: '2026:04- 01' });
+page.window.hub = { getSeasonHistory: async () => ({ ok: true, record: { events: [], teams: [] } }) };
+choose('season', '2');
+html = page.BIG_LISTS.season.render();
+assert(html.includes('Loading'), 'past season history is requested: ' + html);
+setImmediate(() => {
+  html = page.BIG_LISTS.season.render();
+  assert(html.includes('Archived Major'), 'past season includes tournaments whose dates use the game date format');
+  console.log('ux-tournaments-ui ok');
+});

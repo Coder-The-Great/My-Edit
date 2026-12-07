@@ -7,7 +7,7 @@ const REGIONS = ['eu', 'na', 'sam', 'oce', 'mena', 'apac', 'ssa'];
 const TEAMS_PER_REGION = 32; // teams in the database per region
 const ACTIVE_PER_REGION = 16; // first 16 per region play; the rest are the hidden reserve (see btier-reserve.js)
 const PLAYERS_PER_TEAM = 3;
-const OVR_MIN = 55;
+const OVR_MIN = 50; // the 128-club regions go down to 50
 const OVR_MAX = 68;
 const NAMES = { eu: 'Europe', na: 'North America', sam: 'South America', oce: 'Oceania', mena: 'Middle East & North Africa', apac: 'Asia-Pacific', ssa: 'Sub-Saharan Africa' };
 const DEFAULT_FILE = path.join(__dirname, 'btier-teams.json');
@@ -137,7 +137,13 @@ function loadExtraA(realData, file = EXTRA_FILE) {
 // everything after that is the reserve. A mod club that clashes with the chosen roster year (name, or one of its players) is skipped.
 const U64_FILE = path.join(__dirname, 'u64-teams.json');
 const U64_ACTIVE = 64;
-function loadU64(real, files = [EXTRA_FILE, DEFAULT_FILE, U64_FILE]) {
+// Europe and North America play with 128 clubs: u128-teams.json holds the extra clubs of those two regions
+const U128_FILE = path.join(__dirname, 'u128-teams.json');
+const U64_FILES = [U64_FILE, U128_FILE];
+const BIG_REGIONS = ['eu', 'na'];
+const BIG_ACTIVE = 128;
+const activeOf = (id) => (BIG_REGIONS.includes(id) ? BIG_ACTIVE : U64_ACTIVE);
+function loadU64(real, files = [EXTRA_FILE, DEFAULT_FILE, ...U64_FILES]) {
   const key = (n) => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '') || String(n);
   const names = tierANames(real);
   const players = new Set();
@@ -146,7 +152,7 @@ function loadU64(real, files = [EXTRA_FILE, DEFAULT_FILE, U64_FILE]) {
   const active = [];
   const reserve = [];
   for (const id of REGIONS) {
-    let free = U64_ACTIVE - (((real && real.regions) || []).find((r) => r.id === id) || { teams: [] }).teams.length;
+    let free = activeOf(id) - (((real && real.regions) || []).find((r) => r.id === id) || { teams: [] }).teams.length;
     for (const regions of lists) {
       for (const t of (regions.find((r) => r.id === id) || { teams: [] }).teams) {
         if (nameKeys(t.name).some((k) => names.has(k)) || t.players.some((p) => players.has(key(p.name)))) continue;
@@ -166,4 +172,4 @@ function loadU64(real, files = [EXTRA_FILE, DEFAULT_FILE, U64_FILE]) {
   return { active, reserve };
 }
 
-module.exports = { DEFAULT_FILE, U64_FILE, U64_ACTIVE, loadU64, EXTRA_FILE,loadExtraA, NAMES, REGIONS, TEAMS_PER_REGION, ACTIVE_PER_REGION, PLAYERS_PER_TEAM, OVR_MIN, OVR_MAX, nameKeys, tierANames, loadRaw, flatten, validate, loadTeams };
+module.exports = { DEFAULT_FILE, U64_FILE, U64_ACTIVE, U128_FILE, U64_FILES, BIG_REGIONS, BIG_ACTIVE, activeOf, loadU64, EXTRA_FILE,loadExtraA, NAMES, REGIONS, TEAMS_PER_REGION, ACTIVE_PER_REGION, PLAYERS_PER_TEAM, OVR_MIN, OVR_MAX, nameKeys, tierANames, loadRaw, flatten, validate, loadTeams };

@@ -17,9 +17,9 @@ const isB = (id) => /_b$/.test(String(id));
 function bRegions(file, tierA) {
   const keys = tierA || new Set();
   const out = [];
-  const more = file ? [] : L.loadRaw(L.U64_FILE).regions; // the unified 64-team system's extra clubs (shipped data only)
+  const more = file ? [] : L.U64_FILES.flatMap((f) => L.loadRaw(f).regions); // the unified system's extra clubs (shipped data only)
   for (const r of (L.loadRaw(file).regions || [])) {
-    const teams = (r.teams || []).concat((more.find((x) => x.id === r.id) || { teams: [] }).teams).filter((t) => t && t.name && Array.isArray(t.players) && t.players.length === L.PLAYERS_PER_TEAM && !L.nameKeys(t.name).some((k) => keys.has(k)));
+    const teams = (r.teams || []).concat(more.filter((x) => x.id === r.id).flatMap((x) => x.teams)).filter((t) => t && t.name && Array.isArray(t.players) && t.players.length === L.PLAYERS_PER_TEAM && !L.nameKeys(t.name).some((k) => keys.has(k)));
     if (!teams.length) continue;
     out.push({
       id: r.id + '_b', name: L.NAMES[r.id] + ' B', short: r.id.toUpperCase() + ' B',

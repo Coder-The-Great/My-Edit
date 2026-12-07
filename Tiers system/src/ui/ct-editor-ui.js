@@ -9,10 +9,10 @@
   if (!F || typeof worldEdHtml !== 'function' || typeof wLeftHtml !== 'function' || typeof wRightHtml !== 'function') return;
   window.__ctEditorUI = true;
 
-  const TYPE = { single: 'Single elimination', double: 'Double elimination', groups: 'Round-robin groups', gsl: 'GSL groups', swiss: 'Swiss' };
+  const TYPE = { single: 'Single elimination', double: 'Double elimination', hybrid: 'Hybrid 8-club bracket', groups: 'Round-robin groups', gsl: 'GSL groups', swiss: 'Swiss' };
   const BONUS = [['followers', 'Followers'], ['morale', 'Morale'], ['rating', 'Rating']];
   const SPREAD = { followers: 100, morale: 3, rating: 0.5 }; // what "random" starts with
-  const TYPE_HELP = { single: 'One lost series and a club is out.', double: 'A first loss drops a club to the lower bracket, a second one ends its run.', groups: 'Every club plays everyone in its group; the best of each group go on.',
+  const TYPE_HELP = { single: 'One lost series and a club is out.', double: 'A first loss drops a club to the lower bracket, a second one ends its run.', hybrid: 'Exactly 8 clubs. Seeds 1-4 play the upper quarter-finals and seeds 5-8 lower round 1; upper quarter-final losers drop into the lower quarter-finals against the lower round 1 winners. Semi-finals and the grand final follow.', groups: 'Every club plays everyone in its group; the best of each group go on.',
     gsl: 'Groups of 4 or 8 played as a small double elimination; the top half of each goes on.', swiss: 'Clubs meet others with the same record until they reach the specified wins or losses. The best-ranked clubs advance.' };
   const AWARD_HELP = { mvp: 'The best player across the tournament, from its playoff clubs.', finalsMvp: 'The best player of the last match.', scorer: 'Most goals.', assists: 'Most assists.', saves: 'Most saves.', young: 'The best player aged 19 or younger.', underdog: 'The club that finishes furthest above its seed (a club award).', custom: 'Your own name, given for the most of one statistic.' };
   const ORGLESS = { any: 'Allowed', none: 'Not allowed', only: 'Only them' };
@@ -216,7 +216,7 @@
       ids.push(add(make(name.slice(0, 30) + ' · Stop ' + (i + 1), wiz.clubs, start, end, prizes(wiz.clubs, 10000))).id);
       from = addDays(end, 30);
     }
-    const [start, end] = freeDates(from, 3), places = Math.min(wiz.finals, 64);
+    const [start, end] = freeDates(from, 3), places = Math.min(wiz.finals, 128);
     const finals = add(make(name.slice(0, 30) + ' · Finals', places, start, end, prizes(places, 30000)));
     finals.circuit = { from: ids, places };
     pick = finals.id; wiz = null;
@@ -305,7 +305,7 @@
     const p = 'stages.' + i + '.', n = clubsInto(t, i), last = i === t.stages.length - 1, bo = [1, 3, 5, 7].map((v) => [v, 'Best of ' + v]);
     const on = F.advances(s, n).filter((a) => a > 1);
     let extra = '';
-    if (s.type === 'single' || s.type === 'double') extra = field(last ? 'Final' : 'Last round', select(p + 'finalBestOf', s.finalBestOf || s.bestOf, bo));
+    if (s.type === 'single' || s.type === 'double' || s.type === 'hybrid') extra = field(last ? 'Final' : 'Last round', select(p + 'finalBestOf', s.finalBestOf || s.bestOf, bo));
     if (s.type === 'groups') extra = field('Groups', num(p + 'groups', s.groups || 1, 1, 16));
     if (s.type === 'gsl') extra = field('Clubs per group', select(p + 'groupSize', s.groupSize || 4, [[4, '4'], [8, '8']]));
     if (s.type === 'swiss') extra = field('Swiss brackets', num(p + 'groups', s.groups || 1, 1, 16)) + field('Wins or losses to finish', select(p + 'wins', s.wins || 3, [[2, '2'], [3, '3'], [4, '4']]));
@@ -327,7 +327,7 @@
   function meterHtml(t) {
     const sum = (rows) => rows.reduce((a, r) => a + r.places, 0);
     const groups = [['sec', 'Secured', (t.mine ? 1 : 0) + (t.invited || []).length + t.defending + sum(t.official)], ['qual', 'Qualifying', sum(t.qualify) + (t.circuit ? t.circuit.places : 0) + sum(t.ranking)], ['fil', 'Filling the field', t.regions.reduce((a, r) => a + r.count, 0) + t.wildcards]];
-    const cells = groups.flatMap(([cls, , n]) => Array(Math.min(n, 64)).fill(cls)).slice(0, t.teams);
+    const cells = groups.flatMap(([cls, , n]) => Array(Math.min(n, 128)).fill(cls)).slice(0, t.teams);
     while (cells.length < t.teams) cells.push('');
     const used = F.promised(t);
     return '<div class="tn-meter"><div class="tn-meter-h"><span>Places set by rules</span><b' + (used > t.teams ? ' class="over"' : '') + '>' + used + ' of ' + t.teams + '</b></div><div class="tn-segs" aria-hidden="true">' + cells.map((c) => '<i' + (c ? ' class="' + c + '"' : '') + '></i>').join('') + '</div><div class="tn-legend">' +
@@ -335,7 +335,7 @@
   }
 
   const rule = (k, i, fields) => '<div class="tn-box"><div class="tn-fields">' + fields + button('rule-del', 'Remove', ' data-k="' + k + '" data-i="' + i + '"', 'danger') + '</div></div>';
-  const places = (path, v, label = 'Places') => field(label, num(path, v, 1, 64), 'tn-narrow');
+  const places = (path, v, label = 'Places') => field(label, num(path, v, 1, 128), 'tn-narrow');
   const others = (t) => list().filter((o) => o !== t).map((o) => [o.id, o.name || o.id]);
 
   function securedHtml(t) {
@@ -346,7 +346,7 @@
     return '<label class="tn-opt"><input type="checkbox" data-tnf="mine"' + (t.mine ? ' checked' : '') + '><span><b>My club always plays</b>' + desc('Yours is in, whatever its results, unless it is excluded.') + '</span></label>' +
       '<div class="tn-box"><b>Invited clubs</b>' + desc('Invitations come after your club and before other rules. If a club is unavailable, its place is filled by another club. Remove an exclusion before inviting that club.') + invitations +
       (available.length ? '<div class="tn-fields">' + field('Choose a club', select('inviteChoice', choice, available), 'tn-grow') + button('invite-add', '+ Invite club', invited.length >= F.MAX.teams ? ' disabled' : '') + '</div>' : desc('No more clubs available.')) + '</div>' +
-      '<label class="tn-opt">' + num('defending', t.defending, 0, 64, 'Defending: top of last edition', null, t.repeat ? '' : ' disabled') + '<span><b>Defending: top of last edition</b>' + desc('The best clubs of this tournament’s last edition come back (yearly tournaments).') + '</span></label>' +
+      '<label class="tn-opt">' + num('defending', t.defending, 0, 128, 'Defending: top of last edition', null, t.repeat ? '' : ' disabled') + '<span><b>Defending: top of last edition</b>' + desc('The best clubs of this tournament’s last edition come back (yearly tournaments).') + '</span></label>' +
       official + '<div class="tn-inline">' + button('official-add', '+ Official winners') + desc('Clubs that won an Open, a Major or Worlds in the 12 months before.') + '</div>';
   }
 
@@ -354,7 +354,7 @@
     const from = others(t);
     const qualify = t.qualify.map((q, i) => rule('qualify', i, field('Best placed of', select('qualify.' + i + '.from', q.from, from.length ? from : [[q.from, q.from]]), 'tn-grow') + places('qualify.' + i + '.places', q.places))).join('');
     const circuit = t.circuit ? '<div class="tn-box blue"><div class="tn-box-h"><div><b>Circuit · best on points</b>' + desc('Points from these tournaments add up; the clubs with the most get in. Shown in Standings → Circuit.') + '</div>' + button('circuit-del', 'Remove', '', 'danger') + '</div><div class="tn-checks">' +
-      (from.map(([id, name]) => '<label class="tn-check"><input type="checkbox" data-tnf="circuitfrom.' + esc(id) + '"' + (t.circuit.from.includes(id) ? ' checked' : '') + '>' + esc(name) + '</label>').join('') || desc('Make the tournaments that count first.')) + '</div><div class="tn-inline">' + field('Places', num('circuit.places', t.circuit.places, 1, 64)) + desc('Open a ticked tournament to see or change what its places are worth.') + '</div></div>' : '';
+      (from.map(([id, name]) => '<label class="tn-check"><input type="checkbox" data-tnf="circuitfrom.' + esc(id) + '"' + (t.circuit.from.includes(id) ? ' checked' : '') + '>' + esc(name) + '</label>').join('') || desc('Make the tournaments that count first.')) + '</div><div class="tn-inline">' + field('Places', num('circuit.places', t.circuit.places, 1, 128)) + desc('Open a ticked tournament to see or change what its places are worth.') + '</div></div>' : '';
     const ranking = t.ranking.map((r, i) => rule('ranking', i, field('Most season points', select('ranking.' + i + '.region', r.region, anywhere()), 'tn-grow') + places('ranking.' + i + '.places', r.places))).join('');
     const lonely = from.length ? '' : ' disabled title="Needs a second tournament"';
     return qualify + circuit + ranking + '<div class="tn-adds">' + adder('qualify-add', '+ Qualifier', 'The best placed clubs of one earlier tournament.', lonely) + (t.circuit ? '' : adder('circuit-add', '+ Circuit', 'Points from several tournaments add up; the clubs with the most get in.', lonely)) + adder('ranking-add', '+ Season ranking', 'The most official season points when the field is drawn.') + '</div>';
@@ -369,10 +369,10 @@
     const conditional = (t.resultExclusions || []).map((r, i) => {
       const sourceOptions = sources.some(([id]) => id === r.from) ? sources : [[r.from, r.from || 'Choose a tournament']].concat(sources);
       const legacy = 'club' in r ? '<div>' + desc('Older rule: only ' + (clubName(r.club) || 'an unspecified club') + '.') + button('result-exclude-all', 'Apply to all clubs', ' data-i="' + i + '"') + '</div>' : '';
-      return rule('resultExclusions', i, legacy + field('Exclude the top', num('resultExclusions.' + i + '.upTo', r.upTo, 1, 64)) + field('In this tournament', select('resultExclusions.' + i + '.from', r.from, sourceOptions), 'tn-grow'));
+      return rule('resultExclusions', i, legacy + field('Exclude the top', num('resultExclusions.' + i + '.upTo', r.upTo, 1, 128)) + field('In this tournament', select('resultExclusions.' + i + '.from', r.from, sourceOptions), 'tn-grow'));
     }).join('');
     return region + '<div class="tn-adds">' + adder('region-add', '+ Region', 'Its strongest clubs, by rating.') + adder('region-auto', '+ Share by region strength', 'Splits the places left: Europe and North America most, then MENA, then the rest.') + '</div><div class="tn-three">' +
-      field('Wildcards', num('wildcards', t.wildcards, 0, 64), '', 'Clubs drawn at random.') + field('Leave out strongest', num('limits.skipTop', t.limits.skipTop, 0, 64), '', 'The world’s strongest clubs, this many, get no free place.') + field('Orgless clubs', select('limits.orgless', t.limits.orgless, Object.entries(ORGLESS)), '', 'Clubs without an organisation.') + '</div><div class="tn-note">Both limits apply to season ranking, region, wildcard and free places — not to places a club has earned.</div>' +
+      field('Wildcards', num('wildcards', t.wildcards, 0, 128), '', 'Clubs drawn at random.') + field('Leave out strongest', num('limits.skipTop', t.limits.skipTop, 0, 128), '', 'The world’s strongest clubs, this many, get no free place.') + field('Orgless clubs', select('limits.orgless', t.limits.orgless, Object.entries(ORGLESS)), '', 'Clubs without an organisation.') + '</div><div class="tn-note">Both limits apply to season ranking, region, wildcard and free places — not to places a club has earned.</div>' +
       '<div class="tn-box"><b>Excluded clubs</b>' + desc('These clubs cannot enter by any rule, even if they qualify or are your club. Remove an invitation before excluding that club.') + exclusions +
       (available.length ? '<div class="tn-fields">' + field('Choose a club', select('excludeChoice', choice, available), 'tn-grow') + button('exclude-add', '+ Exclude club', excluded.length >= F.MAX.excluded ? ' disabled' : '') + '</div>' : desc('No more clubs available.')) + '</div>' +
       '<div class="tn-box"><b>Exclude by previous result</b>' + desc('Exclude every club that finished in the top places of the latest completed edition of an earlier custom tournament. Clubs with no result remain eligible. This overrides invitations and your club’s secured place.') +
@@ -407,13 +407,13 @@
   function prizesHtml(t) {
     const rows = bandsOf(t).map(([r, places]) => {
       const i = t.rewards.indexOf(r), p = 'rewards.' + i + '.';
-      return '<div class="tn-band"><div class="tn-tr"><div class="tn-upto">' + num(p + 'upTo', r.upTo, 1, 64, 'Up to place') + '<small class="tn-desc">' + places + '</small></div>' + money(p + 'prize', r.prize, F.CAPS.prize, 'Prize per club, ' + places) + num(p + 'points', r.points, 0, F.CAPS.points, 'Season points, ' + places) + num(p + 'cpoints', r.cpoints, 0, F.CAPS.cpoints, 'Circuit points, ' + places) +
+      return '<div class="tn-band"><div class="tn-tr"><div class="tn-upto">' + num(p + 'upTo', r.upTo, 1, 128, 'Up to place') + '<small class="tn-desc">' + places + '</small></div>' + money(p + 'prize', r.prize, F.CAPS.prize, 'Prize per club, ' + places) + num(p + 'points', r.points, 0, F.CAPS.points, 'Season points, ' + places) + num(p + 'cpoints', r.cpoints, 0, F.CAPS.cpoints, 'Circuit points, ' + places) +
         button('reward-del', '×', ' data-i="' + i + '" aria-label="Remove places ' + places + '"', 'icon') + '</div>' + bonuses(p, r) + '</div>';
     }).join('');
-    const paid = [1, 2, 4, 8, 16, 32].filter((n) => n < t.teams).concat(t.teams);
+    const paid = [1, 2, 4, 8, 16, 32, 64].filter((n) => n < t.teams).concat(t.teams);
     const out = F.payout(t.rewards, t.teams), pool = poolOf(t);
     return '<section class="tn-card"><h2>Prizes &amp; bonuses <em>per club</em></h2>' + sub('Money is the career’s dollars.') + circuitHtml(t) +
-      '<div class="tn-fields tn-money">' + field('Prize pool', money('pool', pool, F.CAPS.prize * 64), 'tn-grow') + field('Shared', select('fill.style', fill.style, [['heavy', 'Winner takes most'], ['balanced', 'Balanced'], ['flat', 'Flat']])) + field('Places paid', select('fill.paid', paid.includes(fill.paid) ? fill.paid : paid[paid.length - 1], paid.map((n) => [n, 'Top ' + n]))) + button('auto-fill', 'Auto-fill places', '', 'primary') + '</div>' +
+      '<div class="tn-fields tn-money">' + field('Prize pool', money('pool', pool, F.CAPS.prize * 128), 'tn-grow') + field('Shared', select('fill.style', fill.style, [['heavy', 'Winner takes most'], ['balanced', 'Balanced'], ['flat', 'Flat']])) + field('Places paid', select('fill.paid', paid.includes(fill.paid) ? fill.paid : paid[paid.length - 1], paid.map((n) => [n, 'Top ' + n]))) + button('auto-fill', 'Auto-fill places', '', 'primary') + '</div>' +
       sub('Auto-fill builds the places from the pool (an empty pool becomes 10,000 per club) and keeps bonuses where the last place matches.') +
       '<div class="tn-table"><div class="tn-tr tn-th"><span>Up to place</span><span>Prize per club</span><span>Season pts</span><span>Circuit pts</span><span></span></div>' + rows +
       '<div class="tn-tfoot">' + button('reward-add', '+ Add places', t.rewards.length >= F.MAX.rewards ? ' disabled' : '') + '<span' + (out !== pool ? ' class="off"' : '') + '>Paid out <b>' + thousands(out) + '</b> of ' + thousands(pool) + '</span></div></div>' +
@@ -433,12 +433,15 @@
   }
 
   function wizardHtml() {
+    const maxStops = Math.min(8, F.MAX.tournaments - list().length - 1);
     return '<div class="tn-ui"><section class="tn-card"><h2>New circuit</h2>' + sub('Makes yearly stop tournaments on free dates and a Finals for the clubs with the most circuit points. Change anything in them afterwards.') +
-      '<div class="tn-fields">' + field('Circuit name', words('wiz.name', wiz.name, 30), 'tn-grow') + field('Stops', num('wiz.stops', wiz.stops, 2, 8), 'tn-narrow') + field('Clubs per stop', num('wiz.clubs', wiz.clubs, 4, 64)) + field('Clubs in the Finals', num('wiz.finals', wiz.finals, 2, 64)) + '</div><div class="tn-inline">' + button('wiz-create', 'Create circuit', '', 'primary') + button('wiz-cancel', 'Cancel') + '</div></section></div>';
+      (maxStops < 8 ? desc('Up to ' + maxStops + ' stops fit in this world, plus the Finals.') : '') +
+      '<div class="tn-fields">' + field('Circuit name', words('wiz.name', wiz.name, 30), 'tn-grow') + field('Stops', num('wiz.stops', wiz.stops, 2, maxStops), 'tn-narrow') + field('Clubs per stop', num('wiz.clubs', wiz.clubs, 4, 128)) + field('Clubs in the Finals', num('wiz.finals', wiz.finals, 2, 128)) + '</div><div class="tn-inline">' + button('wiz-create', 'Create circuit', '', 'primary') + button('wiz-cancel', 'Cancel') + '</div></section></div>';
   }
 
   const colourField = (path, value) => field('Calendar colour', '<input type="color" data-tnf="' + path + '" value="' + esc(value) + '" aria-label="Calendar colour">');
   const basicsHtml = (t) => field('Tournament name', words('name', t.name, F.MAX.name, 'tn-big'), 'tn-grow') + field('Clubs', num('teams', t.teams, 2, F.MAX.teams, null, null, ' style="font-size:1.35em;height:2.4em"'), 'tn-clubs') +
+    field('Match format', select('format', t.format || '3v3', [['3v3', '3v3'], ['2v2', '2v2'], ['1v1', '1v1']])) +
     colourField('colour', F.colour(t.colour) || '#4cc3ff') +
     '<label class="tn-toggle"><input type="checkbox" data-tnf="repeat"' + (t.repeat ? ' checked' : '') + '>Every year</label>';
   const REPEAT_HELP = 'Every year: the tournament comes back on the same dates each season. Otherwise it is played once.';
@@ -483,7 +486,7 @@
     ['Basics', (t) => card('Basics', REPEAT_HELP, '<div class="tn-headrow">' + basicsHtml(t) + '</div>'),
       (t) => [['Name', t.name || 'No name'], ['Clubs', t.teams], ['Played', t.repeat ? 'Every year' : 'Once']]],
     ['Stages & dates', stagesHtml,
-      (t) => t.stages.map((s, i) => ['Stage ' + (i + 1), joined([TYPE[s.type], 'Best of ' + s.bestOf, (s.type === 'single' || s.type === 'double') && 'last round best of ' + (s.finalBestOf || s.bestOf),
+      (t) => t.stages.map((s, i) => ['Stage ' + (i + 1), joined([TYPE[s.type], 'Best of ' + s.bestOf, (s.type === 'single' || s.type === 'double' || s.type === 'hybrid') && 'last round best of ' + (s.finalBestOf || s.bestOf),
         s.type === 'groups' && 'groups: ' + (s.groups || 1), s.type === 'gsl' && 'clubs per group: ' + (s.groupSize || 4), s.type === 'swiss' && 'brackets: ' + (s.groups || 1) + ', wins or losses to finish: ' + (s.wins || 3),
         clubsInto(t, i) + ' clubs → ' + (i === t.stages.length - 1 ? 'champion' : s.advance + ' go on'), day(s.start) + ' – ' + day(s.end),
         (s.roundBestOf || []).map((v, r) => v && ((F.roundLabels(s, clubsInto(t, i), window.__ctGslRounds)[r] || 'Round ' + (r + 1) + ' (not used)') + ': best of ' + v)).filter(Boolean).join(', ')])])],
@@ -596,7 +599,13 @@
       wEd.world.baseTournamentColours = { ...F.cleanBaseColours(wEd.world.baseTournamentColours), [basePick]: F.colour(el.value) };
       changed(); return;
     }
-    if (path.startsWith('wiz.')) { if (wiz) wiz[path.slice(4)] = Number(el.value); return; }
+    if (path.startsWith('wiz.')) {
+      if (wiz) {
+        wiz[path.slice(4)] = path === 'wiz.stops' ? Math.min(Number(el.value), F.MAX.tournaments - list().length - 1) : Number(el.value);
+        if (path === 'wiz.stops') el.value = String(wiz.stops);
+      }
+      return;
+    }
     if (path.startsWith('fill.')) { set({ fill }, path, el); return; }
     const t = current(); if (!t) return;
     set(t, path, el);
@@ -614,7 +623,7 @@
     if (a === 'tab') { wTab = 'tournaments'; wPick = null; cal = null; wiz = null; basePick = null; render(); return; }
     if (a === 'notes') { openNotes = !openNotes; return; }
     if (a !== 'delete' && a !== 'g-cancel' && a !== 'base-delete') armed = null;
-    if (a === 'new') { const n = blank(); wEd.world.tournaments = list().concat(n); pick = n.id; basePick = null; cal = null; wiz = null; changed(); return; }
+    if (a === 'new') { if (list().length >= F.MAX.tournaments) return; const n = blank(); wEd.world.tournaments = list().concat(n); pick = n.id; basePick = null; cal = null; wiz = null; changed(); return; }
     if (a === 'pick') { pick = el.dataset.id; basePick = null; cal = null; wiz = null; redraw(); return; }
     if (a === 'base-pick') { basePick = el.dataset.id; pick = null; cal = null; wiz = null; redraw(); return; }
     if (a === 'base-colour-reset' && basePick) { const colours = F.cleanBaseColours(wEd.world.baseTournamentColours); delete colours[basePick]; wEd.world.baseTournamentColours = colours; changed(); return; }
@@ -638,10 +647,10 @@
       setBaseDisabled(id, true);
       armed = null; pick = null; basePick = id; changed(); return;
     }
-    if (a === 'wiz') { wiz = { name: 'My circuit', stops: 2, clubs: 16, finals: 8 }; basePick = null; cal = null; redraw(); return; }
+    if (a === 'wiz') { if (list().length > F.MAX.tournaments - 3) return; wiz = { name: 'My circuit', stops: 2, clubs: 16, finals: 8 }; basePick = null; cal = null; redraw(); return; }
     if (a === 'wiz-cancel') { wiz = null; redraw(); return; }
     if (a === 'wiz-create') { if (wiz) { createCircuit(); basePick = null; changed(); } return; }
-    if (a === 'guide') { const n = blank(); wEd.world.tournaments = list().concat(n); pick = n.id; basePick = null; guide = { id: n.id, step: 0, reached: 0, open: {} }; cal = null; wiz = null; changed(); return; }
+    if (a === 'guide') { if (list().length >= F.MAX.tournaments) return; const n = blank(); wEd.world.tournaments = list().concat(n); pick = n.id; basePick = null; guide = { id: n.id, step: 0, reached: 0, open: {} }; cal = null; wiz = null; changed(); return; }
     if (!t) return;
     if (a === 'g-step') {
       Object.assign(guide, { step: i, reached: Math.max(guide.reached, i), open: {} }); cal = null; redraw();
@@ -692,7 +701,7 @@
       const paid = fill.paid >= t.teams ? t.teams : fill.paid, total = poolOf(t) || t.teams * 10000;
       t.rewards = F.autoPrizes(t, total, fill.style, paid);
       pools[t.id] = total;
-    } else if (a === 'reward-add') t.rewards.push(band(Math.min(64, Math.max(0, ...t.rewards.map((r) => r.upTo)) * 2 || 1), 0));
+    } else if (a === 'reward-add') t.rewards.push(band(Math.min(128, Math.max(0, ...t.rewards.map((r) => r.upTo)) * 2 || 1), 0));
     else if (a === 'reward-del') t.rewards.splice(i, 1);
     else if (a === 'award-add') {
       const free = Object.keys(F.AWARDS).filter((k) => k === 'custom' || !t.awards.some((x) => x.type === k)), type = free.includes(addType) ? addType : free[0];

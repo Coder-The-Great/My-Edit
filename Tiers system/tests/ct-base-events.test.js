@@ -89,4 +89,20 @@ emptyCalendar.customTournaments.events[0].status = 'done';
 assert.strictEqual(calendarEngine.seasonComplete(emptyCalendar), true, 'the season can finish when its tournaments finish');
 emptyCalendar.events = [{ kind: 'open', stage: 'pending' }];
 assert.deepStrictEqual(calendarEngine.transferWindow(emptyCalendar), ['open'], 'a nonempty official calendar is unchanged');
+{
+  const defs = Array.from({ length: 200 }, (_, i) => {
+    const t = replacement('t' + (i + 1), 'open:1:1');
+    delete t.replaces;
+    return t;
+  });
+  const checked = rules.checkWorld({ name: 'Large world', tournaments: defs });
+  assert.deepStrictEqual(checked.errors, []);
+  assert.strictEqual(checked.world.tournaments.length, 200);
+  const imported = rules.checkWorld(JSON.parse(JSON.stringify(checked.world)));
+  const playable = rules.applyWorld({}, imported.world);
+  assert.strictEqual(playable.customTournaments.length, 200, 'all 200 events survive world save and apply');
+  const large = engine.generateLeague({ real: playable });
+  assert.strictEqual(large.customTournaments.events.length, 200, 'all 200 events are planned in a career');
+  assert(F.cleanTournaments(defs.concat(defs[0])).errors.some((m) => /at most 200/.test(m)), 'over-limit imports report the limit');
+}
 console.log('ct-base-events ok');

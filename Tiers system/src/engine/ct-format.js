@@ -2,7 +2,7 @@
 // Custom tournaments: the definition stored in a World-editor world (world.tournaments), its validation, and keeping it through the game's
 // own checkWorld / applyWorld (so the game's world export and import carry it). No requires: the editor page can load this file too.
 //
-// { id: 't1', name, teams: 2..64, repeat: bool,
+// { id: 't1', name, teams: 2..128, repeat: bool,
 //   Who plays, in this order (a club is taken once); places still free go to the strongest clubs the limits allow:
 //   mine: bool                                the user's club always plays
 //   invited: ['original club name']            named clubs, before the other entry rules
@@ -20,8 +20,8 @@
 //   rewards: [{ upTo, prize, points, cpoints, followers, morale, rating }]   per club, by final placement
 //   awards: [{ type, name, stat, prize, followers, morale, rating }] }
 // followers / morale / rating are an amount: 300, { pct: 5 } (of what they have now) or { v: 300, spread: 200 } (random 100..500).
-const TYPES = ['single', 'double', 'groups', 'gsl', 'swiss'];
-const MAX = { tournaments: 30, stages: 8, rewards: 16, rules: 12, awards: 12, teams: 64, excluded: 1024, groupTeams: 20, rounds: 64, days: 60, name: 40 };
+const TYPES = ['single', 'double', 'hybrid', 'groups', 'gsl', 'swiss'];
+const MAX = { tournaments: 200, stages: 8, rewards: 16, rules: 12, awards: 12, teams: 128, excluded: 1024, groupTeams: 20, rounds: 64, days: 60, name: 40 };
 const CAPS = { prize: 1e9, points: 5000, cpoints: 1000, followers: 1e7, morale: 50, rating: 3 };
 const PCT = { followers: 100, morale: 100, rating: 10 }; // highest percentage of each
 const AWARDS = { mvp: 'Tournament MVP', finalsMvp: 'Finals MVP', scorer: 'Top scorer', assists: 'Most assists', saves: 'Most saves', young: 'Best young player', underdog: 'Underdog club', custom: 'Your own award' };
@@ -29,7 +29,7 @@ const STATS = { goals: 'Goals', assists: 'Assists', saves: 'Saves', shots: 'Shot
 const OFFICIAL = { open: 'Opens', major: 'Majors', worlds: 'World Championship' };
 const BASE_EVENTS = ['open:1:1', 'open:1:2', 'open:1:3', 'major:1:1', 'open:2:4', 'open:2:5', 'open:2:6', 'major:2:2', 'lcq:2:1', 'worlds:2:1'];
 // circuit points by place for a tournament that sets none of its own: clubs that went out together get the same
-const CIRCUIT = [[1, 25], [2, 18], [4, 12], [8, 6], [16, 2], [64, 1]];
+const CIRCUIT = [[1, 25], [2, 18], [4, 12], [8, 6], [16, 2], [128, 1]];
 const circuitPoints = (place) => CIRCUIT.find((b) => place <= b[0])[1];
 function baseEventKey(value) {
   const key = typeof value === 'string' ? value : value && [value.kind, value.split, value.index].join(':');
@@ -85,8 +85,9 @@ const bracketSize = (n) => { let s = 2; while (s < n) s *= 2; return s; };
 // How many clubs can go on from a stage of `n` clubs. 1 = the stage can be the last one (it crowns the champion).
 function advances(stage, n) {
   const t = stage.type;
-  if (t === 'single') return n < 2 ? [] : [1, 2, 4, 8, 16, 32].filter((a) => a < n && a <= bracketSize(n) / 2);
-  if (t === 'double') return n < 3 ? [] : [1, 2, 4, 8, 16, 32].filter((a) => a < n && a <= bracketSize(n) / 2);
+  if (t === 'single') return n < 2 ? [] : [1, 2, 4, 8, 16, 32, 64].filter((a) => a < n && a <= bracketSize(n) / 2);
+  if (t === 'double') return n < 3 ? [] : [1, 2, 4, 8, 16, 32, 64].filter((a) => a < n && a <= bracketSize(n) / 2);
+  if (t === 'hybrid') return n === 8 ? [1] : [];
   if (t === 'gsl') { const g = stage.groupSize === 8 ? 8 : 4; return n >= g && n % g === 0 ? [n / 2] : []; }
   if (t === 'swiss') {
     const g = stage.groups || 1;
@@ -117,6 +118,7 @@ function roundLabels(stage, n, gslRounds) {
     if (!Number.isInteger(count) || count < 1 || count > MAX.rounds) return [];
     numbered('Round', count);
   }
+  if (stage.type === 'hybrid') labels.push('Upper quarter-finals and lower round 1', 'Lower quarter-finals', 'Semi-finals', 'Grand final');
   if (stage.type === 'single' || stage.type === 'double') {
     const advance = stage.advance, size = bracketSize(n);
     if (!advances(stage, n).includes(advance)) return [];
@@ -167,7 +169,7 @@ function payout(rewards, teams) {
 // Bands 1, 2, 3-4, 5-8 ... up to place `paid` that share exactly `total`; other bonuses of a band with the same last place are kept.
 function autoPrizes(t, total, style, paid) {
   const weight = STYLES[style] || STYLES.balanced, last = Math.max(1, Math.min(paid, t.teams));
-  const edges = [1, 2, 4, 8, 16, 32].filter((u) => u < last).concat(last);
+  const edges = [1, 2, 4, 8, 16, 32, 64].filter((u) => u < last).concat(last);
   const sum = edges.reduce((a, u, i) => a + (u - (edges[i - 1] || 0)) * weight[i], 0);
   const rows = edges.map((upTo, i) => ({ points: 0, cpoints: 0, followers: 0, morale: 0, rating: 0, ...t.rewards.find((r) => r.upTo === upTo), upTo, prize: Math.floor((total * weight[i]) / sum / 50) * 50 }));
   rows[0].prize += total - payout(rows, t.teams);
@@ -200,6 +202,7 @@ const clubNames = (value, limit) => [...new Set((Array.isArray(value) ? value : 
 function cleanOne(raw, i) {
   const t = {
     id: /^t\d{1,4}$/.test(raw.id) ? raw.id : 't' + (i + 1), name: text(raw.name), teams: int(raw.teams, 2, MAX.teams, 8), repeat: !!raw.repeat, replaces: baseEventKey(raw.replaces),
+    format: raw.format == null ? '3v3' : raw.format,
     mine: !!raw.mine, invited: clubNames(raw.invited, MAX.teams), excluded: clubNames(raw.excluded, MAX.excluded), defending: raw.repeat ? int(raw.defending, 0, MAX.teams, 0) : 0,
     resultExclusions: list(raw.resultExclusions, MAX.rules).map((r) => ({ ...('club' in r ? { club: clubNames([r.club], 1)[0] || '' } : {}), from: /^t\d{1,4}$/.test(r.from) ? r.from : '', upTo: int(r.upTo, 1, MAX.teams, 1) })),
     qualify: list(raw.qualify, MAX.rules).filter((q) => /^t\d{1,4}$/.test(q.from)).map((q) => ({ from: q.from, places: int(q.places, 1, MAX.teams, 1) })),
@@ -216,7 +219,7 @@ function cleanOne(raw, i) {
         while (rounds.length && rounds[rounds.length - 1] == null) rounds.pop();
         if (rounds.length) o.roundBestOf = rounds;
       }
-      if (o.type === 'single' || o.type === 'double') o.finalBestOf = [1, 3, 5, 7].includes(Number(s.finalBestOf)) ? Number(s.finalBestOf) : o.bestOf;
+      if (o.type === 'single' || o.type === 'double' || o.type === 'hybrid') o.finalBestOf = [1, 3, 5, 7].includes(Number(s.finalBestOf)) ? Number(s.finalBestOf) : o.bestOf;
       if (o.type === 'groups') o.groups = int(s.groups, 1, 16, 1);
       if (o.type === 'gsl') o.groupSize = Number(s.groupSize) === 8 ? 8 : 4;
       if (o.type === 'swiss') { o.wins = int(s.wins, 2, 4, 3); o.groups = int(s.groups, 1, 16, 1); }
@@ -240,6 +243,7 @@ function cleanOne(raw, i) {
 function problems(t, all) {
   const out = [], say = (m) => out.push((t.name || t.id) + ': ' + m);
   if (!t.name) say('give the tournament a name.');
+  if (!['3v3', '2v2', '1v1'].includes(t.format)) say('choose 3v3, 2v2 or 1v1.');
   if (t.invited.length > t.teams) say('there are more invited clubs than places.');
   if (t.invited.some((name) => t.excluded.includes(name))) say('a club cannot be both invited and excluded; remove it from one list.');
   if (t.resultExclusions.some((r) => 'club' in r && !r.club)) say('choose a club or apply the result-based exclusion to all clubs.');
@@ -282,7 +286,7 @@ function cleanTournaments(raw) {
     while (seen.has(t.id)) t.id = 't' + (Number(t.id.slice(1)) % 9999 + 1);
     seen.add(t.id); tournaments.push(t);
   });
-  const errors = [], valid = [];
+  const errors = Array.isArray(raw) && raw.length > MAX.tournaments ? ['A world can have at most ' + MAX.tournaments + ' tournaments.'] : [], valid = [];
   for (const t of tournaments) { const p = problems(t, tournaments); if (p.length) errors.push(...p); else valid.push(t); }
   return { tournaments, errors, valid };
 }

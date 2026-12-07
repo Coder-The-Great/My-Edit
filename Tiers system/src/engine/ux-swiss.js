@@ -15,6 +15,8 @@
 // There the 16 clubs out in the Swiss (17th-32nd) also earn 1 point and 75% of the 16th-place prize once the Open is over (the game pays 1st-16th only).
 const DAYS = 2; // the Swiss stage lasts the 2 days before the Open (3 rounds on the first, 2 on the second)
 const PLAYIN = 64;
+const PLAYIN_BIG = 128; // a region of 128 clubs plays two Play-In stages in a row: 128 to 64, then 64 to 32
+const playInSize = (n) => (n >= PLAYIN_BIG ? PLAYIN_BIG : PLAYIN);
 const EXIT_POINTS = 1, EXIT_PRIZE = 0.75; // 17th-32nd: points, and the share of the 16th-place prize
 const ROUNDS = 5, WINS = 3, GROUP = 16, QUALIFY = 16; // GROUP = clubs per Swiss group, QUALIFY = clubs that reach the Open
 const addDays = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
@@ -142,13 +144,15 @@ function install(engine, opts = {}) {
         const name = ((s.regions || []).find((r) => r.id === region) || {}).short || region.toUpperCase();
         const event = (label, from, to, days) => ({ id: s.nextId++, kind: 'swiss', uxKind: 'swiss', uxEv: true, swiss: true, name: name + ' ' + open.name + ' ' + label, season: s.season, region, openId: open.id,
           startDate: from, endDate: to, days, bestOf: open.groupBestOf || 5, stage: 'pending', field: [], groups: [], slots: [], standings: [], championId: null, sw: [], qualified: [] });
-        // the Play-In takes the days before the Swiss; without room for it the Swiss takes the top 32 of the ranking
-        let from = addDays(start, -DAYS);
+        // the Play-In takes the days before the Swiss (twice as long with 128 clubs); without room for it the Swiss takes the top 32 of the ranking
+        const big = tierA(s, region).length >= PLAYIN_BIG;
+        let from = addDays(start, -DAYS * (big ? 2 : 1));
         if (prevEnd && prevEnd >= from) from = addDays(prevEnd, 1);
         if (from < s.currentDate) from = s.currentDate;
         if (tierA(s, region).length >= PLAYIN && from < start) { // only unified careers have 64 clubs (this also runs during generation, before state.u64 is set)
-          const to = addDays(start, -1);
-          maj(s).events.push({ ...event('Play-In', from, to, [from, from, to]), playin: true });
+          const to = addDays(start, -1), span = daysBetween(from, to) + 1;
+          const days = big ? Array.from({ length: 6 }, (_, r) => addDays(from, Math.min(span - 1, Math.floor((r * span) / 6)))) : [from, from, to];
+          maj(s).events.push({ ...event('Play-In', from, to, days), playin: true });
         }
         maj(s).events.push(event('Swiss', start, end, Array.from({ length: ROUNDS }, (_, r) => addDays(start, Math.min(n - 1, Math.floor(r / 3))))));
       }
@@ -185,13 +189,16 @@ function install(engine, opts = {}) {
   function settle(s, e, rand) {
     if (e.stage === 'pending') begin(s, e);
     e.live = false;
-    for (const x of e.sw) {
-      if (x.pend) {
-        const fx = engine.fixtureById(s, x.pend.id); let w = fx && fx.played ? winnerOfFx(s, x.pend.id) : null;
-        if (w == null) { if (fx) s.fixtures = s.fixtures.filter((q) => q.id !== fx.id); w = playOut(s, e, x.pend.a, x.pend.b, rand); }
-        closeRound(s, e, x, w, rand);
+    for (let pass = 0; pass < 2; pass++) {
+      for (const x of e.sw.slice()) {
+        if (x.pend) {
+          const fx = engine.fixtureById(s, x.pend.id); let w = fx && fx.played ? winnerOfFx(s, x.pend.id) : null;
+          if (w == null) { if (fx) s.fixtures = s.fixtures.filter((q) => q.id !== fx.id); w = playOut(s, e, x.pend.a, x.pend.b, rand); }
+          closeRound(s, e, x, w, rand);
+        }
+        runGroup(s, e, x, rand);
       }
-      runGroup(s, e, x, rand);
+      if (!nextStage(s, e)) break;
     }
     if (e.stage !== 'done') finish(s, e);
   }
@@ -239,23 +246,35 @@ function install(engine, opts = {}) {
     try { rawSim.call(engine, s, engine.fixtureById(s, id), rand); return winnerOfFx(s, id) || simulate(s, a, b, e.bestOf, rand); }
     finally { const i = s.fixtures.findIndex((f) => f.id === id); if (i >= 0) s.fixtures.splice(i, 1); if (memo) { memo.delete(a); memo.delete(b); } } // a played match can change a squad
   }
+  // 128 clubs: when the first Play-In stage is over, its 64 winners play the second (the 64-club Play-In); true if it was just opened
+  function nextStage(s, e) {
+    const first = e.playin && e.sw.length === 1 && e.sw[0].two && isDone(e.sw[0].sw) ? e.sw[0] : null;
+    if (!first) return false;
+    const second = { key: 'Q', sw: newPlayIn(qualifiedOf(first.sw)), pend: null, off: 3 }; // its rounds take the last 3 of the event's days
+    e.sw.push(second);
+    e.groups = e.sw.map((x) => ({ prefix: e.id + x.key, seeds: x.sw.seeds, letter: x.key }));
+    return true;
+  }
   function begin(s, e) {
     const before = !e.playin && playInOf(s, e);
     const ranked = before ? before.qualified.slice() : rankedField(s, e.region);
     e.field = ranked.slice();
-    e.sw = e.playin ? [{ key: 'P', sw: newPlayIn(ranked.slice(0, PLAYIN)), pend: null }]
+    e.sw = e.playin ? [{ key: 'P', sw: newPlayIn(ranked.slice(0, playInSize(ranked.length))), pend: null }]
       : drawGroups(ranked.slice(0, GROUP * 2)).map((seeds, i) => ({ key: 'AB'[i], sw: newSwiss(seeds), pend: null }));
+    if (e.playin && e.sw[0].sw.seeds.length === PLAYIN_BIG) e.sw[0].two = true;
     e.groups = e.sw.map((x) => ({ prefix: e.id + x.key, seeds: x.sw.seeds, letter: x.key }));
     e.stage = 'running'; e.live = userPlays(s, e.region);
   }
   function finish(s, e) {
-    e.qualified = e.sw.flatMap((x) => qualifiedOf(x.sw));
-    e.standings = e.sw.flatMap((x) => standingOf(x.sw).map((id) => ({ teamId: id, group: x.key, placement: 0, points: 0, prize: 0, wins: x.sw.rec[id].w, losses: x.sw.rec[id].l, through: x.sw.rec[id].w >= winsOf(x.sw) })));
-    e.standings.sort((a, b) => (b.through - a.through) || (b.wins - a.wins) || (a.losses - b.losses)).forEach((x, i) => { x.placement = i + 1; });
+    e.qualified = (e.playin ? e.sw.slice(-1) : e.sw).flatMap((x) => qualifiedOf(x.sw));
+    // the first stage of a 128-club Play-In keeps only the clubs it put out: its winners are in the second stage's table
+    e.standings = e.sw.flatMap((x) => standingOf(x.sw).filter((id) => !x.two || x.sw.rec[id].w < winsOf(x.sw)).map((id) => ({ teamId: id, group: x.key, st: x.two ? 1 : 0, placement: 0, points: 0, prize: 0, wins: x.sw.rec[id].w, losses: x.sw.rec[id].l, through: x.sw.rec[id].w >= winsOf(x.sw) })));
+    e.standings.sort((a, b) => (b.through - a.through) || (a.st - b.st) || (b.wins - a.wins) || (a.losses - b.losses)).forEach((x, i) => { x.placement = i + 1; });
     // clubs out in the Swiss: 2-3, 1-3 and 0-3 are different places (a tie shares the worst place of its band, like the game's own tables)
-    { const out = e.standings.filter((x) => !x.through), byRec = {}; let pos = e.standings.length - out.length;
-      out.forEach((x) => { (byRec[x.wins + '-' + x.losses] = byRec[x.wins + '-' + x.losses] || []).push(x); });
-      Object.keys(byRec).sort((a, b) => Number(b.split('-')[0]) - Number(a.split('-')[0]) || Number(a.split('-')[1]) - Number(b.split('-')[1])).forEach((k) => { pos += byRec[k].length; byRec[k].forEach((x) => { x.band = pos; }); }); }
+    { const out = e.standings.filter((x) => !x.through), byRec = {}, key = (x) => x.st + ':' + x.wins + '-' + x.losses; let pos = e.standings.length - out.length;
+      out.forEach((x) => { (byRec[key(x)] = byRec[key(x)] || []).push(x); });
+      const num = (k) => k.split(':')[1].split('-').map(Number);
+      Object.keys(byRec).sort((a, b) => Number(a.split(':')[0]) - Number(b.split(':')[0]) || num(b)[0] - num(a)[0] || num(a)[1] - num(b)[1]).forEach((k) => { pos += byRec[k].length; byRec[k].forEach((x) => { x.band = pos; }); }); }
     e.stage = 'done';
     for (const f of s.fixtures) if (f.xevId === e.id && f.homeId !== s.userTeamId && f.awayId !== s.userTeamId) { f.games = []; f.scorerIds = []; f.assistIds = []; f.compact = true; }
     const open = (s.events || []).find((x) => x.id === e.openId);
@@ -272,7 +291,7 @@ function install(engine, opts = {}) {
   // true while group x must not start its next round yet: the user is still playing in the other group, which is not further on
   function ahead(s, e, x) {
     if (!s.u64 || !e.live) return false;
-    const own = e.sw.find((y) => y.sw.seeds.includes(s.userTeamId)), r = own && own.sw.rec[s.userTeamId];
+    const own = e.sw.filter((y) => y.sw.seeds.includes(s.userTeamId)).pop(), r = own && own.sw.rec[s.userTeamId];
     return !!own && own !== x && r.w < winsOf(own.sw) && r.l < winsOf(own.sw) && x.sw.round >= own.sw.round;
   }
   function runGroup(s, e, x, rand) {
@@ -291,7 +310,7 @@ function install(engine, opts = {}) {
       }
       if (mine && s.u64) x.wait = others;
       else for (const [a, b] of others) { const w = playOut(s, e, a, b, rand); record(x.sw, w, w === a ? b : a); }
-      if (mine) { const day = e.days[Math.min(e.days.length - 1, x.sw.round)]; x.pend = { id: createFixture(s, e, mine[0], mine[1], !day || day < s.currentDate ? s.currentDate : day), a: mine[0], b: mine[1] }; return; }
+      if (mine) { const day = e.days[Math.min(e.days.length - 1, (x.off || 0) + x.sw.round)]; x.pend = { id: createFixture(s, e, mine[0], mine[1], !day || day < s.currentDate ? s.currentDate : day), a: mine[0], b: mine[1] }; return; }
       endRound(x.sw);
     }
   }
@@ -329,7 +348,7 @@ function install(engine, opts = {}) {
       o.swOut = true;
       sw.rowed = true; // its points now sit in the Open's own table
       const have = new Set((o.standings || []).map((x) => x.teamId));
-      for (const e of [sw, playInOf(s, sw)]) for (const x of (e && e.standings) || []) if (!x.through && !have.has(x.teamId) && x.band) o.standings.push({ teamId: x.teamId, placement: x.band, points: x.points || 0, prize: x.prize || 0, swiss: true, wins: x.wins, losses: x.losses });
+      for (const e of [sw, playInOf(s, sw)]) for (const x of (e && e.standings) || []) if (!x.through && !have.has(x.teamId) && x.band) o.standings.push({ teamId: x.teamId, placement: Math.min(x.band, 64), points: x.points || 0, prize: x.prize || 0, swiss: true, wins: x.wins, losses: x.losses });
       if (s.u64) { const ids = new Set(all.map((x) => x.id)); for (const f of s.fixtures) if (ids.has(f.xevId)) { f.games = []; f.scorerIds = []; f.assistIds = []; f.compact = true; } }
     }
   }
@@ -344,7 +363,10 @@ function install(engine, opts = {}) {
         if ((before && before.stage !== 'done') || addDays(e.startDate, -(userPlays(s, e.region) ? 2 : 0)) > s.currentDate) continue;
         begin(s, e);
       }
-      for (const x of e.sw.slice().sort((a, b) => b.sw.seeds.includes(s.userTeamId) - a.sw.seeds.includes(s.userTeamId))) runGroup(s, e, x, rand);
+      for (let pass = 0; pass < 2; pass++) {
+        for (const x of e.sw.slice().sort((a, b) => b.sw.seeds.includes(s.userTeamId) - a.sw.seeds.includes(s.userTeamId))) runGroup(s, e, x, rand);
+        if (!nextStage(s, e)) break;
+      }
       if (e.sw.every((x) => isDone(x.sw))) finish(s, e);
     }
   }

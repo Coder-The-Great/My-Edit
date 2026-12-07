@@ -33,6 +33,25 @@ function install(engine, ev, opts = {}) {
   const user = (s) => team(s, s.userTeamId);
   const note = (s, title, body) => { s.inbox.push({ id: s.nextId++, date: s.currentDate, unread: true, resolved: false, type: 'news', title, link: 'inbox', body }); };
   const fit = (s, t) => (t.playerIds || []).map((id) => player(s, id)).filter((p) => p && !p.retired && !p.absence && p.teamId === t.id);
+  function tournamentSquads(s, fx) {
+    const n = SIZE[fx.ctFormat];
+    if (!n || n === 3) return null;
+    const lineup = (id) => {
+      const t = team(s, id);
+      if (!t) return [];
+      if (id === s.userTeamId) {
+        const ids = club.fmtLineup(s, fx.ctFormat);
+        if (s.mode === 'player') {
+          if (!fit(s, t).some((p) => p.id === s.userPlayerId)) return [];
+          if (!ids.includes(s.userPlayerId)) ids.splice(n - 1, 1, s.userPlayerId);
+        }
+        return ids;
+      }
+      return fit(s, t).sort((a, b) => club.soloScore(b) - club.soloScore(a) || a.id - b.id).slice(0, n).map((p) => p.id);
+    };
+    const home = lineup(fx.homeId), away = lineup(fx.awayId);
+    return home.length === n && away.length === n ? { home, away } : null;
+  }
 
   // ---------- calendar ----------
   const eventIntervals = (s) => club.busy(s).iv;
@@ -225,6 +244,10 @@ function install(engine, ev, opts = {}) {
   const sim = engine.simulateFixture;
   if (typeof sim === 'function') {
     engine.simulateFixture = function simulateFixtureWithScrims(s, fx) {
+      if (fx && fx.ctFormat && fx.sq && !fx.played) {
+        playGames(s, { fmt: fx.ctFormat, bo: fx.bestOf, id: fx.id, date: fx.date }, fx, fx.sq.home, fx.sq.away);
+        return;
+      }
       if (fx && fx.showId != null && !fx.played && fx.sq) { // a showdown series simulated with the scrim model, then the bracket moves on
         safe('simulate showdown', () => { playGames(s, { fmt: fx.fmt, bo: fx.bestOf, id: fx.id, date: fx.date }, fx, fx.sq.mine, fx.sq.opp); if (fx.played) club.showDone(s, fx); });
         return;
@@ -239,7 +262,7 @@ function install(engine, ev, opts = {}) {
   const simNext = engine.simulateNextGame;
   if (typeof simNext === 'function') {
     engine.simulateNextGame = function simulateNextGameWithScrims(s, fx) {
-      if (fx && !fx.played && (fx.scrimId != null || (fx.showId != null && fx.sq))) {
+      if (fx && !fx.played && (fx.scrimId != null || (fx.showId != null && fx.sq) || (fx.ctFormat && fx.sq))) {
         oneGame = true;
         try { engine.simulateFixture.apply(this, arguments); } finally { oneGame = false; }
         return (fx.games || [])[(fx.games || []).length - 1] || null;
@@ -254,6 +277,7 @@ function install(engine, ev, opts = {}) {
   const smallFmt = (fx) => (fx && fx.scrimId != null && SIZE[fx.fmt] < 3 ? fx.fmt : null);
   const squadFor = (s, t, fx) => {
     if (!t || !fx) return null;
+    if (fx.ctFormat && fx.sq) return t.id === fx.homeId ? fx.sq.home : t.id === fx.awayId ? fx.sq.away : null;
     if (fx.showId != null && fx.sq) return t.id === s.userTeamId ? fx.sq.mine : fx.sq.opp;
     const f = smallFmt(fx); if (!f) return null;
     return t.id === s.userTeamId ? club.fmtLineup(s, f) : fit(s, t).sort((a, b) => club.soloScore(b) - club.soloScore(a) || a.id - b.id).slice(0, SIZE[f]).map((p) => p.id);
@@ -264,6 +288,15 @@ function install(engine, ev, opts = {}) {
   const apply = engine.applyUserResult;
   if (typeof apply === 'function') {
     engine.applyUserResult = function applyUserResultWithScrims(s, fx) {
+      if (fx && fx.ctFormat && fx.sq && !fx.played) {
+        const selected = new Set(fx.sq.home.concat(fx.sq.away));
+        const bench = [team(s, fx.homeId), team(s, fx.awayId)].filter(Boolean).flatMap((t) => t.playerIds || [])
+          .filter((id) => !selected.has(id)).map((id) => player(s, id)).filter(Boolean);
+        const saved = bench.map((p) => [p, Object.prototype.hasOwnProperty.call(p, 'absence'), p.absence]);
+        for (const p of bench) p.absence = { until: '9999-12-31', reason: 'not in this match' };
+        try { return apply.apply(this, arguments); }
+        finally { for (const [p, had, value] of saved) { if (had) p.absence = value; else delete p.absence; } }
+      }
       if (!fx || (fx.scrimId == null && fx.showId == null) || fx.played) return apply.apply(this, arguments);
       const sc = fx.scrimId != null ? ensure(s).list.find((x) => x.id === fx.scrimId) : null; if (fx.scrimId != null && !sc) return apply.apply(this, arguments);
       const ids = new Set([...(team(s, fx.homeId).playerIds || []), ...(team(s, fx.awayId).playerIds || [])]);
@@ -306,7 +339,7 @@ function install(engine, ev, opts = {}) {
   };
   const gen = engine.generateLeague;
   engine.generateLeague = function generateLeagueWithScrims() { const st = gen.apply(this, arguments); safe('init', () => ensure(st)); return st; };
-  engine.uxScrims = { ensure, book, cancel, tick, rpc, simulate, finalize };
+  engine.uxScrims = { ensure, book, cancel, tick, rpc, simulate, finalize, tournamentSquads };
   log('ux-scrims installed');
   return engine.uxScrims;
 }

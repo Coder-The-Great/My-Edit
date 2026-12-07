@@ -1342,5 +1342,1769 @@
   "nation": "United States",
   "born": "2004-03-04",
   "id": "aug"
+ },
+ "bora": {
+  "title": "Bora",
+  "found": true,
+  "nation": "United States",
+  "born": "",
+  "id": "bora"
+ },
+ "Evoh": {
+  "title": "Evoh",
+  "found": true,
+  "nation": "United States",
+  "born": "2007-05-12",
+  "id": "Evoh"
+ },
+ "Fiv3Up": {
+  "title": "Fiv3Up",
+  "found": true,
+  "nation": "United States",
+  "born": "2006-07-11",
+  "id": "Fiv3Up"
+ },
+ "Jazii": {
+  "title": "Jazii",
+  "found": true,
+  "nation": "Germany",
+  "born": "2004-05-04",
+  "id": "Jazii"
+ },
+ "Andy": {
+  "title": "Andy",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-04-01",
+  "id": "Andy"
+ },
+ "pzy": {
+  "title": "Pzy",
+  "found": true,
+  "nation": "Austria",
+  "born": "2003-05-12",
+  "id": "pzy"
+ },
+ "Beasty": {
+  "title": "Beasty",
+  "found": true,
+  "nation": "England",
+  "born": "2005-10-13",
+  "id": "beasty"
+ },
+ "monk": {
+  "title": "Monk",
+  "found": true,
+  "nation": "United States",
+  "born": "2010-04-30",
+  "id": "monk"
+ },
+ "Nitrous": {
+  "title": "Nitrous",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-06-26",
+  "id": "Nitrous"
+ },
+ "RelatingWave": {
+  "title": "RelatingWave",
+  "found": true,
+  "nation": "England",
+  "born": "2002-09-16",
+  "id": "RelatingWave"
+ },
+ "Aqua": {
+  "title": "Aqua",
+  "found": true,
+  "nation": "United States",
+  "born": "2006-12-21",
+  "id": "Aqua"
+ },
+ "Crispy": {
+  "title": "Crispy",
+  "found": true,
+  "nation": "England",
+  "born": "2006-06-03",
+  "id": "Crispy"
+ },
+ "2Piece": {
+  "title": "2Piece",
+  "found": true,
+  "nation": "United States",
+  "born": "2006-05-17",
+  "id": "2Piece"
+ },
+ "Tawk": {
+  "title": "Tawk",
+  "found": true,
+  "nation": "Canada",
+  "born": "2007-08-22",
+  "id": "Tawk"
+ },
+ "Wahvey": {
+  "title": "Wahvey",
+  "found": true,
+  "nation": "United States",
+  "born": "2007-05-10",
+  "id": "Wahvey"
+ },
+ "Creamz": {
+  "title": "Creamz",
+  "found": true,
+  "nation": "Wales",
+  "born": "2004-04-19",
+  "id": "Creamz"
+ },
+ "Speed": {
+  "title": "Speed",
+  "found": true,
+  "nation": "England",
+  "born": "2001-02-26",
+  "id": "Speed"
+ },
+ "hazo": {
+  "title": "Hazo",
+  "found": true,
+  "nation": "United States",
+  "born": "2006-01-13",
+  "id": "hazo"
+ },
+ "wellace": {
+  "title": "Wellace",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-07-13",
+  "id": "wellace"
+ },
+ "AYYJAYY": {
+  "title": "AYYJAYY",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-12-10",
+  "id": "AYYJAYY"
+ },
+ "Druee": {
+  "title": "Druee",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-05-05",
+  "id": "Druee"
+ },
+ "oath": {
+  "title": "Oath",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-01-28",
+  "id": "oath"
+ },
+ "Ahduhm": {
+  "title": "Ahduhm",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-06-10",
+  "id": "Ahduhm"
+ },
+ "hockE": {
+  "title": "HockE",
+  "found": true,
+  "nation": "United States",
+  "born": "2003-07-03",
+  "id": "hockE"
+ },
+ "bon": {
+  "title": "Bon",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Shea": {
+  "title": "Shea",
+  "found": true,
+  "nation": "United States",
+  "born": "",
+  "id": "Shea"
+ },
+ "Paarth": {
+  "title": "Paarth",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-04-13",
+  "id": "Paarth"
+ },
+ "Solar": {
+  "title": "Solar (American Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "repeat": {
+  "title": "Repeat",
+  "found": true,
+  "nation": "United States",
+  "born": "2003-10-25",
+  "id": "repeat"
+ },
+ "ayjacks": {
+  "title": "Ayjacks",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-05-13",
+  "id": "ayjacks"
+ },
+ "dvo": {
+  "title": "Deevo (American Player)",
+  "found": true,
+  "nation": "United States",
+  "born": "2008-05-04",
+  "id": "dvo"
+ },
+ "matter": {
+  "title": "Matter",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-05-19",
+  "id": "matter"
+ },
+ "xpurt": {
+  "title": "Xpurt",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-04-10",
+  "id": "xpurt"
+ },
+ "S5-Cosmic": {
+  "title": "S5-Cosmic",
+  "found": true,
+  "nation": "United States",
+  "born": "2006-07-14",
+  "id": "S5-Cosmic"
+ },
+ "Angel": {
+  "title": "Angel",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-07-08",
+  "id": "Angel"
+ },
+ "Tool": {
+  "title": "Tool",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-11-18",
+  "id": "Tool"
+ },
+ "arju": {
+  "title": "Arju",
+  "found": true,
+  "nation": "Italy",
+  "born": "2002-11-04",
+  "id": "arju"
+ },
+ "night.": {
+  "title": "Night",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-05-12",
+  "id": "night."
+ },
+ "simas": {
+  "title": "Simas",
+  "found": true,
+  "nation": "Lithuania",
+  "born": "2005-10-09",
+  "id": "simas"
+ },
+ "landen": {
+  "title": "Landen",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "maclaine": {
+  "title": "Maclaine",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "brad": {
+  "title": "Brad (North American Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "SlaYeR": {
+  "title": "SlaYeR",
+  "found": true,
+  "nation": "United States",
+  "born": "2003-10-18",
+  "id": "SlaYeR"
+ },
+ "SnoaF": {
+  "title": "SnoaF",
+  "found": true,
+  "nation": "Canada",
+  "born": "2001-07-14",
+  "id": "SnoaF"
+ },
+ "Tacostash84": {
+  "title": "Tacostash84",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-05-28",
+  "id": "Tacostash84"
+ },
+ "MergedEmu": {
+  "title": "MergedEmu",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "yukon": {
+  "title": "Yukon",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Rockii": {
+  "title": "Rockii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "luckyt.": {
+  "title": "Luckyt.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Cid Meka": {
+  "title": "Cid Meka",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "NightbearG": {
+  "title": "NightbearG",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "tone.": {
+  "title": "Tone.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "PigChaos": {
+  "title": "PigChaos",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "N8": {
+  "title": "N8",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Undertow": {
+  "title": "Undertow",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Klexic": {
+  "title": "Klexic",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "hunter": {
+  "title": "Hunter",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "zee": {
+  "title": "Zee",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Lotta wins": {
+  "title": "Lotta wins",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Woodyirl": {
+  "title": "Woodyirl",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Buyable": {
+  "title": "Buyable",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "VipKux": {
+  "title": "VipKux",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Sekaid_rl": {
+  "title": "Sekaid rl",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Zyoki31": {
+  "title": "Zyoki31",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "bluh": {
+  "title": "Bluh",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Stab": {
+  "title": "Stab",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Azumii": {
+  "title": "Azumii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "dogtoot": {
+  "title": "Dogtoot",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Krishan": {
+  "title": "Krishan",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Pokeman035": {
+  "title": "Pokeman035",
+  "found": true,
+  "nation": "Canada",
+  "born": "2004-02-12",
+  "id": "Pokeman035"
+ },
+ "Cybur.": {
+  "title": "Cybur.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "series.": {
+  "title": "Series.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "billiam359": {
+  "title": "Billiam359",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Enchanted": {
+  "title": "Enchanted",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Duck": {
+  "title": "Duck",
+  "found": true,
+  "nation": "Canada",
+  "born": "1998-07-22",
+  "id": "Duck"
+ },
+ "Tounn": {
+  "title": "Tounn",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "syed.": {
+  "title": "Syed.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "KJ": {
+  "title": "KJ",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "marv": {
+  "title": "Marv",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "jp.": {
+  "title": "Jp.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "dibben": {
+  "title": "Dibben",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Chief Beef": {
+  "title": "Chief Beef",
+  "found": true,
+  "nation": "United States",
+  "born": "2003-09-01",
+  "id": "Chief Beef"
+ },
+ "Tenacity": {
+  "title": "Tenacity",
+  "found": true,
+  "nation": "United States",
+  "born": "1998-06-19",
+  "id": "Tenacity"
+ },
+ "VNCE": {
+  "title": "VNCE",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "KevoReyy": {
+  "title": "KevoReyy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "yowiz": {
+  "title": "Yowiz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Shirou": {
+  "title": "Shirou",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "pufferfishguy": {
+  "title": "Pufferfishguy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "pattyy": {
+  "title": "Pattyy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Killermoth": {
+  "title": "Killermoth",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Roxrz": {
+  "title": "Roxrz",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-11-03",
+  "id": "Roxrz"
+ },
+ "Cixdvs": {
+  "title": "Cixdvs",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "what2taps": {
+  "title": "What2taps",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "lena": {
+  "title": "Lena",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Knowsis": {
+  "title": "Knowsis",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Rome.": {
+  "title": "Rome.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "zinvez": {
+  "title": "Zinvez",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Satsz": {
+  "title": "Satsz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "RealSynx": {
+  "title": "RealSynx",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "kRs": {
+  "title": "KRs",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "LEUMYY": {
+  "title": "LEUMYY",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "TrashSpeedy": {
+  "title": "TrashSpeedy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "jotaerre": {
+  "title": "Jotaerre",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Peepsy": {
+  "title": "Peepsy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Serucie": {
+  "title": "Serucie",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Nxtro": {
+  "title": "Nxtro",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "drewrll": {
+  "title": "Drewrll",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "rich": {
+  "title": "Rich (Canadian Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "dalton": {
+  "title": "Dalton",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-04-03",
+  "id": "Dalton"
+ },
+ "taysech": {
+  "title": "Taysech",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-06-11",
+  "id": "taysech"
+ },
+ "TSabin": {
+  "title": "TSabin",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mega.": {
+  "title": "Mega.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Arozy": {
+  "title": "Arozy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Somening": {
+  "title": "Somening",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Massaint": {
+  "title": "Massaint",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Dr.Brown": {
+  "title": "Dr.Brown",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Strinth": {
+  "title": "Strinth",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "brsn": {
+  "title": "Brsn",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Vekg": {
+  "title": "Vekg",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Buist": {
+  "title": "Buist",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "futurinho": {
+  "title": "Futurinho",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "dashrl11": {
+  "title": "Dashrl11",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "zapper": {
+  "title": "Zapper",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Messi10": {
+  "title": "Messi10",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "gjm": {
+  "title": "Gjm",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Hotarubi": {
+  "title": "Hotarubi",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "KuRupT": {
+  "title": "KuRupT",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Garenn": {
+  "title": "Garenn",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-08-19",
+  "id": "Garenn"
+ },
+ "bustt.": {
+  "title": "Bustt.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Jxdefufu": {
+  "title": "Jxdefufu",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Johnkamii": {
+  "title": "Johnkamii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mynt": {
+  "title": "Mynt",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Ant": {
+  "title": "Ant",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "brock.": {
+  "title": "Brock.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Takua": {
+  "title": "Takua",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Gribble": {
+  "title": "Gribble",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Excelst": {
+  "title": "Excelst",
+  "found": true,
+  "nation": "United States",
+  "born": "2003-02-01",
+  "id": "Excelst"
+ },
+ "PeepTheSkill": {
+  "title": "PeepTheSkill",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-03-11",
+  "id": "PeepTheSkill"
+ },
+ "WillyPilly": {
+  "title": "WillyPilly",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Toaster": {
+  "title": "Toaster",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Lebonbon": {
+  "title": "Lebonbon",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Tip": {
+  "title": "Tip",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Carved": {
+  "title": "Carved",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Acuity": {
+  "title": "Acuity",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "vBell.": {
+  "title": "VBell.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Barist": {
+  "title": "Barist",
+  "found": true,
+  "nation": "Italy",
+  "born": "2001-02-02",
+  "id": "Barist"
+ },
+ "Fabso": {
+  "title": "Fabso",
+  "found": true,
+  "nation": "Germany",
+  "born": "2003-01-07",
+  "id": "Fabso"
+ },
+ "Genoh": {
+  "title": "Genoh",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mÿntii": {
+  "title": "Mÿntii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "purzxx.": {
+  "title": "Purzxx.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Pika": {
+  "title": "Pika (American Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Warpvio": {
+  "title": "Warpvio",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Bolt": {
+  "title": "Bolt (American Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "garcia": {
+  "title": "Garcia",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Liv": {
+  "title": "Pigb",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Zach": {
+  "title": "Zach",
+  "found": true,
+  "nation": "United States",
+  "born": "2009-11-05",
+  "id": "zach"
+ },
+ "Reshiram": {
+  "title": "Reshiram",
+  "found": true,
+  "nation": "France",
+  "born": "2006-04-10",
+  "id": "Reshiram"
+ },
+ "madmaxrk": {
+  "title": "Madmaxrk",
+  "found": true,
+  "nation": "United States",
+  "born": "",
+  "id": "madmaxrk"
+ },
+ "Skillz.": {
+  "title": "Skillz",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-09-11",
+  "id": "Skillz."
+ },
+ "ZAŦH": {
+  "title": "Zath",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-10-02",
+  "id": "zath"
+ },
+ "Melodic": {
+  "title": "Melodic",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-08-21",
+  "id": "Melodic"
+ },
+ "Tyber.": {
+  "title": "Tyber.",
+  "found": true,
+  "nation": "United States",
+  "born": "2006-09-20",
+  "id": "tyber"
+ },
+ "ha ha boo": {
+  "title": "Ha ha boo",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Jaxzynn": {
+  "title": "Jaxzynn",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "MxNorth": {
+  "title": "MxNorth",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-04-21",
+  "id": "MxNorth"
+ },
+ "LuCa": {
+  "title": "LuCa",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "ren": {
+  "title": "Ren",
+  "found": true,
+  "nation": "United States",
+  "born": "2005-08-10",
+  "id": "ren"
+ },
+ "Aries": {
+  "title": "Aries",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Nibra": {
+  "title": "Nibra",
+  "found": true,
+  "nation": "Canada",
+  "born": "2002-11-05",
+  "id": "Nibra"
+ },
+ "Draz": {
+  "title": "Draz",
+  "found": true,
+  "nation": "Canada",
+  "born": "2004-06-15",
+  "id": "Draz"
+ },
+ "Pyrix": {
+  "title": "Pyrix",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Ryolite": {
+  "title": "Ryolite",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Cokita": {
+  "title": "Cokita",
+  "found": true,
+  "nation": "Mexico",
+  "born": "2004-03-11",
+  "id": "Cokita"
+ },
+ "Boopy": {
+  "title": "Boopy (American Player)",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "dny": {
+  "title": "Dny",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "iammany6": {
+  "title": "Iammany6",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Siege": {
+  "title": "Siege",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Mikasa": {
+  "title": "Mikasa",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Page.": {
+  "title": "Page.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Bmanrocket": {
+  "title": "Bmanrocket",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Hesi": {
+  "title": "Hesi",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-12-24",
+  "id": "hesi"
+ },
+ "diaz": {
+  "title": "Diaz",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-01-23",
+  "id": "diaz"
+ },
+ "Arsenal": {
+  "title": "Arsenal",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-03-16",
+  "id": "Arsenal"
+ },
+ "Lenoxifys": {
+  "title": "Lenoxifys",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Rockyy.": {
+  "title": "Rockyy.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Zulfi": {
+  "title": "Zulfi",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "wghosty": {
+  "title": "Wghosty",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "AquÆxo": {
+  "title": "AquÆxo",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "yags": {
+  "title": "Yags",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "anti": {
+  "title": "Anti",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "MGill": {
+  "title": "MGill",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "lyrics": {
+  "title": "Lyrics",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "PROZAC": {
+  "title": "PROZAC",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Gengar Genear": {
+  "title": "Gengar",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-08-08",
+  "id": "Gengar"
+ },
+ "Anoh": {
+  "title": "Anoh",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Vaiofoxx xX": {
+  "title": "Vaiofoxx xX",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "breezy_83": {
+  "title": "Breezy 83",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Div": {
+  "title": "Div",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Steez.": {
+  "title": "Steez.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Baaron": {
+  "title": "Baaron",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Brandon": {
+  "title": "Brandon",
+  "found": true,
+  "nation": "United States",
+  "born": "2003-02-11",
+  "id": "Brandon"
+ },
+ "Bumpin": {
+  "title": "Bumpin",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-01-19",
+  "id": "Bumpin"
+ },
+ "surreal": {
+  "title": "Surreal",
+  "found": true,
+  "nation": "United States",
+  "born": "2003-08-31",
+  "id": "surreal"
+ },
+ "Mile": {
+  "title": "Mile",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-11-21",
+  "id": "Mile"
+ },
+ "Rizzo": {
+  "title": "Rizzo",
+  "found": true,
+  "nation": "United States",
+  "born": "1997-05-26",
+  "id": "Rizzo"
+ },
+ "Chicago": {
+  "title": "Chicago",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-06-12",
+  "id": "Chicago"
+ },
+ "JKnaps": {
+  "title": "JKnaps",
+  "found": true,
+  "nation": "Canada",
+  "born": "1999-09-30",
+  "id": "JKnaps"
+ },
+ "DoooDoooFart": {
+  "title": "DoooDoooFart",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "chez": {
+  "title": "Chez",
+  "found": true,
+  "nation": "United States",
+  "born": "2002-05-29",
+  "id": "chez"
+ },
+ "bioszn_": {
+  "title": "Bioszn",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "TenPieceNugget": {
+  "title": "TenPieceNugget",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Exorari": {
+  "title": "Exorari",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-04-01",
+  "id": "Exorari"
+ },
+ "Silk.": {
+  "title": "Silk.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Tvaristo": {
+  "title": "Tvaristo",
+  "found": true,
+  "nation": "United States",
+  "born": "2004-10-22",
+  "id": "Tvaristo"
+ },
+ "Sharp": {
+  "title": "Sharp (American Player)",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-07-19",
+  "id": "Sharp"
+ },
+ "rdinkz": {
+  "title": "Rdinkz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "BrodyStampede": {
+  "title": "BrodyStampede",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Kruncho": {
+  "title": "Kruncho",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Codyy": {
+  "title": "Codyy",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ ".rs": {
+  "title": ".rs",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Vade": {
+  "title": "Vade",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "MANIELIWNL": {
+  "title": "MANIELIWNL",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Logan": {
+  "title": "Logan",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Sheff.": {
+  "title": "Sheff.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Yoshi": {
+  "title": "Yoshi",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "feebs": {
+  "title": "Feebs",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Ulttor": {
+  "title": "Ulttor",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "oxy": {
+  "title": "Oxy",
+  "found": true,
+  "nation": "United States",
+  "born": "",
+  "id": "oxy"
+ },
+ "Uptqke": {
+  "title": "Uptqke",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "mehsii": {
+  "title": "Mehsii",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "zenumm": {
+  "title": "Zenumm",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "sjmpson": {
+  "title": "Sjmpson",
+  "found": true,
+  "nation": "United States",
+  "born": "1996-05-29",
+  "id": "sjmpson"
+ },
+ "Customsrl": {
+  "title": "Customsrl",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "josh": {
+  "title": "Josh",
+  "found": true,
+  "nation": "United States",
+  "born": "",
+  "id": "Josh"
+ },
+ "Lyquid": {
+  "title": "Lyquid",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Dimes": {
+  "title": "Dimes",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Timing on tt": {
+  "title": "Timing on tt",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Pyre": {
+  "title": "Pyre",
+  "found": true,
+  "nation": "Canada",
+  "born": "",
+  "id": "Pyre"
+ },
+ "jerado21": {
+  "title": "Jerado21",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Zafido": {
+  "title": "Zafido",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Peepery": {
+  "title": "Peepery",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "bob67": {
+  "title": "Bob67",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Tae": {
+  "title": "Tae",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "zrrn": {
+  "title": "Zrrn",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "rexz": {
+  "title": "Rexz",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "jalon": {
+  "title": "Jalon",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Wizz": {
+  "title": "Wizz",
+  "found": true,
+  "nation": "Greece",
+  "born": "2006-08-01",
+  "id": "Wizz"
+ },
+ "Fast_rll": {
+  "title": "Fast rll",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "Forky": {
+  "title": "Forky",
+  "found": true,
+  "nation": "United States",
+  "born": "2001-08-27",
+  "id": "Forky"
+ },
+ "Vaile.": {
+  "title": "Vaile.",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "xray": {
+  "title": "Xray",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
+ },
+ "korupp": {
+  "title": "Korupp",
+  "found": false,
+  "nation": "",
+  "born": "",
+  "id": ""
  }
 }

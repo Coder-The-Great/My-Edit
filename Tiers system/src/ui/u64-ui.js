@@ -20,17 +20,20 @@
 
   // ---------- club select ----------
   if (typeof preClubHtml === 'function') {
-    let half = 0; // 0: ranks 1-32, 1: ranks 33-64
+    let half = 0; // page of 32 ranks: 0 = ranks 1-32, 1 = 33-64, 2 = 65-96, 3 = 97-128
     const unified = () => !!(typeof preRegionNow === 'function' && preRegionNow() && ((preRegionNow().clubs || [])[0] || {}).u64Rank);
-    const inHalf = (c) => (c.u64Rank > 32 ? 1 : 0) === half;
+    const inHalf = (c) => Math.floor((c.u64Rank - 1) / 32) === half;
+    const pages = () => Math.max(2, Math.ceil(Math.max(...preRegionNow().clubs.map((c) => c.u64Rank)) / 32));
+    const pageName = (k) => (k === 0 ? 'Top 32' : 'Top ' + (k * 32 + 1) + '–' + (k * 32 + 32));
     const origPre = preClubHtml;
     preClubHtml = function () { // eslint-disable-line no-global-assign
       if (!unified()) return origPre.apply(this, arguments);
       const clubs = preRegionNow().clubs;
+      if (half >= pages()) half = 0; // the region chosen before had more clubs
       if (!clubs[preClub] || !inHalf(clubs[preClub])) preClub = Math.max(0, clubs.findIndex(inHalf));
       const c = clubs[preClub];
       let h = origPre.apply(this, arguments);
-      const tabs = '<div class="ptabs u64-pick">' + [['Top 32', 0], ['Top 33–64', 1]].map(([n, k]) => '<button type="button" class="ptab' + (half === k ? ' active' : '') + '" data-action="u64-half" data-half="' + k + '">' + T(n) + '</button>').join('') + '</div>';
+      const tabs = '<div class="ptabs u64-pick">' + Array.from({ length: pages() }, (_, k) => [pageName(k), k]).map(([n, k]) => '<button type="button" class="ptab' + (half === k ? ' active' : '') + '" data-action="u64-half" data-half="' + k + '">' + T(n) + '</button>').join('') + '</div>';
       h = h.replace('<div class="pick-left">', '<div class="pick-left">' + tabs);
       h = h.replace(/(<div class="pick-club-name">[\s\S]*?)(<\/div>)/, (m, a, z) => a + '<span class="u64-tag">' + T('Top {n}', { n: c.u64Rank }) + (c.orgless ? ' · <b>' + T('Orgless') + '</b>' : '') + '</span>' + z);
       // an Orgless club has no board: say so instead of the five expectations

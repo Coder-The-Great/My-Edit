@@ -28,11 +28,11 @@ const play = (E, st, rand, days) => {
 const CEREMONY = ['uxAwards', 'uxCabinet', 'uxStand', 'uxGala', 'uxAlmanac'];
 const playerCfg = (E, extra) => config(E, { mode: 'player', playerName: 'Probe', playerRating: 70, ...extra });
 const saved = JSON.stringify(plain.generateLeague(playerCfg(plain), mkRand(7)));
-const run = (E) => JSON.parse(JSON.stringify(play(E, JSON.parse(saved), mkRand(9), 120), (k, v) => (['createdAt', 'savedAt', 'playerTalk', 'playerTick', 'talkPct', ...CEREMONY].includes(k) ? undefined : v)));
+const run = (E) => JSON.parse(JSON.stringify(play(E, JSON.parse(saved), mkRand(9), 120), (k, v) => (['createdAt', 'savedAt', 'playerTalk', 'playerTick', 'talkPct', 'uxRanked', ...CEREMONY].includes(k) ? undefined : v)));
 assert.deepStrictEqual(run(engine), run(plain));
 
 // ---------- a new Player Career is the game's too ----------
-const fresh = (E) => JSON.parse(JSON.stringify(play(E, E.generateLeague(playerCfg(E), mkRand(7)), mkRand(9), 120), (k, v) => (['createdAt', 'savedAt', 'playerTalk', 'playerTick', 'talkPct', ...CEREMONY].includes(k) ? undefined : v)));
+const fresh = (E) => JSON.parse(JSON.stringify(play(E, E.generateLeague(playerCfg(E), mkRand(7)), mkRand(9), 120), (k, v) => (['createdAt', 'savedAt', 'playerTalk', 'playerTick', 'talkPct', 'uxRanked', ...CEREMONY].includes(k) ? undefined : v)));
 assert.deepStrictEqual(fresh(engine), fresh(plain));
 // ...and the new-career list carries the game's clubs with the game's figures for it
 const list = engine.clubPreview(real);

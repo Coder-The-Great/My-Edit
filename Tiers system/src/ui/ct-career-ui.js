@@ -9,7 +9,7 @@
   window.__ctCareerUI = true;
 
   const COLOUR = '#4cc3ff';
-  const TYPE = { single: 'Single elimination', double: 'Double elimination', groups: 'Round-robin groups', gsl: 'GSL groups', swiss: 'Swiss' };
+  const TYPE = { single: 'Single elimination', double: 'Double elimination', hybrid: 'Hybrid bracket', groups: 'Round-robin groups', gsl: 'GSL groups', swiss: 'Swiss' };
   const st = document.createElement('style');
   st.textContent =
     '.cal-cell.ev-custom{background:color-mix(in srgb,' + COLOUR + ' 22%,transparent)}' +
@@ -38,7 +38,7 @@
   const stageNo = (e) => Math.min(e.at, Math.max(0, e.stages.length - 1));
   // what the game's screens are given
   const stand = (e) => ({ id: e.id, ctEv: true, kind: 'custom', name: e.name, startDate: e.startDate, endDate: e.endDate, field: e.field, standings: e.standings, championId: e.championId, slots: [], groups: [],
-    stage: e.status !== 'live' ? e.status : ['single', 'double'].includes((e.plan[e.at] || {}).type) ? 'playoffs' : 'groups' });
+    stage: e.status !== 'live' ? e.status : ['single', 'double', 'hybrid'].includes((e.plan[e.at] || {}).type) ? 'playoffs' : 'groups' });
   const stands = () => thisSeason().map(stand);
   const inIt = (e) => (e.field || []).includes(C().userTeamId);
 
@@ -86,8 +86,12 @@
   }
   function bracket(e, s, i) {
     const shown = s.slots.filter((x) => x.teamA !== F.BYE && x.teamB !== F.BYE), crowns = e.plan[i].advance === 1;
-    if (s.type !== 'double') {
+    if (s.type !== 'double' && s.type !== 'hybrid') {
       return tree(s, shown, (r, col) => { const n = s.slots.filter((x) => x.r === r).length; return !crowns ? T('Round {n}', { n: col + 1 }) : n === 1 ? T('Final') : n === 2 ? T('Semi-finals') : n === 4 ? T('Quarter-finals') : T('Round of {n}', { n: n * 2 }); });
+    }
+    if (s.type === 'hybrid') {
+      const names = { upper: [T('Upper quarter-finals'), T('Semi-finals'), T('Grand final')], lower: [T('Lower round 1'), T('Lower quarter-finals')] };
+      return '<div class="ct-title">' + T('Upper bracket') + '</div>' + tree(s, shown.filter((x) => x.side === 'upper'), (r, col) => names.upper[col]) + '<div class="ct-title">' + T('Lower bracket') + '</div>' + tree(s, shown.filter((x) => x.side === 'lower'), (r, col) => names.lower[col]);
     }
     const grand = (r) => s.slots.some((x) => x.r === r && x.stage === 'final');
     const upper = tree(s, shown.filter((x) => x.side === 'upper'), (r, col, all) => (grand(r) ? T('Grand final') : crowns && col === all - 2 ? T('Upper final') : T('Upper round {n}', { n: col + 1 })));
@@ -97,7 +101,7 @@
   function stageHtml(e, i) {
     const cfg = e.plan[i], s = e.stages[i];
     const title = '<div class="ct-title">' + (e.plan.length > 1 ? T('Stage {n}', { n: i + 1 }) + ' · ' : '') + T(TYPE[cfg.type]) + ' · ' + esc(fmtDateShort(cfg.start)) + (cfg.end !== cfg.start ? ' &ndash; ' + esc(fmtDateShort(cfg.end)) : '') + '</div>';
-    const body = !s ? '<div class="ct-note">' + (e.status === 'done' ? T('The matches of this edition are no longer kept.') : i ? T('Drawn when the stage before it is over.') : T('The field is drawn two days before the start.')) + '</div>' : s.type === 'single' || s.type === 'double' ? bracket(e, s, i) : tables(e, s, i);
+    const body = !s ? '<div class="ct-note">' + (e.status === 'done' ? T('The matches of this edition are no longer kept.') : i ? T('Drawn when the stage before it is over.') : T('The field is drawn two days before the start.')) + '</div>' : s.type === 'single' || s.type === 'double' || s.type === 'hybrid' ? bracket(e, s, i) : tables(e, s, i);
     return '<div class="ct-stage">' + title + body + '</div>';
   }
   const current = (e) => '<div class="ct-view">' + stageHtml(e, stageNo(e)) + '</div>';

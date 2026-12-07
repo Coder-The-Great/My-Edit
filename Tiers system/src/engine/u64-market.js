@@ -38,7 +38,7 @@ function spareNames(s, region) {
   for (const o of ((s.u64.reserve || {}).orgs || {})[region] || []) used.add(keyOf(o.name)); // kept for the clubs that fold
   const old = new Set(s.teams.flatMap((t) => (t.formerNames || []).map((f) => keyOf(f.name))));
   const all = [];
-  for (const file of [L.U64_FILE, L.DEFAULT_FILE, L.EXTRA_FILE]) {
+  for (const file of [...L.U64_FILES, L.DEFAULT_FILE, L.EXTRA_FILE]) {
     const r = require(file).regions.find((x) => x.id === region);
     for (const t of (r && r.teams) || []) if (!used.has(keyOf(t.name))) { used.add(keyOf(t.name)); all.push(t.name); }
   }

@@ -24,8 +24,16 @@ function bracket(ev, cfg, n) {
   const pairUp = (ids, ref) => Array.from({ length: ids.length / 2 }, (_, i) => [ref(ids[2 * i]), ref(ids[2 * i + 1])]);
   const name = (matches, side) => (!double && A === 1 && matches === 1 ? 'final' : !double && A === 1 && matches === 2 ? 'semi' : !double && A === 1 && matches === 4 ? 'quarter' : side);
   const o = seedOrder(size);
-  let up = round(Array.from({ length: size / 2 }, (_, i) => [ev.seed(o[2 * i]), ev.seed(o[2 * i + 1])]), name(size / 2, 'upper'), 'upper');
-  if (!double) {
+  const hybrid = cfg.type === 'hybrid';
+  let up = hybrid ? [] : round(Array.from({ length: size / 2 }, (_, i) => [ev.seed(o[2 * i]), ev.seed(o[2 * i + 1])]), name(size / 2, 'upper'), 'upper');
+  if (hybrid) { // 8 clubs: seeds 1-4 start in the upper bracket, 5-8 in lower round 1; the upper quarter-final losers drop into the lower quarter-finals
+    const [a, b] = round([[ev.seed(0), ev.seed(3)], [ev.seed(1), ev.seed(2)]], 'upper', 'upper');
+    r--; // lower round 1 is played alongside the upper quarter-finals
+    const [x, y] = round([[ev.seed(4), ev.seed(7)], [ev.seed(5), ev.seed(6)]], 'lower', 'lower');
+    const [p, q] = round([[ev.loserOf(a), ev.winnerOf(x)], [ev.loserOf(b), ev.winnerOf(y)]], 'lower', 'lower');
+    const [s1, s2] = round([[ev.winnerOf(a), ev.winnerOf(q)], [ev.winnerOf(b), ev.winnerOf(p)]], 'upper', 'upper');
+    round([[ev.winnerOf(s1), ev.winnerOf(s2)]], 'final', 'upper');
+  } else if (!double) {
     for (let i = 1; i < rounds; i++) up = round(pairUp(up, ev.winnerOf), name(up.length / 2, 'upper'), 'upper');
   } else {
     let low = round(pairUp(up, ev.loserOf), 'lower', 'lower');
@@ -55,7 +63,7 @@ function roundRobin(group, gi, bestOf) {
 
 function buildStage(ev, cfg, seeds) {
   const st = { type: cfg.type, seeds: seeds.slice(), round: 0, slots: [] };
-  if (cfg.type === 'single' || cfg.type === 'double') st.slots = bracket(ev, cfg, seeds.length);
+  if (cfg.type === 'single' || cfg.type === 'double' || cfg.type === 'hybrid') st.slots = bracket(ev, cfg, seeds.length);
   if (cfg.type === 'groups') { st.groups = snake(seeds, cfg.groups); st.slots = st.groups.flatMap((g, i) => roundRobin(g, i, cfg.bestOf)); }
   if (cfg.type === 'gsl') {
     st.groups = snake(seeds, seeds.length / cfg.groupSize);
@@ -251,7 +259,7 @@ function install(engine, ev, opts = {}) {
   function plan(s, def, k) {
     const u = s.customTournaments;
     const stages = def.stages.map((x) => ({ ...x, start: addYears(x.start, k), end: addYears(x.end, k) }));
-    u.events.push({ id: s.nextId++, defId: def.id, k, name: def.name, ...(def.colour ? { colour: def.colour } : {}), startDate: stages[0].start, endDate: stages[stages.length - 1].end, status: 'pending', plan: stages, at: 0, stages: [], field: [], standings: [], championId: null, awards: [] });
+    u.events.push({ id: s.nextId++, defId: def.id, k, name: def.name, ...(def.colour ? { colour: def.colour } : {}), format: def.format || '3v3', startDate: stages[0].start, endDate: stages[stages.length - 1].end, status: 'pending', plan: stages, at: 0, stages: [], field: [], standings: [], championId: null, awards: [] });
   }
   function start(s, defs, disabled, nativeEvents) {
     const c = F.cleanTournaments(defs);
@@ -383,6 +391,13 @@ function install(engine, ev, opts = {}) {
   function createFixture(s, e, slot, date) {
     const fx = { id: s.nextId++, eventId: e.id, ctId: e.id, ctStage: e.at, slotId: slot.id, stage: slot.stage, round: 0, homeId: slot.teamA, awayId: slot.teamB, date, played: false, overtime: false, userPlayed: false,
       bestOf: slot.bestOf, games: [], homeWins: 0, awayWins: 0, homeGoals: 0, awayGoals: 0, scorerIds: [], assistIds: [], mvpId: -1 };
+    if (e.format && e.format !== '3v3') {
+      if (!engine.uxScrims || !engine.uxScrims.tournamentSquads) return null;
+      fx.ctFormat = e.format;
+      fx.fmt = e.format;
+      fx.sq = engine.uxScrims.tournamentSquads(s, fx);
+      if (!fx.sq) return null;
+    }
     slot.fixtureId = fx.id; s.fixtures.push(fx);
     return fx;
   }
@@ -411,14 +426,21 @@ function install(engine, ev, opts = {}) {
       if (planned > addDays(s.currentDate, 1)) return; // a round is put up the day before it is played
       for (const slot of slots) {
         if (slot.winner != null) continue;
-        if (slot.teamA == null) slot.teamA = ev.resolveRef(st.slots, slot.a, st.seeds.concat(Array(64).fill(BYE)).slice(0, 64));
-        if (slot.teamB == null) slot.teamB = ev.resolveRef(st.slots, slot.b, st.seeds.concat(Array(64).fill(BYE)).slice(0, 64));
+        if (slot.teamA == null) slot.teamA = ev.resolveRef(st.slots, slot.a, st.seeds.concat(Array(128).fill(BYE)).slice(0, 128));
+        if (slot.teamB == null) slot.teamB = ev.resolveRef(st.slots, slot.b, st.seeds.concat(Array(128).fill(BYE)).slice(0, 128));
         if (slot.teamA === BYE || slot.teamB === BYE) { slot.winner = slot.teamA === BYE ? slot.teamB : slot.teamA; continue; }
         let fx = slot.fixtureId != null ? engine.fixtureById(s, slot.fixtureId) : null;
         if (!fx) { // not put up yet, or the game dropped it at a season change
           const user = mine(s, slot.teamA, slot.teamB);
           if (!user && planned > s.currentDate) continue;
           fx = createFixture(s, e, slot, planned < s.currentDate ? s.currentDate : planned);
+          if (!fx) {
+            e.status = 'done'; e.skipped = true;
+            note(s, e.name + ' is called off', 'The ' + e.format + ' match could not be created: a club lacks fit players or small-format match support is unavailable.');
+            const def = s.customTournaments.defs.find((x) => x.id === e.defId);
+            if (def && def.repeat) plan(s, def, e.k + 1);
+            return;
+          }
           if (!user) engine.simulateFixture(s, fx, rand);
         } else if (!fx.played && !mine(s, fx.homeId, fx.awayId) && fx.date <= s.currentDate) engine.simulateFixture(s, fx, rand);
         harvest(slot, fx);

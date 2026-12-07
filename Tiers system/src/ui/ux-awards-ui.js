@@ -17,7 +17,7 @@
   const isB = () => /_b$/.test(C().userRegion || '');
   // The Swiss stage is not an event of its own: it is shown inside the Open it belongs to (its groups panel, its matches, its calendar days)
   // a Challenger Cup shows only once you are in it: knocked out in its Play-In (33rd-64th) or already in its field
-  const inCup = (e) => (e.field || []).includes(C().userTeamId) || ((C().uxMajors && C().uxMajors.events) || []).some((p) => p.playin && p.openId === e.openId && p.region === e.region && p.stage === 'done' && (p.standings || []).some((x) => x.teamId === C().userTeamId && !x.through));
+  const inCup = (e) => (e.field || []).includes(C().userTeamId) || ((C().uxMajors && C().uxMajors.events) || []).some((p) => p.playin && p.openId === e.openId && p.region === e.region && p.stage === 'done' && (p.standings || []).some((x) => x.teamId === C().userTeamId && !x.through && !x.st));
   const mjAll = () => ((C().uxMajors && C().uxMajors.events) || []).filter((e) => !e.skipped && !e.swiss && !(e.kind === 'challenger' && (e.region !== C().userRegion || (!e.winter && !inCup(e))))); // only your region's Challenger Cup
   // the stages before an Open in this region, in order (unified careers: Play-In, then Swiss); swissOf = the one that is on, else the last
   const partsOf = (open, region) => (open && open.kind === 'open' ? ((C().uxMajors && C().uxMajors.events) || []).filter((e) => e.swiss && e.openId === open.id && e.region === (region || C().userRegion)) : []);
@@ -88,11 +88,12 @@
   const swissOpen = () => (C().events || []).find((e) => swissShown(e) && swissOf(e) && (swissOf(e).sw || []).length) || null;
   const swissGfx = (open, sw) => {
     const need = sw.playin ? 2 : 3; // wins to go through, losses to go out
-    const groups = sw.playin ? sw.sw.flatMap((g) => { const all = g.sw.seeds.slice().sort((a, b) => (g.sw.rec[b].w - g.sw.rec[a].w) || (g.sw.rec[a].l - g.sw.rec[b].l) || g.sw.seeds.indexOf(a) - g.sw.seeds.indexOf(b)); return [0, 32].map((k) => ({ key: (k + 1) + '–' + (k + 32), sw: g.sw, only: new Set(all.slice(k, k + 32)) })); }) : sw.sw;
+    const groups = sw.playin ? sw.sw.flatMap((g) => { const all = g.sw.seeds.slice().sort((a, b) => (g.sw.rec[b].w - g.sw.rec[a].w) || (g.sw.rec[a].l - g.sw.rec[b].l) || g.sw.seeds.indexOf(a) - g.sw.seeds.indexOf(b)), n = all.length, stage = g.two ? '1 · ' : g.key === 'Q' ? '2 · ' : '';
+      return Array.from({ length: Math.ceil(n / 32) }, (_, i) => ({ key: stage + (i * 32 + 1) + '–' + Math.min(n, i * 32 + 32), sw: g.sw, only: new Set(all.slice(i * 32, i * 32 + 32)) })); }) : sw.sw;
     const me = C().userTeamId, rows = (g) => { const rec = g.sw.rec, seeds = g.sw.seeds, rank = seeds.slice().sort((a, b) => (rec[b].w - rec[a].w) || (rec[a].l - rec[b].l) || seeds.indexOf(a) - seeds.indexOf(b));
       return rank.filter((id) => !g.only || g.only.has(id)).map((id) => { const t = teamById(id), r = rec[id], idx = (sw.field || []).indexOf(id) + 1, st = r.w >= need ? 'q-up' : '';
         return '<div class="gfx-row ' + (id === me ? 'mine ' : '') + st + (r.l >= need ? ' out' : '') + '"><span class="gfx-tick">▸</span><span class="gfx-badge">' + (t ? crest(t, 'small') : '') + '</span><span class="gfx-name">' + esc(t ? t.name : '?') + '</span><span class="gfx-rec">' + r.w + '-' + r.l + '</span><span class="gfx-diff">' + (r.w >= need ? 'IN' : r.l >= need ? 'OUT' : '&mdash;') + '</span><span class="gfx-seed">' + esc(String(sw.region || '').toUpperCase() + (idx || '')) + '</span></div>'; }).join(''); };
-    return '<div class="gfx gfx-groups" style="width:100%;max-width:100%;box-sizing:border-box"><div class="gfx-title">' + esc(tl(sw.playin ? 'PLAY-IN' : 'SWISS STAGE')) + '</div><div class="gfx-event">' + esc(open.name) + ' · ' + esc(tl(sw.playin ? 'double elimination: 32 of 64 go through' : 'the top 8 of each group go through')) + '</div><div class="gfx-grid">' +
+    return '<div class="gfx gfx-groups" style="width:100%;max-width:100%;box-sizing:border-box"><div class="gfx-title">' + esc(tl(sw.playin ? 'PLAY-IN' : 'SWISS STAGE')) + '</div><div class="gfx-event">' + esc(open.name) + ' · ' + esc(tl(sw.playin ? (sw.sw[0].two ? 'two stages of double elimination: 32 of 128 go through' : 'double elimination: 32 of 64 go through') : 'the top 8 of each group go through')) + '</div><div class="gfx-grid">' +
       groups.map((g) => '<div class="gfx-group"><div class="gfx-grouphead"><span>' + (sw.playin ? esc(tl('RANKS')) : esc(tl('GROUP'))) + ' ' + g.key + '</span><span class="gfx-cols"><i>' + esc(tl('RECORD')) + '</i><i>' + esc(tl('STATUS')) + '</i><i>' + esc(tl('SEED')) + '</i></span></div>' + rows(g) + '</div>').join('') + '</div></div>';
   };
   // the full Standings window: same Swiss graphic instead of "the draw is not made yet", and the Swiss matches in Next fixtures
@@ -155,8 +156,8 @@
   eventMeaningHtml = function (e) { // eslint-disable-line no-global-assign
     const h = oMeanOpen.apply(this, arguments), sw = e && e.kind === 'open' ? swissOf(e) : null;
     if (!sw) return h;
-    const big = !!C().u64;
-    return h.replace(/16 clubs/, esc(tl(big ? '64 clubs' : '32 clubs'))).replace(/(<\/div>\s*<\/div>\s*<div class="ev-meaning-r">)/, ' ' + esc(tl(big ? 'It starts with a Play-In (64 to 32) and a Swiss stage (32 to 16), then groups and playoffs.' : 'It starts with a Swiss stage: the 16 clubs that win 3 matches go through to the group stage.')) + '$1');
+    const big = !!C().u64, huge = big && (C().teams || []).filter((t) => !t.nation && t.tier !== 'B' && t.region === sw.region).length >= 128;
+    return h.replace(/16 clubs/, esc(tl(huge ? '128 clubs' : big ? '64 clubs' : '32 clubs'))).replace(/(<\/div>\s*<\/div>\s*<div class="ev-meaning-r">)/, ' ' + esc(tl(huge ? 'It starts with a Play-In (128 to 32, in two stages) and a Swiss stage (32 to 16), then groups and playoffs.' : big ? 'It starts with a Play-In (64 to 32) and a Swiss stage (32 to 16), then groups and playoffs.' : 'It starts with a Swiss stage: the 16 clubs that win 3 matches go through to the group stage.')) + '$1');
   };
   // the Swiss of any region's Open (the Season history shows other regions too), once it has run
   const swissFor = (openId, region) => ((C().uxMajors && C().uxMajors.events) || []).find((x) => x.swiss && !x.playin && x.openId === openId && x.region === region && (x.sw || []).length) || null;

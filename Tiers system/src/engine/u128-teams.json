@@ -1,0 +1,6235 @@
+{
+  "version": 1,
+  "_readme": "Europe and North America play with 128 clubs: their extra clubs on top of u64-teams.json. Same team schema.",
+  "regions": [
+    {
+      "id": "eu",
+      "teams": [
+        {
+          "name": "Synergy",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "ajg",
+              "baseStrength": 54,
+              "nation": "Argentina",
+              "born": "2004-06-19",
+              "age": 22
+            },
+            {
+              "name": "Dorito",
+              "baseStrength": 54,
+              "nation": "Spain",
+              "born": "2004-02-19",
+              "age": 22
+            },
+            {
+              "name": "Rxii",
+              "baseStrength": 55,
+              "nation": "Spain",
+              "born": "2004-05-30",
+              "age": 22
+            }
+          ]
+        },
+        {
+          "name": "WIP Esports",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "dayyshift",
+              "baseStrength": 55,
+              "nation": "Germany",
+              "born": "2009-06-03",
+              "age": 17
+            },
+            {
+              "name": "Compact",
+              "baseStrength": 55,
+              "nation": "Belgium",
+              "born": "2004-10-20",
+              "age": 22
+            },
+            {
+              "name": "Toxiic",
+              "baseStrength": 55,
+              "nation": "England",
+              "born": "2004-06-17",
+              "age": 22
+            }
+          ]
+        },
+        {
+          "name": "Team BSK",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "AztraL",
+              "baseStrength": 55,
+              "nation": "Belgium",
+              "born": "2002-12-26",
+              "age": 23
+            },
+            {
+              "name": "Growlii",
+              "baseStrength": 55,
+              "nation": "England",
+              "born": "2004-12-29",
+              "age": 21
+            },
+            {
+              "name": "rysfox.",
+              "baseStrength": 54,
+              "nation": "Belgium",
+              "born": "2007-09-21",
+              "age": 19
+            }
+          ]
+        },
+        {
+          "name": "GameWard",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Mozzarella",
+              "baseStrength": 55,
+              "nation": "France",
+              "born": "2007-08-22",
+              "age": 19
+            },
+            {
+              "name": "Pisky",
+              "baseStrength": 54,
+              "nation": "France",
+              "born": "2005-05-06",
+              "age": 21
+            },
+            {
+              "name": "rust ez95",
+              "baseStrength": 54,
+              "nation": "France",
+              "born": "2007-05-27",
+              "age": 19
+            }
+          ]
+        },
+        {
+          "name": "Scald eSports",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Jup",
+              "baseStrength": 54,
+              "nation": "Norway",
+              "born": "2006-02-09",
+              "age": 20
+            },
+            {
+              "name": "noahsaki",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2005-05-24",
+              "age": 21
+            },
+            {
+              "name": "Thyyder",
+              "baseStrength": 53,
+              "nation": "France",
+              "born": "2004-10-26",
+              "age": 22
+            }
+          ]
+        },
+        {
+          "name": "Enisorail",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "prozy",
+              "baseStrength": 55,
+              "nation": "Switzerland",
+              "born": "2011-02-18",
+              "age": 15
+            },
+            {
+              "name": "energizer",
+              "baseStrength": 55,
+              "nation": "Germany",
+              "born": "2007-04-27",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "cocoo",
+              "baseStrength": 54,
+              "nation": "Spain",
+              "born": "2005-04-20",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "Project Conquerors",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Pluvo",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2005-09-05",
+              "age": 21
+            },
+            {
+              "name": "Mikeboy",
+              "baseStrength": 53,
+              "nation": "Netherlands",
+              "born": "2002-05-05",
+              "age": 24
+            },
+            {
+              "name": "Smashy",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2006-02-09",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "WYLDE",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "pukis",
+              "baseStrength": 55,
+              "nation": "Ireland",
+              "born": "2009-12-27",
+              "age": 16
+            },
+            {
+              "name": "shila",
+              "baseStrength": 55,
+              "nation": "Germany",
+              "born": "2004-02-13",
+              "age": 22
+            },
+            {
+              "name": "prysm",
+              "baseStrength": 55,
+              "nation": "England",
+              "born": "2009-06-02",
+              "age": 17
+            }
+          ]
+        },
+        {
+          "name": "Die Schmackofatzen",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Elexit",
+              "baseStrength": 54,
+              "nation": "France",
+              "born": "2004-10-02",
+              "age": 22
+            },
+            {
+              "name": "Gnagflow06",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "1999-10-26",
+              "age": 27
+            },
+            {
+              "name": "Blackstrike",
+              "baseStrength": 55,
+              "nation": "England",
+              "born": "2002-01-06",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "GriddyGoose",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "bibbaba",
+              "baseStrength": 53,
+              "nation": "Hungary",
+              "born": "2010-09-22",
+              "age": 16
+            },
+            {
+              "name": "Tox",
+              "baseStrength": 54,
+              "nation": "Germany",
+              "born": "2003-07-08",
+              "age": 23
+            },
+            {
+              "name": "Rezears",
+              "baseStrength": 55,
+              "nation": "Germany",
+              "born": "2003-08-29",
+              "age": 23
+            }
+          ]
+        },
+        {
+          "name": "Toad in the hole",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Gawfs",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2005-12-15",
+              "age": 20
+            },
+            {
+              "name": "motion",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2006-10-29",
+              "age": 20
+            },
+            {
+              "name": "vorce",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2007-08-24",
+              "age": 19
+            }
+          ]
+        },
+        {
+          "name": "Nova Dancers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Kérian",
+              "baseStrength": 54,
+              "nation": "France",
+              "born": "2003-08-21",
+              "age": 23
+            },
+            {
+              "name": "Chausette45",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2001-03-16",
+              "age": 25
+            },
+            {
+              "name": "Meloshisu",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2006-06-19",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "donnay socks esports",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Zef",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2004-04-17",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "maj10",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "1999-08-22",
+              "age": 27
+            },
+            {
+              "name": "darnxi",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2003-11-02",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TEAM PANTOUFLE",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "zayfox",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2005-09-20",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "vCr3zy5",
+              "baseStrength": 54,
+              "nation": "France",
+              "born": "2001-10-03",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "XC_Coco",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2006-02-15",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "You Choose",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "BJayB",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2003-05-22",
+              "age": 23
+            },
+            {
+              "name": "Frantic",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2006-08-25",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "natedabeast",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2002-09-10",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "bonk",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Greeen",
+              "baseStrength": 53,
+              "nation": "Austria",
+              "born": "2005-09-27",
+              "age": 21
+            },
+            {
+              "name": "dno.",
+              "baseStrength": 54,
+              "nation": "Austria",
+              "born": "2005-10-09",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "kaan",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "2007-12-19",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "SCG",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Genwy",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2003-04-03",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "snwii",
+              "baseStrength": 52,
+              "nation": "Poland",
+              "born": "2005-06-25",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Cal",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2004-08-11",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Debuffed af",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "LlamaHama",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2005-11-06",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Rias",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "2003-09-28",
+              "age": 23
+            },
+            {
+              "name": "Classy",
+              "baseStrength": 54,
+              "nation": "Scotland",
+              "born": "2004-06-11",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Viljami Täristyspäärynä",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "tikotiko",
+              "baseStrength": 54,
+              "nation": "Poland",
+              "born": "2005-06-03",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Alxy",
+              "baseStrength": 53,
+              "nation": "Poland",
+              "born": "2007-12-05",
+              "age": 18,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Voirro",
+              "baseStrength": 53,
+              "nation": "Denmark",
+              "born": "2006-11-04",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "FAM",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Avoria",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2004-01-14",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mattymoomoo03",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2002-05-08",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Spart",
+              "baseStrength": 53,
+              "nation": "Portugal",
+              "born": "2003-11-26",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Build up in a square",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Lexxa",
+              "baseStrength": 54,
+              "nation": "Finland",
+              "born": "2002-02-08",
+              "age": 24
+            },
+            {
+              "name": "Aleksiii",
+              "baseStrength": 52,
+              "nation": "Finland",
+              "born": "1999-01-29",
+              "age": 27
+            },
+            {
+              "name": "Extendo",
+              "baseStrength": 52,
+              "nation": "Finland",
+              "born": "2000-11-07",
+              "age": 26
+            }
+          ]
+        },
+        {
+          "name": "Sensity",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "THK.rl",
+              "baseStrength": 52,
+              "nation": "Germany",
+              "born": "2005-05-26",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "maca",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2005-06-11",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Ziqerion",
+              "baseStrength": 53,
+              "nation": "Netherlands",
+              "born": "2002-09-10",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Matkupong",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Pander",
+              "baseStrength": 53,
+              "nation": "Sweden",
+              "born": "2002-06-19",
+              "age": 24
+            },
+            {
+              "name": "PLUTO",
+              "baseStrength": 52,
+              "nation": "Sweden",
+              "born": "2004-03-17",
+              "age": 22
+            },
+            {
+              "name": "Speedy",
+              "baseStrength": 54,
+              "nation": "Sweden",
+              "born": "2003-03-24",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "2scots1swede",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Snask.",
+              "baseStrength": 54,
+              "nation": "Netherlands",
+              "born": "2004-10-17",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ThisAintKieran",
+              "baseStrength": 52,
+              "nation": "Scotland",
+              "born": "2001-10-17",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Wypr Blade",
+              "baseStrength": 53,
+              "nation": "Scotland",
+              "born": "2005-02-01",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Schnupse´s Goats",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "qwasiii",
+              "baseStrength": 53,
+              "nation": "Portugal",
+              "born": "2006-02-11",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "swefli",
+              "baseStrength": 53,
+              "nation": "Switzerland",
+              "born": "2008-07-18",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Swiftі",
+              "baseStrength": 54,
+              "nation": "Switzerland",
+              "born": "2007-08-19",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Team Inertia",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Clypp.",
+              "baseStrength": 54,
+              "nation": "Portugal",
+              "born": "2001-02-09",
+              "age": 25,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Triizen.",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2004-09-24",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Birdiie.",
+              "baseStrength": 52,
+              "nation": "Poland",
+              "born": "2006-06-25",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "ZGDX",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "torxie",
+              "baseStrength": 52,
+              "nation": "Spain",
+              "born": "2006-07-06",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "holax",
+              "baseStrength": 53,
+              "nation": "Spain",
+              "born": "2006-04-09",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "samu7",
+              "baseStrength": 54,
+              "nation": "Spain",
+              "born": "2004-05-22",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "PXR Officiel",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "magiedubeurre",
+              "baseStrength": 53,
+              "nation": "France",
+              "born": "2005-03-24",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Shinji.",
+              "baseStrength": 53,
+              "nation": "Belgium",
+              "born": "2004-05-02",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "RayyX.",
+              "baseStrength": 54,
+              "nation": "France",
+              "born": "2008-11-26",
+              "age": 17,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "ZWEILITERBOYZZ",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "PospaM",
+              "baseStrength": 52,
+              "nation": "Czech Republic",
+              "born": "2005-10-17",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "folkens.",
+              "baseStrength": 52,
+              "nation": "Czech Republic",
+              "born": "2004-06-05",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Xertz",
+              "baseStrength": 54,
+              "nation": "Czech Republic",
+              "born": "2003-03-24",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "sonion",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "ryxxee",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "2004-12-15",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Yassell",
+              "baseStrength": 54,
+              "nation": "Netherlands",
+              "born": "2004-02-27",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "trixa",
+              "baseStrength": 53,
+              "nation": "Italy",
+              "born": "2007-05-02",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Duck Life 3²",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Tommyd27",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2005-06-25",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "sushi.",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2005-03-06",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Treefork",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2001-11-09",
+              "age": 25
+            }
+          ]
+        },
+        {
+          "name": "Koordinated UZI X",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Sneaky",
+              "baseStrength": 52,
+              "nation": "Germany",
+              "born": "2004-12-29",
+              "age": 21
+            },
+            {
+              "name": "rai",
+              "baseStrength": 54,
+              "nation": "Germany",
+              "born": "2002-05-24",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dreyy",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "2004-10-05",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "SMR",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "mimillo",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2006-07-16",
+              "age": 20
+            },
+            {
+              "name": "Rebmob",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2008-04-29",
+              "age": 18
+            },
+            {
+              "name": "skyrix",
+              "baseStrength": 51,
+              "nation": "Morocco",
+              "born": "2005-08-01",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "Null peiling",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "bruhkay",
+              "baseStrength": 52,
+              "nation": "Norway",
+              "born": "2005-09-25",
+              "age": 21
+            },
+            {
+              "name": "vebwal",
+              "baseStrength": 52,
+              "nation": "Norway",
+              "born": "2005-01-24",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "matti",
+              "baseStrength": 52,
+              "nation": "Norway",
+              "born": "2006-05-07",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "Vinland",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Atlas_Greg",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2005-06-03",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Kawa-0407",
+              "baseStrength": 53,
+              "nation": "France",
+              "born": "2007-09-12",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Flyx__",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2004-06-23",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TCK",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "kekkoz",
+              "baseStrength": 51,
+              "nation": "Italy",
+              "born": "2001-10-20",
+              "age": 25
+            },
+            {
+              "name": "Cryypto",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2004-04-22",
+              "age": 22
+            },
+            {
+              "name": "tepra",
+              "baseStrength": 52,
+              "nation": "Italy",
+              "born": "2007-06-28",
+              "age": 19
+            }
+          ]
+        },
+        {
+          "name": "ARN",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Atom.",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2002-05-16",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "NEO",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2004-08-03",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Red",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2007-05-16",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "United Frenchdom",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "meezy",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2001-10-23",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ymarshyy",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2005-02-09",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "GalaX",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2003-07-12",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "EKINOX",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "hide",
+              "baseStrength": 51,
+              "nation": "England",
+              "born": "2005-09-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Lunix",
+              "baseStrength": 52,
+              "nation": "Oman",
+              "born": "2008-07-04",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Terfinex",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2007-08-27",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Bruder Jakob",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "hamter",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2007-01-28",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "sys7.",
+              "baseStrength": 51,
+              "nation": "England",
+              "born": "2001-02-23",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dino Nuqqet",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "2004-06-11",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Churro-Mühlenturm",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Dxniirl7",
+              "baseStrength": 51,
+              "nation": "Spain",
+              "born": "2004-04-25",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "xChapeterx",
+              "baseStrength": 52,
+              "nation": "Spain",
+              "born": "2005-09-18",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MRLIMA",
+              "baseStrength": 51,
+              "nation": "Spain",
+              "born": "2003-03-28",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "dmy",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "mxhmd",
+              "baseStrength": 51,
+              "nation": "Turkey",
+              "born": "2005-03-06",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Yukeo",
+              "baseStrength": 52,
+              "nation": "Austria",
+              "born": "2000-01-26",
+              "age": 26
+            },
+            {
+              "name": "davoof",
+              "baseStrength": 53,
+              "nation": "Italy",
+              "born": "2005-07-27",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "stark",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "zhen",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2004-09-02",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "maaivy",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2001-11-14",
+              "age": 25
+            },
+            {
+              "name": "arsydi.",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2001-02-13",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "blvck143andco",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "blvck143",
+              "baseStrength": 53,
+              "nation": "Spain",
+              "born": "2007-08-21",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Y35 Kings",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2007-05-04",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Jozhki",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "2005-01-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "KYN",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Youngstar",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "2003-11-26",
+              "age": 22
+            },
+            {
+              "name": "Nachitow",
+              "baseStrength": 51,
+              "nation": "Spain",
+              "born": "2000-06-20",
+              "age": 26
+            },
+            {
+              "name": "kiermonsterr",
+              "baseStrength": 53,
+              "nation": "Spain",
+              "born": "2001-08-02",
+              "age": 25
+            }
+          ]
+        },
+        {
+          "name": "The Ditch",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "revrze .",
+              "baseStrength": 51,
+              "nation": "England",
+              "born": "2001-06-03",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Oliver_Da_Pro-_-",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2001-10-07",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "hixrty",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2005-02-23",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "KAUS Gaming",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Mimigame35",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2003-04-09",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Adel MAGI",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2004-06-01",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "gx",
+              "baseStrength": 53,
+              "nation": "France",
+              "born": "2007-05-14",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Hörst du nicht die Glocken",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Bun bun",
+              "baseStrength": 52,
+              "nation": "Germany",
+              "born": "2004-08-13",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "IlyScrm.",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "2004-05-08",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dem0n.rl",
+              "baseStrength": 52,
+              "nation": "Germany",
+              "born": "2004-10-13",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "UNS Esport",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Ethomar",
+              "baseStrength": 53,
+              "nation": "France",
+              "born": "2006-08-17",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "hydross.",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2007-04-11",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "mhtssrl.",
+              "baseStrength": 53,
+              "nation": "Belgium",
+              "born": "2002-09-20",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "valenciennes",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "blini",
+              "baseStrength": 53,
+              "nation": "France",
+              "born": "2006-12-01",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MySkoO",
+              "baseStrength": 53,
+              "nation": "France",
+              "born": "2004-08-23",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "zyflay",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2007-05-24",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Fighten Em",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "two.em",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2006-10-05",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Khan",
+              "baseStrength": 51,
+              "nation": "Scotland",
+              "born": "2006-12-28",
+              "age": 19
+            },
+            {
+              "name": "Slothy.",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2005-01-26",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Danish Dynamite",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Tr3bla",
+              "baseStrength": 53,
+              "nation": "Denmark",
+              "born": "2006-06-17",
+              "age": 20
+            },
+            {
+              "name": "Jepsidepsi",
+              "baseStrength": 53,
+              "nation": "Denmark",
+              "born": "2002-09-02",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Elias.",
+              "baseStrength": 51,
+              "nation": "Denmark",
+              "born": "2002-05-26",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "NycRith7",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "ToRith",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "2004-09-24",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "sm7",
+              "baseStrength": 51,
+              "nation": "Spain",
+              "born": "2004-04-17",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Nyco",
+              "baseStrength": 52,
+              "nation": "Germany",
+              "born": "2004-10-17",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "rcsol2",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "tomoki",
+              "baseStrength": 51,
+              "nation": "Poland",
+              "born": "2008-03-18",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "rumek",
+              "baseStrength": 50,
+              "nation": "Germany",
+              "born": "2004-02-11",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "jacobs",
+              "baseStrength": 51,
+              "nation": "Poland",
+              "born": "2004-12-07",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "2 Fries 1 Cheese",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "AdyXs",
+              "baseStrength": 51,
+              "nation": "Belgium",
+              "born": "2007-09-06",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Jjhsky",
+              "baseStrength": 50,
+              "nation": "Netherlands",
+              "born": "2005-07-22",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "pr0xima",
+              "baseStrength": 52,
+              "nation": "Belgium",
+              "born": "2006-03-12",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "SAZ",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "S y t h o k a",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2006-10-25",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "fkhbrdlnyjrtlkmj",
+              "baseStrength": 51,
+              "nation": "Romania",
+              "born": "2007-05-06",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Z0KA54",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2004-02-23",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "W-Fox",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Cleverly",
+              "baseStrength": 52,
+              "nation": "Italy",
+              "born": "2004-04-08",
+              "age": 22
+            },
+            {
+              "name": "Gvnjahh7",
+              "baseStrength": 50,
+              "nation": "Italy",
+              "born": "2004-03-22",
+              "age": 22
+            },
+            {
+              "name": "Yare.",
+              "baseStrength": 51,
+              "nation": "Italy",
+              "born": "2008-07-22",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TIPICO Main",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "seykah",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2005-11-24",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Ryloxx.",
+              "baseStrength": 52,
+              "nation": "Poland",
+              "born": "2005-02-17",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "LufLuf",
+              "baseStrength": 52,
+              "nation": "Morocco",
+              "born": "2003-04-13",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Clownesque",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "qTunderr",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2001-06-17",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "FAAY",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2006-12-23",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mekzoo",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2004-12-07",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Team 74.",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Genguru.",
+              "baseStrength": 50,
+              "nation": "Poland",
+              "born": "2005-02-13",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Banjae",
+              "baseStrength": 51,
+              "nation": "Poland",
+              "born": "2004-08-11",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "tooth",
+              "baseStrength": 51,
+              "nation": "England",
+              "born": "2002-05-26",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "a Frosch",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "RnZ",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "1998-03-23",
+              "age": 28
+            },
+            {
+              "name": "Risk0",
+              "baseStrength": 52,
+              "nation": "Germany",
+              "born": "2003-12-17",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Nexus",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "1997-10-01",
+              "age": 29
+            }
+          ]
+        },
+        {
+          "name": "VNLD",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Mxrveen",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2005-06-15",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Arixos",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2003-11-06",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Omnicron",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2001-10-05",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "MV Esportt",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "MonCharly",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2006-04-01",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "YeSSIR",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2001-10-05",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ploukitete",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2003-03-22",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "SlotsicoZ",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Basic",
+              "baseStrength": 50,
+              "nation": "Austria",
+              "born": "2004-08-28",
+              "age": 22
+            },
+            {
+              "name": "SclozZ",
+              "baseStrength": 50,
+              "nation": "Austria",
+              "born": "2006-08-05",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "beyazz",
+              "baseStrength": 50,
+              "nation": "Germany",
+              "born": "2003-08-09",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "100boost monkeys",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Huggerll",
+              "baseStrength": 51,
+              "nation": "Denmark",
+              "born": "2008-03-02",
+              "age": 18,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Reiiku.",
+              "baseStrength": 52,
+              "nation": "England",
+              "born": "2004-02-15",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "liamrl",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2004-04-19",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Omen Reapers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Hawapo",
+              "baseStrength": 52,
+              "nation": "Belgium",
+              "born": "2001-10-17",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Hooups",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2001-03-25",
+              "age": 25
+            },
+            {
+              "name": "Zaragou",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2004-09-14",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Patatas FC",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Omega!",
+              "baseStrength": 50,
+              "nation": "Spain",
+              "born": "2006-06-05",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Urrutia24",
+              "baseStrength": 50,
+              "nation": "Spain",
+              "born": "2004-02-15",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mkuh",
+              "baseStrength": 51,
+              "nation": "Spain",
+              "born": "2006-03-06",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "TZR",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "TommyP",
+              "baseStrength": 51,
+              "nation": "Spain",
+              "born": "2007-09-02",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "zrym98",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2004-10-11",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Riot",
+              "baseStrength": 51,
+              "nation": "Italy",
+              "born": "2003-07-04",
+              "age": 23,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "DTK",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "katu",
+              "baseStrength": 50,
+              "nation": "Germany",
+              "born": "2005-11-12",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "twistly",
+              "baseStrength": 50,
+              "nation": "Romania",
+              "born": "2006-10-05",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Daafio",
+              "baseStrength": 51,
+              "nation": "Netherlands",
+              "born": "2004-12-17",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "UncAndTheKids",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "! Marius",
+              "baseStrength": 51,
+              "nation": "Portugal",
+              "born": "2006-02-19",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Aaendudu",
+              "baseStrength": 51,
+              "nation": "Denmark",
+              "born": "2005-09-22",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Jamaika",
+              "baseStrength": 50,
+              "nation": "Sweden",
+              "born": "2004-12-23",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "2 pensionati e erflavion",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "erflavion",
+              "baseStrength": 51,
+              "nation": "Italy",
+              "born": "2006-02-11",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "XDxxSNIPEZ",
+              "baseStrength": 50,
+              "nation": "Italy",
+              "born": "2008-07-18",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Pummino",
+              "baseStrength": 52,
+              "nation": "Italy",
+              "born": "2005-07-08",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "COMEBACKK",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Mayrox",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2007-01-02",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Taraking",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2001-10-19",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Bellamyyy.",
+              "baseStrength": 52,
+              "nation": "Switzerland",
+              "born": "2008-07-08",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Toon Esport",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Damskey7",
+              "baseStrength": 52,
+              "nation": "Belgium",
+              "born": "2007-05-14",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "E4zim7",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2001-10-15",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Esté.",
+              "baseStrength": 51,
+              "nation": "Belgium",
+              "born": "2006-11-06",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "spořka life",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Grankiiz",
+              "baseStrength": 50,
+              "nation": "Czech Republic",
+              "born": "2006-11-12",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Numby",
+              "baseStrength": 51,
+              "nation": "Belgium",
+              "born": "2008-11-10",
+              "age": 18,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "filipgomuj",
+              "baseStrength": 50,
+              "nation": "Czech Republic",
+              "born": "2005-06-07",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "RASH",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Cubby.",
+              "baseStrength": 50,
+              "nation": "England",
+              "born": "2004-06-05",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "charm",
+              "baseStrength": 51,
+              "nation": "England",
+              "born": "2006-02-19",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "tij",
+              "baseStrength": 50,
+              "nation": "England",
+              "born": "2007-08-05",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Piston Cup",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "xTimo97",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "2003-07-04",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "G0tch",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2001-02-19",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Yeetcchy",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "2003-04-07",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "rumble mains",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Uhh Fenzq",
+              "baseStrength": 50,
+              "nation": "England",
+              "born": "2002-09-26",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "mineuqs",
+              "baseStrength": 50,
+              "nation": "Sweden",
+              "born": "2005-10-07",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Bennimastr",
+              "baseStrength": 50,
+              "nation": "Belgium",
+              "born": "2006-03-26",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Little Gigantes",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "aminn.",
+              "baseStrength": 50,
+              "nation": "France",
+              "born": "2006-02-03",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "trstn",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2003-08-03",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "aiiqa",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2001-02-13",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "cruasán con café",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "J7LM",
+              "baseStrength": 50,
+              "nation": "Spain",
+              "born": "2003-07-18",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dani",
+              "baseStrength": 50,
+              "nation": "Portugal",
+              "born": "2001-07-13",
+              "age": 25
+            },
+            {
+              "name": "Brow",
+              "baseStrength": 50,
+              "nation": "Portugal",
+              "born": "2005-09-04",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "NOVA-X",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "Myzxik",
+              "baseStrength": 50,
+              "nation": "Germany",
+              "born": "2003-08-15",
+              "age": 23,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Blezzy",
+              "baseStrength": 50,
+              "nation": "Sweden",
+              "born": "2001-02-05",
+              "age": 25,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Slay",
+              "baseStrength": 51,
+              "nation": "France",
+              "born": "2007-05-12",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "PoksPoks",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "sami",
+              "baseStrength": 50,
+              "nation": "Finland",
+              "born": "2000-08-12",
+              "age": 26
+            },
+            {
+              "name": "aktn",
+              "baseStrength": 51,
+              "nation": "Finland",
+              "born": "2002-09-24",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Tukia",
+              "baseStrength": 50,
+              "nation": "Finland",
+              "born": "2005-11-08",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "speedstar",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "54 cio",
+              "baseStrength": 51,
+              "nation": "Poland",
+              "born": "2004-02-07",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "RezZa",
+              "baseStrength": 50,
+              "nation": "England",
+              "born": "2004-10-17",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Raul",
+              "baseStrength": 50,
+              "nation": "Germany",
+              "born": "2004-12-13",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "greek tingz",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "blaze_rl.",
+              "baseStrength": 50,
+              "nation": "Portugal",
+              "born": "2005-10-13",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Strixzz.",
+              "baseStrength": 51,
+              "nation": "England",
+              "born": "2002-01-06",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "jt_.",
+              "baseStrength": 50,
+              "nation": "England",
+              "born": "2004-08-21",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "best of BESC",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 EU Opens)",
+          "players": [
+            {
+              "name": "cymitry",
+              "baseStrength": 50,
+              "nation": "Germany",
+              "born": "2007-12-13",
+              "age": 18,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "qn0ah",
+              "baseStrength": 51,
+              "nation": "England",
+              "born": "2007-01-02",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Azre",
+              "baseStrength": 50,
+              "nation": "Belgium",
+              "born": "2006-11-14",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "na",
+      "teams": [
+        {
+          "name": "Dignitas",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "bora",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2004-10-09",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Evoh",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2007-05-12",
+              "age": 19
+            },
+            {
+              "name": "Fiv3Up",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2006-07-11",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "Fellas",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Jazii",
+              "baseStrength": 53,
+              "nation": "Germany",
+              "born": "2004-05-04",
+              "age": 22
+            },
+            {
+              "name": "Andy",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2004-04-01",
+              "age": 22
+            },
+            {
+              "name": "pzy",
+              "baseStrength": 55,
+              "nation": "Austria",
+              "born": "2003-05-12",
+              "age": 23
+            }
+          ]
+        },
+        {
+          "name": "Freedom",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Beasty",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2005-10-13",
+              "age": 21
+            },
+            {
+              "name": "monk",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2010-04-30",
+              "age": 16
+            },
+            {
+              "name": "Nitrous",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2002-06-26",
+              "age": 24
+            }
+          ]
+        },
+        {
+          "name": "Strictly Business",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "RelatingWave",
+              "baseStrength": 55,
+              "nation": "England",
+              "born": "2002-09-16",
+              "age": 24
+            },
+            {
+              "name": "Aqua",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2006-12-21",
+              "age": 19
+            },
+            {
+              "name": "Crispy",
+              "baseStrength": 54,
+              "nation": "England",
+              "born": "2006-06-03",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "Virtus.pro",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "2Piece",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2006-05-17",
+              "age": 20
+            },
+            {
+              "name": "Tawk",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2007-08-22",
+              "age": 19
+            },
+            {
+              "name": "Wahvey",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2007-05-10",
+              "age": 19
+            }
+          ]
+        },
+        {
+          "name": "The Immigrants",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Creamz",
+              "baseStrength": 54,
+              "nation": "Wales",
+              "born": "2004-04-19",
+              "age": 22
+            },
+            {
+              "name": "Speed",
+              "baseStrength": 53,
+              "nation": "England",
+              "born": "2001-02-26",
+              "age": 25
+            },
+            {
+              "name": "hazo",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2006-01-13",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "AWD",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "wellace",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2004-07-13",
+              "age": 22
+            },
+            {
+              "name": "AYYJAYY",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2002-12-10",
+              "age": 23
+            },
+            {
+              "name": "Druee",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2005-05-05",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "LOB",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "oath",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-01-28",
+              "age": 21
+            },
+            {
+              "name": "Ahduhm",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2004-06-10",
+              "age": 22
+            },
+            {
+              "name": "hockE",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2003-07-03",
+              "age": 23
+            }
+          ]
+        },
+        {
+          "name": "narnina",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "bon",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2007-09-08",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Shea",
+              "baseStrength": 55,
+              "nation": "United States",
+              "born": "2008-03-12",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Paarth",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2005-04-13",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "Gee.G Mobil2 Racing",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Solar",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2006-03-14",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "repeat",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2003-10-25",
+              "age": 23
+            },
+            {
+              "name": "ayjacks",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2001-05-13",
+              "age": 25
+            }
+          ]
+        },
+        {
+          "name": "90210",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "dvo",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2008-05-04",
+              "age": 18
+            },
+            {
+              "name": "matter",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2005-05-19",
+              "age": 21
+            },
+            {
+              "name": "xpurt",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2005-04-10",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "Zookeepers",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "S5-Cosmic",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2006-07-14",
+              "age": 20
+            },
+            {
+              "name": "Angel",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2002-07-08",
+              "age": 24
+            },
+            {
+              "name": "Tool",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2002-11-18",
+              "age": 24
+            }
+          ]
+        },
+        {
+          "name": "nodope",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "arju",
+              "baseStrength": 52,
+              "nation": "Italy",
+              "born": "2002-11-04",
+              "age": 24
+            },
+            {
+              "name": "night.",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-05-12",
+              "age": 21
+            },
+            {
+              "name": "simas",
+              "baseStrength": 54,
+              "nation": "Lithuania",
+              "born": "2005-10-09",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "CLANKA KILLAS",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "landen",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2003-03-08",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "maclaine",
+              "baseStrength": 54,
+              "nation": "Canada",
+              "born": "2006-03-20",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "brad",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2004-06-19",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Applesauce 2.0",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "SlaYeR",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2003-10-18",
+              "age": 23
+            },
+            {
+              "name": "SnoaF",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2001-07-14",
+              "age": 25
+            },
+            {
+              "name": "Tacostash84",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2004-05-28",
+              "age": 22
+            }
+          ]
+        },
+        {
+          "name": "Pashun",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "MergedEmu",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2005-03-16",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "yukon",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2006-12-13",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Rockii",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2002-05-08",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "NBC",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "luckyt.",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2006-08-07",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Cid Meka",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2003-12-09",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "NightbearG",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-11-08",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "sticky",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "tone.",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2003-08-21",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "PigChaos",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2007-12-19",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "N8",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-12-03",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Dangerous Ducks",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Undertow",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2003-11-20",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Klexic",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2005-09-18",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "hunter",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-11-20",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "ROCKS FOR BRAINS",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "zee",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2005-07-20",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Lotta wins",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-10-05",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Woodyirl",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-12-19",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Vip end em",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Buyable",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2005-11-24",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "VipKux",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2004-04-27",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Sekaid_rl",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2002-09-26",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Limitations",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Zyoki31",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2004-08-15",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "bluh",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2008-11-16",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Stab",
+              "baseStrength": 54,
+              "nation": "Canada",
+              "born": "2006-08-09",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Celerymen and Astronauts",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Azumii",
+              "baseStrength": 54,
+              "nation": "Mexico",
+              "born": "2007-01-12",
+              "age": 19,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "dogtoot",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2004-10-19",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Krishan",
+              "baseStrength": 52,
+              "nation": "Canada",
+              "born": "2006-06-15",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Three Guys One Car",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Pokeman035",
+              "baseStrength": 52,
+              "nation": "Canada",
+              "born": "2004-02-12",
+              "age": 22
+            },
+            {
+              "name": "Cybur.",
+              "baseStrength": 54,
+              "nation": "Canada",
+              "born": "2004-12-15",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "series.",
+              "baseStrength": 54,
+              "nation": "Canada",
+              "born": "2006-06-03",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "bmaster duck",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "billiam359",
+              "baseStrength": 54,
+              "nation": "Canada",
+              "born": "2003-11-26",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Enchanted",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2006-08-21",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Duck",
+              "baseStrength": 54,
+              "nation": "Canada",
+              "born": "1998-07-22",
+              "age": 28
+            }
+          ]
+        },
+        {
+          "name": "CBL",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Tounn",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2004-02-25",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "syed.",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2004-01-20",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "KJ",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2002-09-06",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "dibben dots",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "marv",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-11-08",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "jp.",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2005-07-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "dibben",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2002-05-26",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "The Miracle Run",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Chief Beef",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-09-01",
+              "age": 23
+            },
+            {
+              "name": "Tenacity",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "1998-06-19",
+              "age": 28
+            },
+            {
+              "name": "VNCE",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2004-12-17",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "kev and others",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "KevoReyy",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2002-01-12",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "yowiz",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-09-18",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Shirou",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-11-14",
+              "age": 23,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Peanut Butter Tagalongs",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "pufferfishguy",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2006-03-10",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "pattyy",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2002-09-02",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Killermoth",
+              "baseStrength": 54,
+              "nation": "United States",
+              "born": "2002-05-14",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "rat",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Roxrz",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-11-03",
+              "age": 21
+            },
+            {
+              "name": "Cixdvs",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2005-05-10",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "what2taps",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-10-09",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "100x Solis",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "lena",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2006-10-01",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Knowsis",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-06-11",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Rome.",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2007-01-02",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "VAMOS",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "zinvez",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2007-09-06",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Satsz",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2005-06-17",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "RealSynx",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2006-03-16",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "LFK",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "kRs",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2007-08-11",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "LEUMYY",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2003-03-24",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "TrashSpeedy",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2001-10-09",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "¨give me a chance¨- jota",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "jotaerre",
+              "baseStrength": 53,
+              "nation": "Mexico",
+              "born": "2007-12-11",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Peepsy",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2006-12-07",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Serucie",
+              "baseStrength": 53,
+              "nation": "Mexico",
+              "born": "2004-10-23",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Flip Reset Mafia",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Nxtro",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2006-08-09",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "drewrll",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2008-07-24",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "rich",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2002-09-16",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Top Shelf",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "dalton",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2002-04-03",
+              "age": 24
+            },
+            {
+              "name": "taysech",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2002-06-11",
+              "age": 24
+            },
+            {
+              "name": "TSabin",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2007-09-18",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Poutineville",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Mega.",
+              "baseStrength": 53,
+              "nation": "Canada",
+              "born": "2006-03-16",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Arozy",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2006-04-09",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Somening",
+              "baseStrength": 52,
+              "nation": "Canada",
+              "born": "2008-07-26",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Reapers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Massaint",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-01-02",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dr.Brown",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2002-01-02",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Strinth",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2007-05-20",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Buvekson",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "brsn",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-05-12",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Vekg",
+              "baseStrength": 53,
+              "nation": "Mexico",
+              "born": "2004-01-16",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Buist",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2005-07-16",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Oreo",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "futurinho",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2006-10-03",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "dashrl11",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2005-02-05",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "zapper",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2001-02-17",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Luvrs",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Messi10",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2007-05-24",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "gjm",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-03-02",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Hotarubi",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2003-07-24",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "GNK",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "KuRupT",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2004-04-05",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Garenn",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-08-19",
+              "age": 24
+            },
+            {
+              "name": "bustt.",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2005-01-10",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Monkey Bars",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Jxdefufu",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-07-16",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Johnkamii",
+              "baseStrength": 52,
+              "nation": "Canada",
+              "born": "2003-08-23",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mynt",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2007-08-09",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "KCG Chaos",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Ant",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-05-04",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "brock.",
+              "baseStrength": 52,
+              "nation": "Mexico",
+              "born": "2006-07-12",
+              "age": 20,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Takua",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2003-12-15",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "COTEN",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Gribble",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2003-07-10",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Excelst",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-02-01",
+              "age": 23
+            },
+            {
+              "name": "PeepTheSkill",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2005-03-11",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "Blizzard jam",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "WillyPilly",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2005-02-13",
+              "age": 21,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Toaster",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2005-01-26",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Lebonbon",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2005-06-05",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Monkey Men",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Tip",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2003-07-12",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Carved",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2008-11-26",
+              "age": 17,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Acuity",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2004-01-12",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "St. Clair Gold",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "vBell.",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2004-10-25",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Barist",
+              "baseStrength": 52,
+              "nation": "Italy",
+              "born": "2001-02-02",
+              "age": 25
+            },
+            {
+              "name": "Fabso",
+              "baseStrength": 51,
+              "nation": "Germany",
+              "born": "2003-01-07",
+              "age": 23
+            }
+          ]
+        },
+        {
+          "name": "Brainrot",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Genoh",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2007-09-18",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Mÿntii",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2001-06-21",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "purzxx.",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-01-06",
+              "age": 22,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Larry Esports ₍^. .^₎⟆",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Pika",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2006-03-18",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Warpvio",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2001-06-11",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Bolt",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-09-24",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "the return II",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "garcia",
+              "baseStrength": 53,
+              "nation": "United States",
+              "born": "2002-09-26",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Liv",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-05-28",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Zach",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2009-11-05",
+              "age": 17
+            }
+          ]
+        },
+        {
+          "name": "GenX",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Reshiram",
+              "baseStrength": 52,
+              "nation": "France",
+              "born": "2006-04-10",
+              "age": 20
+            },
+            {
+              "name": "madmaxrk",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-04-19",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Skillz.",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2001-09-11",
+              "age": 25
+            }
+          ]
+        },
+        {
+          "name": "TMZ",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "ZAŦH",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-10-02",
+              "age": 24
+            },
+            {
+              "name": "Melodic",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-08-21",
+              "age": 22
+            },
+            {
+              "name": "Tyber.",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2006-09-20",
+              "age": 20
+            }
+          ]
+        },
+        {
+          "name": "Bootiful",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "ha ha boo",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2008-03-08",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Jaxzynn",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2002-05-18",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MxNorth",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2005-04-21",
+              "age": 21
+            }
+          ]
+        },
+        {
+          "name": "NOT WITH YOU ESPORTS",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "LuCa",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-08-07",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "ren",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2005-08-10",
+              "age": 21
+            },
+            {
+              "name": "Aries",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2006-07-04",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Les Taps",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Nibra",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2002-11-05",
+              "age": 24
+            },
+            {
+              "name": "Draz",
+              "baseStrength": 50,
+              "nation": "Canada",
+              "born": "2004-06-15",
+              "age": 22
+            },
+            {
+              "name": "Pyrix",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2005-05-22",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Fear",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Ryolite",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2002-09-18",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Cokita",
+              "baseStrength": 50,
+              "nation": "Mexico",
+              "born": "2004-03-11",
+              "age": 22
+            },
+            {
+              "name": "Boopy",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2006-02-15",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "hoopsies",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "dny",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2006-02-07",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "iammany6",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-09-04",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Siege",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2007-08-25",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Team CSM",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Mikasa",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2002-01-28",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Page.",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2007-12-17",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Bmanrocket",
+              "baseStrength": 50,
+              "nation": "Canada",
+              "born": "2004-09-12",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Bag Work",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Hesi",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-12-24",
+              "age": 23
+            },
+            {
+              "name": "diaz",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-01-23",
+              "age": 22
+            },
+            {
+              "name": "Arsenal",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-03-16",
+              "age": 24
+            }
+          ]
+        },
+        {
+          "name": "The Night Begins to Shine",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Lenoxifys",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2002-01-20",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Rockyy.",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2007-09-28",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Zulfi",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2003-12-15",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Rod Wave Elite",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "wghosty",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2002-01-06",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "AquÆxo",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-06-17",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "yags",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2005-10-17",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "lil critters",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "anti",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2003-08-15",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MGill",
+              "baseStrength": 52,
+              "nation": "Canada",
+              "born": "2006-03-04",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "lyrics",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2001-10-05",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Lazura",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "PROZAC",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2005-11-06",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Gengar Genear",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2001-08-08",
+              "age": 25
+            },
+            {
+              "name": "Anoh",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2001-02-13",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Team Silenced Academy",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Vaiofoxx xX",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-11-02",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "breezy_83",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2007-08-15",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Div",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2005-10-01",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "tech deck",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Steez.",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-09-06",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Baaron",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2005-11-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Brandon",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-02-11",
+              "age": 23
+            }
+          ]
+        },
+        {
+          "name": "Wagoogus Jr.",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Bumpin",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2001-01-19",
+              "age": 25
+            },
+            {
+              "name": "surreal",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2003-08-31",
+              "age": 23
+            },
+            {
+              "name": "Mile",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2001-11-21",
+              "age": 24
+            }
+          ]
+        },
+        {
+          "name": "Shanghai Sharks",
+          "needsVerification": false,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Rizzo",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "1997-05-26",
+              "age": 29
+            },
+            {
+              "name": "Chicago",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2001-06-12",
+              "age": 25
+            },
+            {
+              "name": "JKnaps",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "1999-09-30",
+              "age": 27
+            }
+          ]
+        },
+        {
+          "name": "JPM",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "DoooDoooFart",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2005-11-12",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "chez",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-05-29",
+              "age": 24
+            },
+            {
+              "name": "bioszn_",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2004-02-21",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Telephone Pole",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "TenPieceNugget",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-10-05",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Exorari",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2004-04-01",
+              "age": 22
+            },
+            {
+              "name": "Silk.",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2006-12-01",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Buckos",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Tvaristo",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2004-10-22",
+              "age": 22
+            },
+            {
+              "name": "Sharp",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2001-07-19",
+              "age": 25
+            },
+            {
+              "name": "rdinkz",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2001-10-01",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Belly Flop",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "BrodyStampede",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2008-03-16",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Kruncho",
+              "baseStrength": 51,
+              "nation": "Canada",
+              "born": "2006-02-07",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Codyy",
+              "baseStrength": 52,
+              "nation": "United States",
+              "born": "2007-12-01",
+              "age": 18,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "flying hedgehog",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": ".rs",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2001-06-05",
+              "age": 25,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Vade",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2003-03-08",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "MANIELIWNL",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2007-05-26",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Levit8",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Logan",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2004-12-17",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Sheff.",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2005-01-24",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Yoshi",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2005-09-18",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Goated With The Sauce (GWTS)",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "feebs",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-06-07",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Ulttor",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2005-05-04",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "oxy",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2006-07-20",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "MUZ",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Uptqke",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2003-03-24",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "mehsii",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2003-08-09",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "zenumm",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2003-07-04",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Jushimpton",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "sjmpson",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "1996-05-29",
+              "age": 30
+            },
+            {
+              "name": "Customsrl",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-02-07",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "josh",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-10-25",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Passion FC",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Lyquid",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-01-16",
+              "age": 24,
+              "generated": [
+                "nation",
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Dimes",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2006-11-04",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Timing on tt",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2003-04-23",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "UTD JV",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Pyre",
+              "baseStrength": 50,
+              "nation": "Canada",
+              "born": "2003-04-15",
+              "age": 23,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "jerado21",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2006-08-19",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Zafido",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2005-01-28",
+              "age": 21,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "Do Nothingers",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Peepery",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2002-01-24",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "bob67",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2005-11-26",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Tae",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2004-01-12",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "KCG K9",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "zrrn",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2003-12-27",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "rexz",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2002-09-04",
+              "age": 24,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "jalon",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2004-06-15",
+              "age": 22,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        },
+        {
+          "name": "WFF",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Wizz",
+              "baseStrength": 51,
+              "nation": "Greece",
+              "born": "2006-08-01",
+              "age": 20
+            },
+            {
+              "name": "Fast_rll",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2006-03-24",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "Forky",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2001-08-27",
+              "age": 25
+            }
+          ]
+        },
+        {
+          "name": "Father and Sons",
+          "needsVerification": true,
+          "source": "https://liquipedia.net/rocketleague/ (2026 NA Opens)",
+          "players": [
+            {
+              "name": "Vaile.",
+              "baseStrength": 51,
+              "nation": "United States",
+              "born": "2006-12-17",
+              "age": 19,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "xray",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2008-11-24",
+              "age": 17,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            },
+            {
+              "name": "korupp",
+              "baseStrength": 50,
+              "nation": "United States",
+              "born": "2006-04-09",
+              "age": 20,
+              "generated": [
+                "born"
+              ],
+              "needsVerification": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sam",
+      "teams": []
+    },
+    {
+      "id": "oce",
+      "teams": []
+    },
+    {
+      "id": "mena",
+      "teams": []
+    },
+    {
+      "id": "apac",
+      "teams": []
+    },
+    {
+      "id": "ssa",
+      "teams": []
+    }
+  ]
+}

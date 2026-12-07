@@ -5,7 +5,7 @@
   window.__uxTournamentBrowser = true;
 
   const T = (text, vars) => esc(tl(text, vars));
-  const state = { region: '', event: '' };
+  const state = { season: 0, region: '', event: '' };
   const style = document.createElement('style');
   style.textContent = '.ut-controls{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px}.ut-controls label{display:flex;flex-direction:column;gap:5px}.ut-controls select{max-width:min(100%,520px)}.ut-section{margin:18px 0}.ut-rounds{display:flex;align-items:flex-start;gap:14px;overflow:auto;padding-bottom:12px}.ut-round{flex:0 0 235px}.ut-round h4{margin:0 0 8px}.ut-match{border:1px solid var(--border, #555);border-radius:5px;margin:0 0 8px;overflow:hidden}.ut-side{display:flex;gap:8px;justify-content:space-between;padding:7px}.ut-side+.ut-side{border-top:1px solid var(--border, #555)}.ut-side.won{font-weight:bold}.ut-note{opacity:.75;margin:10px 0}';
   document.head.appendChild(style);
@@ -43,7 +43,7 @@
   }
   const name = (id) => {
     if (id == null || id < 0) return T('To be decided');
-    const t = teamById(id) || (((C().intl || {}).nations || []).find((n) => n.id === id));
+    const t = teamById(id) || pastTeams.find((n) => n.id === id) || (((C().intl || {}).nations || []).find((n) => n.id === id));
     return esc(t ? t.name : tl('Unknown participant'));
   };
   function score(slot, id, fixtures) {
@@ -132,12 +132,46 @@
     if (rest.length) sections.push('<section class="ut-section"><h3>' + T('Bracket') + '</h3>' + slotsHtml(rest, fixtures) + '</section>');
     return sections.join('');
   }
+  const records = {};
+  let pastTeams = [];
+  function loadSeason(n) {
+    if (records[n]) return;
+    records[n] = 'loading';
+    const done = (r) => { records[n] = r; if (state.season === n) render(); };
+    window.hub.getSeasonHistory(n).then((r) => done(r && r.ok && r.record ? r.record : null)).catch(() => done(null));
+  }
   function browser() {
-    const c = C(), all = entries(c), regs = regions(c), list = all.filter((x) => !state.region || !x.region || x.region === state.region);
+    const live = C(), seasons = [live.season].concat((live.seasonHistory || []).map((h) => h.season).filter((n) => n < live.season).sort((a, b) => b - a));
+    if (!state.season || !seasons.includes(state.season)) state.season = live.season;
+    const past = state.season !== live.season;
+    if (past) loadSeason(state.season);
+    const rec = past ? records[state.season] : null;
+    pastTeams = rec && rec !== 'loading' ? rec.teams || [] : [];
+    const seasonSel = '<label>' + T('Season') + '<select data-ut="season">' + seasons.map((n) => '<option value="' + n + '"' + (n === state.season ? ' selected' : '') + '>' + esc(tl('Season {n}', { n }) + (n === live.season ? ' · ' + tl('Current') : '')) + '</option>').join('') + '</select></label>';
+    let c = live;
+    if (past) {
+      if (!rec || rec === 'loading') return '<div class="ut-controls">' + seasonSel + '</div><p class="ut-note">' + T(rec === 'loading' ? 'Loading…' : 'This season’s record is no longer available.') + '</p>';
+      const hist = live.seasonHistory || [], mine = hist.find((h) => h.season === state.season), prev = hist.filter((h) => h.season < state.season).sort((a, b) => b.season - a.season)[0];
+      const dateKey = (value) => String(value || '').replace(/^(\d{4}):(\d{2})-\s*(\d{2})$/, '$1-$2-$3');
+      const inSeason = (e) => {
+        if (e.season != null) return e.season === state.season;
+        const d = dateKey(e.startDate || e.start || e.endDate);
+        return !!mine && !!d && d <= dateKey(mine.endDate) && (!prev || d > dateKey(prev.endDate));
+      };
+      const pick = (list) => (list || []).filter(inSeason);
+      c = { ...live, events: rec.events || [], regionEvents: rec.regionEvents || {}, fixtures: (rec.fixtures || []).concat(live.fixtures || []),
+        uxMajors: live.uxMajors && { events: pick(live.uxMajors.events) },
+        tierB: live.tierB && { regions: live.tierB.regions, cups: [] },
+        duels: live.duels && { events: pick(live.duels.events) },
+        intl: live.intl && { ...live.intl, cups: pick(live.intl.cups) },
+        customTournaments: live.customTournaments && { events: pick(live.customTournaments.events) },
+        uxClub: live.uxClub && { inv: pick(live.uxClub.inv), shows: pick(live.uxClub.shows) } };
+    }
+    const all = entries(c), regs = regions(c), list = all.filter((x) => !state.region || !x.region || x.region === state.region);
     const chosen = list.find((x) => x.key === state.event) || list[0];
     const regionName = (id) => ((regs.find((r) => r.id === id) || {}).name || id);
     const options = (values, selected) => values.map(([v, n]) => '<option value="' + esc(v) + '"' + (v === selected ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
-    const controls = '<div class="ut-controls"><label>' + T('Region') + '<select data-ut="region">' + options([['', tl('All regions')]].concat(regs.map((r) => [r.id, r.name || r.id])), state.region) + '</select></label>' +
+    const controls = '<div class="ut-controls">' + seasonSel + '<label>' + T('Region') + '<select data-ut="region">' + options([['', tl('All regions')]].concat(regs.map((r) => [r.id, r.name || r.id])), state.region) + '</select></label>' +
       '<label>' + T('Tournament') + '<select data-ut="event">' + options(list.map((x) => [x.key, (x.event.startDate || x.event.start || '') + ' · ' + x.event.name + (x.region ? ' · ' + regionName(x.region) : '')]), chosen ? chosen.key : '') + '</select></label></div>';
     return controls + (chosen ? '<h2>' + esc(chosen.event.name) + (chosen.region ? ' · ' + esc(regionName(chosen.region)) : '') + '</h2>' + details(chosen, c) : '<p class="ut-note">' + T('No tournaments are available.') + '</p>');
   }
@@ -151,7 +185,8 @@
   document.addEventListener('change', (event) => {
     const el = event.target;
     if (!el || !el.dataset || !el.dataset.ut) return;
-    if (el.dataset.ut === 'region') { state.region = el.value; state.event = ''; }
+    if (el.dataset.ut === 'season') { state.season = Number(el.value); state.event = ''; }
+    else if (el.dataset.ut === 'region') { state.region = el.value; state.event = ''; }
     else if (el.dataset.ut === 'event') state.event = el.value;
     else return;
     event.stopImmediatePropagation();

@@ -10,7 +10,7 @@ const SEASON_WAGES = 19000; // 53 weeks x 350, rounded up
 
 // A copy of `base` (the game data with the 16 extra clubs) where every region is filled to 64 clubs.
 function poolReal(base) {
-  const { active, reserve } = L.loadU64(base, [L.EXTRA_FILE, base.tierBWorld || L.DEFAULT_FILE, L.U64_FILE]);
+  const { active, reserve } = L.loadU64(base, [L.EXTRA_FILE, base.tierBWorld || L.DEFAULT_FILE, ...L.U64_FILES]);
   const toGame = ({ players, homeRegion, region, needsVerification, source, ...extra }) => ({
     ...extra, // World-editor edits (tag, colours, logo ...) ride along
     strength: Math.round(players.reduce((a, p) => a + p.baseStrength, 0) / players.length),
