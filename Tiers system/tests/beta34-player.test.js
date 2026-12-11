@@ -1,5 +1,5 @@
 'use strict';
-// beta.34 Player Career: it plays the unmodified game, a new one included (no tournaments of ours). Also the calendar,
+// beta.34 Player Career: normal careers keep the game's club pool, with match development. Also the calendar,
 // Academy and Tier B duel rules of that update.
 const assert = require('assert');
 const fs = require('fs');
@@ -15,7 +15,7 @@ const engine = require('../src/engine/btier-state').wrapEngine(require(file), { 
 const mkRand = (seed) => { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; };
 const config = (E, extra) => ({ teamName: 'Team Vitality', real: JSON.parse(JSON.stringify(real)), startDate: E.careerStartFor(2027), calendar: 'rlcs', economy: 'real', ...extra });
 
-// ---------- a Player Career saved on the unmodified game keeps playing it (without the Y features, which add to it) ----------
+// ---------- a Player Career saved on the unmodified game can continue ----------
 const play = (E, st, rand, days) => {
   for (let i = 0; i < days; i++) {
     const r = E.advance(st, rand, 'day');
@@ -24,16 +24,15 @@ const play = (E, st, rand, days) => {
   }
   return st;
 };
-// the ceremonies and the Season Almanac run in this career too (user's choice, 2026-11-29 / 30); what they keep is their own, the game's part stays untouched
-const CEREMONY = ['uxAwards', 'uxCabinet', 'uxStand', 'uxGala', 'uxAlmanac'];
 const playerCfg = (E, extra) => config(E, { mode: 'player', playerName: 'Probe', playerRating: 70, ...extra });
 const saved = JSON.stringify(plain.generateLeague(playerCfg(plain), mkRand(7)));
-const run = (E) => JSON.parse(JSON.stringify(play(E, JSON.parse(saved), mkRand(9), 120), (k, v) => (['createdAt', 'savedAt', 'playerTalk', 'playerTick', 'talkPct', 'uxRanked', ...CEREMONY].includes(k) ? undefined : v)));
-assert.deepStrictEqual(run(engine), run(plain));
+const continued = play(engine, JSON.parse(saved), mkRand(9), 120);
+assert(continued.currentDate > JSON.parse(saved).currentDate && !continued.tierB && !continued.u64);
+assert(continued.players.some((p) => p.uxFitness), 'existing careers receive match development');
 
-// ---------- a new Player Career is the game's too ----------
-const fresh = (E) => JSON.parse(JSON.stringify(play(E, E.generateLeague(playerCfg(E), mkRand(7)), mkRand(9), 120), (k, v) => (['createdAt', 'savedAt', 'playerTalk', 'playerTick', 'talkPct', 'uxRanked', ...CEREMONY].includes(k) ? undefined : v)));
-assert.deepStrictEqual(fresh(engine), fresh(plain));
+// ---------- a new Normal Player Career keeps the game's clubs ----------
+const fresh = engine.generateLeague(playerCfg(engine), mkRand(7));
+assert(!fresh.tierB && !fresh.u64 && fresh.teams.length === JSON.parse(saved).teams.length);
 // ...and the new-career list carries the game's clubs with the game's figures for it
 const list = engine.clubPreview(real);
 for (const r of plain.clubPreview(real)) {

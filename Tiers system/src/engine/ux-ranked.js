@@ -4,6 +4,7 @@ const START = 1660, DUEL_START = 1200, VERSION = 3, MAX_DAILY = 100;
 const FORMATS = ['1v1', '2v2', '3v3'];
 const ELO_K = { '1v1': 6, '2v2': 16, '3v3': 7 };
 const MATCH_BONUS = { '1v1': 0.02, '2v2': 0.035, '3v3': 0.07 };
+const development = typeof window === 'undefined' ? require('./ux-development') : null;
 const RANK_NAMES = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Champion', 'Grand Champion'];
 const ROMAN = ['I', 'II', 'III', 'IV'];
 const CUTOFFS = {
@@ -107,6 +108,7 @@ function finish(state, format, sides, won, record = true) {
     if (!data.players[p.id]) data.players[p.id] = {};
     data.players[p.id][format] = p.after;
   }
+  if (development) for (const side of sides) for (const p of side) development.work(p, state.currentDate, 'ranked');
   const match = { date: state.currentDate, format, won, sides: changes };
   if (record) {
     data.history.push(match);
@@ -115,30 +117,42 @@ function finish(state, format, sides, won, record = true) {
   return { ok: true, rankedMatch: match };
 }
 
-function winChance(sides) {
-  const strength = sides.map((side) => side.reduce((sum, p) => sum + p.rating, 0) / side.length);
+function winChance(sides, date) {
+  const strength = sides.map((side) => side.reduce((sum, p) => sum + p.rating - (development ? Math.floor(development.fatigue(p, date) / 20) : 0), 0) / side.length);
   return Math.max(0.1, Math.min(0.9, 1 / (1 + Math.pow(10, (strength[1] - strength[0]) / 30))));
 }
 function simulated(state, format, playerId, rand) {
   const found = matchmake(state, format, playerId, rand, false);
   if (!found.ok) return found;
-  return finish(state, format, found.sides, rand() < winChance(found.sides));
+  return finish(state, format, found.sides, rand() < winChance(found.sides, state.currentDate));
 }
 function queue(state, format, playerId, rand = Math.random) {
   if (state && state.uxRanked && state.uxRanked.pending) return { ok: false, error: 'Finish or cancel your queued ranked match first.' };
   return simulated(state, format, playerId, rand);
 }
 
-function setAuto(state, playerId, games, formats) {
+function setAuto(state, playerId, games, formats, maxFatigue) {
   if (!state || !Array.isArray(state.players) || !Array.isArray(state.teams)) return { ok: false, error: 'No career is open.' };
   const club = state.teams.find((t) => t.id === state.userTeamId);
   const player = state.players.find((p) => p.id === playerId && !p.retired);
   if (!Number.isSafeInteger(playerId) || !player || (state.mode === 'player' ? playerId !== state.userPlayerId : !club || !(club.playerIds || []).includes(playerId))) return { ok: false, error: 'Choose an active player from your club.' };
   if (!Number.isInteger(games) || games < 0 || games > MAX_DAILY) return { ok: false, error: 'Choose between 0 and 100 games per day.' };
+  if (maxFatigue != null && (!Number.isInteger(maxFatigue) || maxFatigue < 0 || maxFatigue > 100)) return { ok: false, error: 'Choose a fatigue limit between 0 and 100.' };
   if (!Array.isArray(formats) || formats.some((f) => !FORMATS.includes(f)) || new Set(formats).size !== formats.length || (games > 0 && !formats.length)) return { ok: false, error: 'Choose at least one valid playlist.' };
   syncResets(state);
   const data = store(state), old = data.auto[playerId];
-  data.auto[playerId] = { games, formats: formats.slice(), cursor: old ? old.cursor || 0 : 0, lastDay: state.currentDate, lastPlayed: 0, error: '' };
+  data.auto[playerId] = { games, formats: formats.slice(), maxFatigue: maxFatigue == null ? null : maxFatigue, cursor: old ? old.cursor || 0 : 0, lastDay: state.currentDate, lastPlayed: 0, error: '' };
+  return { ok: true };
+}
+function setAutoSquad(state, games, formats, maxFatigue) {
+  const club = state && Array.isArray(state.teams) && state.teams.find((t) => t.id === state.userTeamId);
+  if (!club || !Array.isArray(state.players)) return { ok: false, error: 'No career is open.' };
+  const ids = state.mode === 'player' ? [state.userPlayerId] : (club.playerIds || []).filter((id) => state.players.some((p) => p.id === id && !p.retired));
+  if (!ids.length) return { ok: false, error: 'Choose an active player from your club.' };
+  for (const id of ids) {
+    const result = setAuto(state, id, games, formats, maxFatigue);
+    if (!result.ok) return result;
+  }
   return { ok: true };
 }
 function autoOrder(formats) {
@@ -222,6 +236,7 @@ function worldDaily(state) {
     if (!Number.isSafeInteger(p.id) || !Number.isFinite(p.rating) || typeof region !== 'string' || !region) {
       missing.push(p.name || String(p.id)); continue;
     }
+    if (development && development.fatigue(p, state.currentDate) >= development.AI_REST) continue;
     const key = region.replace(/_b$/, '');
     if (!regions.has(key)) regions.set(key, []);
     regions.get(key).push(p);
@@ -258,7 +273,7 @@ function worldDaily(state) {
             else group.push(available.splice(right, 1)[0]);
           }
           const sides = balancedSides(state, format, group.map((x) => x.player));
-          finish(state, format, sides, rand() < winChance(sides), false);
+          finish(state, format, sides, rand() < winChance(sides, state.currentDate), false);
           for (const entry of group) entry.played++;
         }
       }
@@ -268,6 +283,16 @@ function worldDaily(state) {
   data.worldErrors = errors;
   data.worldDay = state.currentDate;
   return stats;
+}
+// Room kept for a scrim today or tomorrow, so ranked games never fill the fatigue limit before it is played.
+function scrimReserve(state, player) {
+  const scrims = state.uxScrims, limit = new Date(state.currentDate + 'T12:00:00Z');
+  limit.setUTCDate(limit.getUTCDate() + 1);
+  const last = limit.toISOString().slice(0, 10);
+  if (!scrims || !Array.isArray(scrims.list)) return 0;
+  const club = state.teams.find((t) => t.id === state.userTeamId);
+  if (!club || !(club.playerIds || []).includes(player.id) && player.id !== state.userPlayerId) return 0;
+  return scrims.list.filter((x) => x.status === 'scheduled' && x.date <= last).reduce((sum, x) => sum + development.LOAD.scrim * ((x.bo + 1) >> 1), 0);
 }
 function daily(state) {
   syncResets(state);
@@ -279,6 +304,10 @@ function daily(state) {
     const rand = dailyRandom(state.currentDate, key);
     const order = autoOrder(config.formats);
     for (let i = 0; i < config.games; i++) {
+      if (config.maxFatigue != null && development) {
+        const p = state.players.find((x) => x.id === Number(key));
+        if (p && development.fatigue(p, state.currentDate) + development.LOAD.ranked + scrimReserve(state, p) > config.maxFatigue) break;
+      }
       const format = order[config.cursor % order.length];
       const result = simulated(state, format, Number(key), rand);
       if (!result.ok) {
@@ -372,7 +401,8 @@ function install(engine) {
     }
     if (request.a === 'queue') return queue(state, request.format, request.playerId);
     if (request.a === 'prepare') return prepare(state, request.format, request.playerId);
-    if (request.a === 'auto') return setAuto(state, request.playerId, request.games, request.formats);
+    if (request.a === 'auto') return setAuto(state, request.playerId, request.games, request.formats, request.maxFatigue == null ? null : request.maxFatigue);
+    if (request.a === 'auto-squad') return setAutoSquad(state, request.games, request.formats, request.maxFatigue == null ? null : request.maxFatigue);
     if (request.a === 'cancel') {
       if (!state || !state.uxRanked || !state.uxRanked.pending) return { ok: false, error: 'There is no ranked match to cancel.' };
       if (state.pendingMatch != null) return { ok: false, error: 'Close the Rocket League match first.' };
@@ -384,4 +414,4 @@ function install(engine) {
   };
 }
 
-module.exports = { START, DUEL_START, MAX_DAILY, FORMATS, rank, rating, leaderboard, queue, prepare, setAuto, daily, worldDaily, syncResets, install };
+module.exports = { START, DUEL_START, MAX_DAILY, FORMATS, rank, rating, leaderboard, queue, prepare, setAuto, setAutoSquad, daily, worldDaily, syncResets, install };

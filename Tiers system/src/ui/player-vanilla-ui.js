@@ -8,7 +8,7 @@
   const KEEP = [
     'postHtml', 'xProfileHtml', 'xSearchResults', 'xAccountRowHtml', 'xSideHtml', 'xExploreHtml', 'msgActionsHtml', 'xMidHtml', // Y
     'nextMatchBodyHtml', 'recentResultsRowsHtml', 'statsViewHtml', 'honoursViewHtml', // Matches
-    'careerDarkButtonHtml', // Fast sim
+    'careerDarkButtonHtml', 'trainingTileHtml', // Fast sim and practice
     'inboxPaneHtml', 'inboxRowsHtml', // inbox
     'betSlipHtml', 'betOpenHtml', // the book's markets
     'groupsArtHtml', 'standGroupsTableHtml' // groups of eight drawn as brackets (double-groups-ui.js)

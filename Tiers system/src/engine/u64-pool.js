@@ -13,7 +13,7 @@ function poolReal(base) {
   const { active, reserve } = L.loadU64(base, [L.EXTRA_FILE, base.tierBWorld || L.DEFAULT_FILE, ...L.U64_FILES]);
   const toGame = ({ players, homeRegion, region, needsVerification, source, ...extra }) => ({
     ...extra, // World-editor edits (tag, colours, logo ...) ride along
-    strength: Math.round(players.reduce((a, p) => a + p.baseStrength, 0) / players.length),
+    strength: players.length ? Math.round(players.reduce((a, p) => a + p.baseStrength, 0) / players.length) : extra.strength,
     players: players.map((p) => (p.custom ? { ...p } : { name: p.name, age: p.age, born: p.born, nation: p.nation, baseStrength: p.baseStrength }))
   });
   const real = { ...base, __u64: true, regions: base.regions.map((r) => ({ ...r, teams: [...r.teams, ...active.filter((t) => t.homeRegion === r.id).map(toGame)] })) };

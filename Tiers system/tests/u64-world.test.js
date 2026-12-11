@@ -1,5 +1,5 @@
 'use strict';
-// World editor in a 64-club career: a world may take a mod club's name, and a world from an older game version may list too many players.
+// World editor in a 64-club career: a world may take a mod club's name and expand a squad.
 const assert = require('assert');
 const path = require('path');
 const APP = path.join(__dirname, '..', '..', 'app_extracted');
@@ -19,11 +19,11 @@ const refs = (t) => t.players.map((p) => 'r:' + t.name + '|' + p.name);
 const w = worldRules.blankWorld('t', 2027);
 mods.forEach((m, i) => { w.teams[game[i].name] = rename(m.name.toUpperCase()); });
 w.players = [{ id: 'c1', name: 'Zzyzx', age: 19, rating: 66 }];
-w.rosters[game[3].name] = ['c:c1', ...refs(game[3])]; // four players for three places
+w.rosters[game[3].name] = ['c:c1', ...refs(game[3])];
 
 const ck = worldRules.checkWorld(w, ctx);
 assert.deepStrictEqual(ck.errors, []);
-assert.deepStrictEqual(ck.world.rosters[game[3].name], ['c:c1', ...refs(game[3]).slice(0, 2)], 'the last player is left out');
+assert.deepStrictEqual(ck.world.rosters[game[3].name], ['c:c1', ...refs(game[3])], 'four-player squad is retained');
 assert.strictEqual(w.rosters[game[3].name].length, 4, 'the world handed in is not changed');
 
 const applied = worldRules.applyWorld(real, ck.world);

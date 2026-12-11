@@ -41,6 +41,23 @@ page.leagueView = 'utournaments';
 const choose = (field, value) => listener({ target: { dataset: { ut: field }, value }, stopImmediatePropagation() {} });
 let html = page.BIG_LISTS.season.render();
 for (const label of ['North America', 'Europe B', '1v1', 'Custom', 'Major', 'World Cup']) assert(html.includes(label), label);
+const originalEvents = state.events;
+state.events = [];
+state.userTeamId = 12;
+state.teams = [
+  { id: 10, name: 'Alpha & Co', playerIds: [1, 2, 3] },
+  { id: 11, name: 'Beta', playerIds: [4, 5, 6] },
+  { id: 12, name: 'My Club', playerIds: [7, 8, 9] }
+];
+state.fixtures = [
+  { id: 101, homeId: 10, awayId: 11, date: '2027-01-03' },
+  { id: 102, homeId: 10, awayId: 12, date: '2027-01-03' }
+];
+html = page.BIG_LISTS.season.render();
+assert(html.includes('Alpha &amp; Co vs Beta'), 'watch panel renders eligible matches without official events');
+assert(!html.includes('Alpha &amp; Co vs My Club'), 'watch panel excludes the user club');
+state.events = originalEvents;
+state.fixtures = [];
 choose('region', 'na');
 choose('event', 'base:na:3');
 html = page.leagueBodyHtml();

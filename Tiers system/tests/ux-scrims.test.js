@@ -119,3 +119,24 @@ const bookOk = (st, o) => { for (const t of st.teams.filter((x) => x.region === 
   assert(st.fixtures.includes(fx), 'the fixture is still in the list afterwards (the full-time screen needs it)');
 }
 console.log('scrims ok');
+
+// ---- auto organise keeps scrims lined up and respects the fatigue limit ----
+{
+  const step = (s, r) => { engine.advance(s, r, 'day'); for (const fx of s.fixtures.filter((f) => f.scrimId != null && !f.played && f.date <= s.currentDate)) engine.simulateFixture(s, fx); };
+  const { st, rand } = fresh(9);
+  assert(!rpc(st, { a: 'auto', on: true, fmt: '3v3', bo: 3, perWeek: 5 }).ok && !rpc(st, { a: 'auto', on: true, fmt: '3v3', bo: 3, perWeek: 1, maxFatigue: 101 }).ok, 'bad auto settings are refused');
+  assert(rpc(st, { a: 'auto', on: true, fmt: '3v3', bo: 3, perWeek: 2, maxFatigue: 60 }).ok);
+  for (let i = 0; i < 20; i++) step(st, rand);
+  const booked = st.uxScrims.list.filter((x) => x.auto);
+  assert(booked.length >= 3, 'scrims are booked automatically: ' + booked.length);
+  assert(st.uxScrims.list.filter((x) => x.status === 'scheduled').every((x) => x.date <= addDays(st.currentDate, 8)), 'only about a week is lined up');
+  const next = st.uxScrims.list.filter((x) => x.status === 'scheduled').pop();
+  while (st.currentDate < addDays(next.date, -2)) step(st, rand);
+  for (const id of engine.teamById(st, st.userTeamId).playerIds) { const p = engine.playerById(st, id); p.uxFitness = { date: st.currentDate, fatigue: 100, games: 0, gain: 0 }; }
+  while (st.currentDate < addDays(next.date, -1)) step(st, rand);
+  assert.strictEqual(next.status, 'cancelled', 'a scrim that would exceed the fatigue limit is called off');
+  assert(rpc(st, { a: 'auto', on: false, fmt: '3v3', bo: 3, perWeek: 2 }).ok);
+  const count = st.uxScrims.list.length;
+  for (let i = 0; i < 10; i++) step(st, rand);
+  assert.strictEqual(st.uxScrims.list.length, count, 'switching auto off stops booking');
+}

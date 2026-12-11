@@ -37,6 +37,7 @@ vm.createContext(page);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'ui', 'ct-career-ui.js'), 'utf8'), page);
 
 assert.strictEqual(page.calEventList().length, state.events.length + 2, 'both on the calendar');
+assert.strictEqual(page.calEventById(state.customTournaments.events[0].id).defId, state.customTournaments.events[0].defId, 'calendar entries retain their tournament identity');
 assert.strictEqual(page.eventColour(page.calEventById(state.customTournaments.events[0].id)), '#123456');
 assert.strictEqual(page.eventColour(state.events.find((e) => F.baseEventKey(e) === 'open:1:1')), '#abcdef');
 assert.strictEqual(page.eventColour(state.events.find((e) => F.baseEventKey(e) === 'open:1:2')), 'red', 'unconfigured events retain their game colour');

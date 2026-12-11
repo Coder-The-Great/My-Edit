@@ -110,7 +110,7 @@ function loadTeams(realData, file = DEFAULT_FILE) {
   // a world made in the game's World editor carries its edited Tier B teams (see btier-world.js); otherwise the shipped database
   const edited = [].concat(realData || []).find((d) => d && d.tierBWorld);
   for (const t of flatten(edited ? edited.tierBWorld : loadRaw(file))) {
-    if (!t.name || !Array.isArray(t.players) || t.players.length !== PLAYERS_PER_TEAM) { dropped.push({ team: t.name, why: 'invalid roster' }); continue; }
+    if (!t.name || !Array.isArray(t.players) || (edited ? t.players.length > 5 : t.players.length !== PLAYERS_PER_TEAM)) { dropped.push({ team: t.name, why: 'invalid roster' }); continue; }
     if (nameKeys(t.name).some((k) => tierA.has(k))) { dropped.push({ team: t.name, why: 'in Tier A' }); continue; }
     valid.push(t);
   }

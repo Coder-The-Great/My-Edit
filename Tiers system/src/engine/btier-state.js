@@ -25,7 +25,7 @@ function tierBRegions(real, file) {
     teams: teams.filter((t) => t.homeRegion === id).map(({ players, tier, homeRegion, region, needsVerification, source, ...extra }) => ({
       ...extra, // World-editor edits (baseName, new tag / colours / logo ...) ride along; the shipped data has none
       name: extra.name,
-      strength: Math.round(players.reduce((a, p) => a + p.baseStrength, 0) / players.length),
+      strength: players.length ? Math.round(players.reduce((a, p) => a + p.baseStrength, 0) / players.length) : extra.strength,
       players: players.map((p) => (p.custom ? { ...p } : { name: p.name, age: p.age, born: p.born, nation: p.nation, baseStrength: p.baseStrength }))
     }))
   })).filter((r) => r.teams.length);
@@ -134,7 +134,7 @@ function applyBudgets(state, real, file) {
     if (t.tier !== 'B') continue;
     const d = data.get(t.name);
     if (!d) continue;
-    const avg = d.players.reduce((a, p) => a + p.baseStrength, 0) / d.players.length;
+    const avg = d.players.length ? d.players.reduce((a, p) => a + p.baseStrength, 0) / d.players.length : d.strength;
     t.budget = tierBBudget(t.name, Math.round(avg), Math.max(20000, minA[t.homeRegion] || 20000));
     if (t.id === state.userTeamId && state.seasonStart) state.seasonStart.budget = t.budget; // the game took its "money kept" baseline before this rescale
   }
@@ -186,6 +186,8 @@ function parkRetired(engine) {
 function wrapEngine(engine, opts = {}) {
   const log = opts.log || (() => {});
   if (!engine || engine.__btier || typeof engine.generateLeague !== 'function') return engine;
+  const development = require('./ux-development');
+  development.installBase(engine);
   indexPlayers(engine);
   const season = opts.events ? createSeason(engine, opts.events, { log }) : null; // needs the game's events.js
   if (!season) log('btier: events module not available, B-Tier Cups disabled');
@@ -193,6 +195,16 @@ function wrapEngine(engine, opts = {}) {
   const reserve = createReserve(engine, { log });
   const safe = (what, fn) => { try { fn(); } catch (e) { log('btier: ' + what + ' failed: ' + e.stack); } };
   const game = { ...engine }; // the game's own functions, for Player Careers (end of this function)
+  let gameScrims = null;
+  if (opts.events) safe('normal player scrims', () => {
+    const fork = { ...game };
+    const club = require('./ux-club').install(fork, opts.events, { log });
+    if (!club) throw new Error('Club systems are unavailable.');
+    club.applyChem = () => () => {};
+    club.tick = () => {};
+    if (!require('./ux-scrims').install(fork, opts.events, { log })) throw new Error('Scrims are unavailable.');
+    gameScrims = fork;
+  });
 
   if (opts.events) safe('disabled tournament calendar', () => require('./ct-engine').installCalendar(engine));
   safe('facilities', () => require('./ux-facilities').install(engine, { log }));
@@ -436,13 +448,19 @@ function wrapEngine(engine, opts = {}) {
     return !!(real && ((Array.isArray(real.customTournaments) && real.customTournaments.length) || (Array.isArray(real.disabledBaseTournaments) && real.disabledBaseTournaments.length)) ||
       a && a.customTournaments || a && a.baseTournaments && a.baseTournaments.disabled && a.baseTournaments.disabled.length);
   };
+  const scrimFunctions = new Set(['advance', 'startNextSeason', 'placeBet', 'simulateFixture', 'simulateNextGame', 'applyUserResult', 'sideLineup', 'lineupFor', 'computeTable']);
   for (const k of Object.keys(game)) {
     const own = game[k], mod = engine[k];
     if (typeof own !== 'function' || mod === own || k === 'clubPreview' || k === 'messageNeedsYou') continue;
     engine[k] = function playerCareerPlain(a, kind) {
       const inboxOnly = k === 'placeBet' && typeof kind === 'string' && kind.indexOf('uxc:{"a":"inboxonly"') === 0;
       const extended = k === 'generateLeague' && !!a && (a.extended || engine.playerExtended);
-      return (plain(a) && !inboxOnly && !extended && !hasWorldTournaments(a) ? own : mod).apply(this, arguments);
+      if (plain(a) && !inboxOnly && !extended && !hasWorldTournaments(a)) {
+        if (k === 'placeBet' && typeof kind === 'string' && kind.indexOf('uxs:') === 0 && !gameScrims) return { ok: false, error: 'Scrims are unavailable.' };
+        const scrim = gameScrims && scrimFunctions.has(k) && (a.uxScrims || k === 'placeBet' && typeof kind === 'string' && kind.indexOf('uxs:') === 0);
+        return (scrim ? gameScrims[k] : own).apply(this, arguments);
+      }
+      return mod.apply(this, arguments);
     };
   }
   // Player Career: betting and content creators, paid from the wallet. A career on the game's own engine gets the mod's book on
@@ -475,6 +493,9 @@ function wrapEngine(engine, opts = {}) {
   safe('trophy cabinet', () => require('./ux-trophies').install(engine, { log }));
   safe('awards night', () => require('./ux-gala').install(engine, { log })); // outermost: it walks a long skip day by day up to its evening
   safe('overview', () => require('./ux-overview').install(engine, { log })); // status and switches; outside every bet handler
+  development.installMatches(engine);
+  require('./world-rosters').install(engine);
+  require('./ux-contract-renewals').install(engine);
   return engine;
 }
 

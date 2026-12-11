@@ -470,3 +470,16 @@ for (const mode of ['manager', 'player']) {
   assert(R.rating(state, 1, '1v1') >= 1090 && R.rating(state, 1, '1v1') <= 1110);
 }
 console.log('ranked queues ok');
+
+{
+  const state = career('manager'), club = state.teams.find((t) => t.id === state.userTeamId), id = club.playerIds[0];
+  assert(!call(state, { a: 'auto', playerId: id, games: 5, formats: ['1v1'], maxFatigue: 101 }).ok);
+  assert(call(state, { a: 'auto', playerId: id, games: 100, formats: ['1v1'], maxFatigue: 10 }).ok);
+  state.currentDate = '2030-01-01';
+  R.daily(state);
+  const config = state.uxRanked.auto[id], player = state.players.find((p) => p.id === id);
+  assert(config.lastPlayed > 0 && config.lastPlayed < 100, 'games stop at the fatigue limit: ' + config.lastPlayed);
+  assert(player.uxFitness.fatigue <= 10);
+  assert(call(state, { a: 'auto-squad', games: 3, formats: ['2v2'], maxFatigue: 20 }).ok);
+  assert(club.playerIds.every((pid) => state.uxRanked.auto[pid] && state.uxRanked.auto[pid].maxFatigue === 20), 'whole squad gets the setting');
+}

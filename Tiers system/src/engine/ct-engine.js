@@ -408,6 +408,9 @@ function install(engine, ev, opts = {}) {
     slot.score = [fx.homeWins, fx.awayWins]; // home = teamA; the screens keep it after the game drops the match
   }
 
+  const holdForWatching = (s, fx) => !!(s.uxWatchCustom && engine.uxSpectator && engine.uxSpectator.canWatch(s, fx));
+  const waitingForWatch = (s) => !!(engine.uxSpectator && engine.uxSpectator.pendingCustom(s).length);
+
   // plays as far as today allows
   function run(s, e, rand) {
     for (let guard = 0; guard < 200 && e.status === 'live'; guard++) {
@@ -441,8 +444,8 @@ function install(engine, ev, opts = {}) {
             if (def && def.repeat) plan(s, def, e.k + 1);
             return;
           }
-          if (!user) engine.simulateFixture(s, fx, rand);
-        } else if (!fx.played && !mine(s, fx.homeId, fx.awayId) && fx.date <= s.currentDate) engine.simulateFixture(s, fx, rand);
+          if (!user && !holdForWatching(s, fx)) engine.simulateFixture(s, fx, rand);
+        } else if (!fx.played && !mine(s, fx.homeId, fx.awayId) && fx.date <= s.currentDate && !holdForWatching(s, fx)) engine.simulateFixture(s, fx, rand);
         harvest(slot, fx);
       }
       if (slots.some((x) => x.winner == null)) return;
@@ -595,11 +598,13 @@ function install(engine, ev, opts = {}) {
   if (typeof advance === 'function') engine.advance = function advanceWithCustom(s, rand, mode) {
     if (!open(s)) return withBaseContext(s, () => advance.apply(this, arguments));
     safe('step', () => step(s, rand));
+    if (waitingForWatch(s)) return { stopped: 'watch-selection' };
     // the game's "next" can pass many days in one call; our rounds have to be looked at every day
     let r = { stopped: 'day' };
     for (let i = 0; i < (mode === 'next' ? 200 : 1) && r.stopped === 'day'; i++) {
       r = withBaseContext(s, () => advance.call(this, s, rand, 'day'));
       safe('step', () => step(s, rand));
+      if (waitingForWatch(s)) return { stopped: 'watch-selection' };
     }
     return r;
   };
@@ -615,6 +620,7 @@ function install(engine, ev, opts = {}) {
     const found = safe('next series', () => {
       for (let i = 0; i < 3; i++) {
         step(s, rand);
+        if (waitingForWatch(s)) return null;
         const f = s.fixtures.find((x) => !x.played && x.ctId === fx.ctId && mine(s, x.homeId, x.awayId) && x.date <= addDays(s.currentDate, 1));
         if (!f) return null;
         if (f.date <= s.currentDate) return f;

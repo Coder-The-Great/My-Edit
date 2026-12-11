@@ -5,12 +5,75 @@
   window.__uxTournamentBrowser = true;
 
   const T = (text, vars) => esc(tl(text, vars));
-  const state = { season: 0, region: '', event: '' };
+  const state = { season: 0, region: '', event: '', watchChoice: '', watchFixtureId: null, watchOverride: false, watchCustom: null, watchNotice: '', watchBusy: false };
   const style = document.createElement('style');
-  style.textContent = '.ut-controls{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px}.ut-controls label{display:flex;flex-direction:column;gap:5px}.ut-controls select{max-width:min(100%,520px)}.ut-section{margin:18px 0}.ut-rounds{display:flex;align-items:flex-start;gap:14px;overflow:auto;padding-bottom:12px}.ut-round{flex:0 0 235px}.ut-round h4{margin:0 0 8px}.ut-match{border:1px solid var(--border, #555);border-radius:5px;margin:0 0 8px;overflow:hidden}.ut-side{display:flex;gap:8px;justify-content:space-between;padding:7px}.ut-side+.ut-side{border-top:1px solid var(--border, #555)}.ut-side.won{font-weight:bold}.ut-note{opacity:.75;margin:10px 0}';
+  style.textContent = '.ut-controls{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px}.ut-controls label{display:flex;flex-direction:column;gap:5px}.ut-controls select{max-width:min(100%,520px)}.ut-section{margin:18px 0}.ut-rounds{display:flex;align-items:flex-start;gap:14px;overflow:auto;padding-bottom:12px}.ut-round{flex:0 0 235px}.ut-round h4{margin:0 0 8px}.ut-match{border:1px solid var(--border, #555);border-radius:5px;margin:0 0 8px;overflow:hidden}.ut-side{display:flex;gap:8px;justify-content:space-between;padding:7px}.ut-side+.ut-side{border-top:1px solid var(--border, #555)}.ut-side.won{font-weight:bold}.ut-note{opacity:.75;margin:10px 0}.ut-watch{border:1px solid var(--border,#555);border-radius:6px;padding:14px;margin:0 0 18px}.ut-watch h3{margin:0 0 8px}.ut-watch select{max-width:min(100%,680px);margin-right:8px}.ut-watch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ut-watch-status{margin:8px 0 0;opacity:.8}.ut-watch-alert{margin:0 0 12px;padding:12px;background:var(--card);border-radius:6px}.ut-watch-alert button{margin-left:10px}';
   document.head.appendChild(style);
 
   const regions = (c) => (c.regions || []).concat((c.tierB && c.tierB.regions) || []);
+  function watchCandidates(c) {
+    const teams = new Map((c.teams || []).map((t) => [String(t.id), t]));
+    return (c.fixtures || []).filter((f) => {
+      if (!f || f.played || f.homeId == null || f.awayId == null || String(f.homeId) === String(f.awayId) ||
+          String(f.homeId) === String(c.userTeamId) || String(f.awayId) === String(c.userTeamId) ||
+          (f.ctFormat && f.ctFormat !== '3v3') ||
+          f.duelId != null || f.nationId != null || f.natId != null || f.countryId != null) return false;
+      const home = teams.get(String(f.homeId)), away = teams.get(String(f.awayId));
+      return !!home && !!away && Array.isArray(home.playerIds) && home.playerIds.length >= 3 &&
+        Array.isArray(away.playerIds) && away.playerIds.length >= 3;
+    }).sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || Number(a.id) - Number(b.id));
+  }
+  const customWaiting = (c) => watchCandidates(c).some((f) => f.ctId != null && f.date <= c.currentDate);
+  if (typeof homeHtml === 'function') {
+    const originalHome = homeHtml;
+    homeHtml = function () { // eslint-disable-line no-global-assign
+      const html = originalHome.apply(this, arguments), c = C();
+      return c.uxWatchCustom && customWaiting(c)
+        ? '<div class="ut-watch-alert">' + T('Custom tournament matches are paused for viewing.') +
+          '<button type="button" class="btn primary" data-ut-watch-open>' + T('Choose a match') + '</button></div>' + html
+        : html;
+    };
+  }
+  function watchPanel(c) {
+    const choices = watchCandidates(c);
+    const customMode = state.watchCustom == null ? !!c.uxWatchCustom : state.watchCustom;
+    const waiting = customWaiting(c);
+    if (!state.watchOverride) state.watchFixtureId = c.uxWatchFixtureId == null ? null : c.uxWatchFixtureId;
+    const queued = (c.fixtures || []).find((f) => String(f.id) === String(state.watchFixtureId));
+    if (queued && queued.played) state.watchFixtureId = null;
+    const selectValue = state.watchChoice || (state.watchFixtureId == null ? '' : String(state.watchFixtureId));
+    const option = (f) => {
+      const home = (c.teams || []).find((t) => String(t.id) === String(f.homeId));
+      const away = (c.teams || []).find((t) => String(t.id) === String(f.awayId));
+      return '<option value="' + esc(f.id) + '"' + (String(f.id) === String(selectValue) ? ' selected' : '') + '>' +
+        esc((f.date || '') + ' · ' + (home ? home.name : tl('Unknown participant')) + ' vs ' + (away ? away.name : tl('Unknown participant'))) + '</option>';
+    };
+    const selected = choices.find((f) => String(f.id) === String(selectValue));
+    const select = '<select data-ut-watch-select' + (choices.length ? '' : ' disabled') + '><option value="">' +
+      esc(tl(choices.length ? 'Choose a match' : 'No eligible unplayed 3v3 matches')) + '</option>' + choices.map(option).join('') + '</select>';
+    const queuedInfo = queued && !queued.played
+      ? '<p class="ut-watch-status">' + T('Queued: {home} vs {away} on {date}. Advance time to reach it; the game will stop before it is simulated.', {
+        home: ((c.teams || []).find((t) => String(t.id) === String(queued.homeId)) || {}).name || tl('Unknown participant'),
+        away: ((c.teams || []).find((t) => String(t.id) === String(queued.awayId)) || {}).name || tl('Unknown participant'),
+        date: queued.date || ''
+      }) + '</p>'
+      : '';
+    const watchNow = queued && !queued.played && String(queued.date || '') <= String(c.currentDate || '')
+      ? '<button type="button" class="btn primary" data-action="ux-watch-live" data-id="' + esc(queued.id) + '">' + T('Watch live') + '</button>'
+      : '';
+    const notice = state.watchNotice ? '<p class="ut-watch-status">' + esc(state.watchNotice) + '</p>' : '';
+    return '<section class="ut-watch"><h3>' + T('Watch a match') + '</h3><p class="ut-note">' +
+      T('Choose an unplayed 3v3 match between other clubs. Live watching requires the community bots.') + '</p>' +
+      '<p class="ut-note">' + T('Custom tournament watch mode pauses eligible matches so you can select one. Other tournaments are unchanged.') + '</p>' +
+      select + '<div class="ut-watch-actions"><button type="button" class="btn primary" data-ut-watch-queue' +
+      (selected ? '' : ' disabled') + '>' + T('Queue match') + '</button>' +
+      (state.watchFixtureId != null ? '<button type="button" class="btn ghost" data-ut-watch-clear>' + T('Clear queued match') + '</button>' : '') +
+      watchNow + '<button type="button" class="btn ghost" data-ut-watch-mode>' +
+      T(customMode ? 'Turn off custom watch mode' : 'Turn on custom watch mode') + '</button>' +
+      (customMode && waiting ? '<button type="button" class="btn ghost" data-ut-watch-simulate>' + T('Simulate other available custom matches') + '</button>' : '') +
+      '</div>' + (customMode && waiting ? '<p class="ut-watch-status">' + T('Custom tournament matches are paused. Queue one to watch, or simulate the remaining matches to continue.') + '</p>' : '') +
+      queuedInfo + notice + '</section>';
+  }
   function entries(c) {
     const out = [], keys = new Set(), add = (kind, e, region, extra) => {
       if (!e || e.skipped || e.stage === 'cancelled') return;
@@ -167,13 +230,32 @@
         customTournaments: live.customTournaments && { events: pick(live.customTournaments.events) },
         uxClub: live.uxClub && { inv: pick(live.uxClub.inv), shows: pick(live.uxClub.shows) } };
     }
-    const all = entries(c), regs = regions(c), list = all.filter((x) => !state.region || !x.region || x.region === state.region);
+    let all = entries(c);
+    if (!past) {
+      const official = live.events || [], native = (live.baseTournaments && live.baseTournaments.nativeEvents) || [];
+      const starts = official.concat(native).map((e) => e.startDate).filter(Boolean).sort();
+      const shift = (date, n) => { const d = new Date(date + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+      const anchor = starts.length ? shift(starts[0], -31) : null;
+      if (anchor) {
+        const y = new Date(anchor + 'T12:00:00Z'); y.setUTCFullYear(y.getUTCFullYear() + 1);
+        const end = y.toISOString().slice(0, 10), from = live.season === 1 && live.startDate ? live.startDate : anchor;
+        const ids = new Set(official.filter((e) => e.id != null).map((e) => e.id));
+        all = all.filter(({ event: e }) => {
+          if (e.season != null && e.season !== live.season) return false;
+          if (ids.has(e.id)) return true;
+          const d = e.startDate || e.start;
+          return !d || (d >= from && d < end);
+        });
+      }
+    }
+    const regs = regions(c), list = all.filter((x) => !state.region || !x.region || x.region === state.region);
     const chosen = list.find((x) => x.key === state.event) || list[0];
     const regionName = (id) => ((regs.find((r) => r.id === id) || {}).name || id);
     const options = (values, selected) => values.map(([v, n]) => '<option value="' + esc(v) + '"' + (v === selected ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
     const controls = '<div class="ut-controls">' + seasonSel + '<label>' + T('Region') + '<select data-ut="region">' + options([['', tl('All regions')]].concat(regs.map((r) => [r.id, r.name || r.id])), state.region) + '</select></label>' +
       '<label>' + T('Tournament') + '<select data-ut="event">' + options(list.map((x) => [x.key, (x.event.startDate || x.event.start || '') + ' · ' + x.event.name + (x.region ? ' · ' + regionName(x.region) : '')]), chosen ? chosen.key : '') + '</select></label></div>';
-    return controls + (chosen ? '<h2>' + esc(chosen.event.name) + (chosen.region ? ' · ' + esc(regionName(chosen.region)) : '') + '</h2>' + details(chosen, c) : '<p class="ut-note">' + T('No tournaments are available.') + '</p>');
+    return controls + (!past ? watchPanel(live) : '') +
+      (chosen ? '<h2>' + esc(chosen.event.name) + (chosen.region ? ' · ' + esc(regionName(chosen.region)) : '') + '</h2>' + details(chosen, c) : '<p class="ut-note">' + T('No tournaments are available.') + '</p>');
   }
   const season = BIG_LISTS.season, tabs = season.tabs, renderSeason = season.render;
   season.tabs = function () { return tabs.apply(this, arguments).concat([['utournaments', 'Tournaments']]); };
@@ -184,6 +266,11 @@
   }
   document.addEventListener('change', (event) => {
     const el = event.target;
+    if (el && el.dataset && el.dataset.utWatchSelect != null) {
+      state.watchChoice = el.value;
+      render();
+      return;
+    }
     if (!el || !el.dataset || !el.dataset.ut) return;
     if (el.dataset.ut === 'season') { state.season = Number(el.value); state.event = ''; }
     else if (el.dataset.ut === 'region') { state.region = el.value; state.event = ''; }
@@ -191,5 +278,97 @@
     else return;
     event.stopImmediatePropagation();
     render();
+  }, true);
+  async function submitWatch(request) {
+    if (state.watchBusy) return;
+    state.watchBusy = true;
+    try {
+      if (!window.hub || typeof window.hub.placeBet !== 'function') throw new Error(tl('Watch match controls are unavailable.'));
+      const result = await window.hub.placeBet({
+        kind: 'uxwatch:' + JSON.stringify(request),
+        ref: 0,
+        teamId: 0,
+        stake: 0
+      });
+      if (!result || !result.ok) {
+        state.watchNotice = result && result.error ? result.error : tl('Could not update the watch queue.');
+      } else if (request.a === 'custom-mode') {
+        if (result.career) S = result; // eslint-disable-line no-global-assign
+        state.watchCustom = result.career ? null : result.enabled;
+        state.watchNotice = result.enabled ? tl('Custom tournament watch mode is on.') : tl('Custom tournament watch mode is off.');
+      } else if (request.a === 'simulate-custom') {
+        if (result.career) S = result; // eslint-disable-line no-global-assign
+        state.watchNotice = tl('Available custom matches simulated. Advance to continue.');
+      } else {
+        if (result.career) S = result; // eslint-disable-line no-global-assign
+        state.watchFixtureId = request.a === 'watch' ? result.fixtureId : null;
+        state.watchChoice = state.watchFixtureId == null ? '' : String(state.watchFixtureId);
+        state.watchOverride = !result.career;
+        state.watchNotice = request.a === 'watch'
+          ? tl('Match queued. Advance time to its scheduled date to watch it live.')
+          : tl('Watch queue cleared.');
+      }
+    } catch (error) {
+      state.watchNotice = error && error.message ? error.message : tl('Could not update the watch queue.');
+    }
+    state.watchBusy = false;
+    render();
+  }
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!target || !target.closest) return;
+    if (target.closest('[data-ut-watch-open]')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      bigList = 'season'; leagueView = 'utournaments'; officeOpen = false; windowJustOpened = true; // eslint-disable-line no-global-assign
+      render();
+      return;
+    }
+    const watch = target.closest('[data-action="ux-watch-live"]');
+    if (watch) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const fixtureId = Number(watch.dataset.id);
+      if (!Number.isInteger(fixtureId) || !window.hub || typeof window.hub.playMatch !== 'function') {
+        state.watchNotice = tl('Could not open that match for live watching.');
+        render();
+        return;
+      }
+      window.hub.playMatch(fixtureId, false).then((result) => {
+        if (result && result.ok === false) state.watchNotice = result.error || tl('Could not open that match for live watching.');
+        render();
+      }).catch((error) => {
+        state.watchNotice = error && error.message ? error.message : tl('Could not open that match for live watching.');
+        render();
+      });
+      return;
+    }
+    const queue = target.closest('[data-ut-watch-queue]');
+    if (queue) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (state.watchChoice) submitWatch({ a: 'watch', fixtureId: state.watchChoice });
+      return;
+    }
+    const clear = target.closest('[data-ut-watch-clear]');
+    if (clear) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      submitWatch({ a: 'clear' });
+      return;
+    }
+    const mode = target.closest('[data-ut-watch-mode]');
+    if (mode) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      submitWatch({ a: 'custom-mode', enabled: !(state.watchCustom == null ? !!C().uxWatchCustom : state.watchCustom) });
+      return;
+    }
+    const simulate = target.closest('[data-ut-watch-simulate]');
+    if (simulate) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      submitWatch({ a: 'simulate-custom' });
+    }
   }, true);
 })();

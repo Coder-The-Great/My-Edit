@@ -18,11 +18,16 @@ const fresh = (seed) => { const rand = mkRand(seed); return { rand, st: engine.g
   let fx = null;
   for (let i = 0; i < 400 && !fx; i++) { const r = engine.advance(st, rand, 'next'); if (r.stopped === 'matchday') fx = engine.fixtureById(st, r.fixtureId); }
   assert(fx && !fx.played, 'found the first user match');
-  const ratings = JSON.stringify(st.players.map((p) => [p.id, p.rating, p.ratingExact]));
+  const ratings = new Map(st.players.map((p) => [p.id, p.ratingExact == null ? p.rating : p.ratingExact]));
   let n = 0, g;
   while (!fx.played && n++ < 16) { g = engine.simulateNextGame(st, fx, rand); assert(g && Number.isFinite(g.homeGoals), 'a game record per call'); }
   assert(fx.played && fx.games.length === n, 'series over after one call per game');
-  assert.strictEqual(JSON.stringify(st.players.map((p) => [p.id, p.rating, p.ratingExact])), ratings, 'chemistry boost was reverted');
+  const participants = new Set(fx.games.flatMap((game) => (game.homeLines || []).concat(game.awayLines || []).map((line) => line.id)));
+  for (const p of st.players) {
+    const change = (p.ratingExact == null ? p.rating : p.ratingExact) - ratings.get(p.id);
+    if (participants.has(p.id)) assert(change >= -1e-8 && change <= n * 0.006 + 1e-8, 'only gradual match development remains');
+    else assert(Math.abs(change) < 1e-8, 'chemistry is reverted for nonparticipants');
+  }
 }
 
 // a scrim (our own model) plays one game per call, scrim effects applied once the series is over

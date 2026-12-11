@@ -14,7 +14,7 @@
     // 1. arrows
     '.hero-body{z-index:3}.hero-foot{z-index:3}.hero-dots .pager{position:relative;z-index:4}.hero-dots .pg-arrow{width:30px;height:30px;cursor:pointer}' +
     // shared
-    '.mx-page{max-width:1120px;margin:0 auto;padding:6px 4px 28px;display:flex;flex-direction:column;gap:16px}' +
+    '.mx-page{max-width:1120px;margin:0 auto;padding:6px 4px 28px;display:flex;flex-direction:column;gap:16px}.mx-watch-inline{margin-top:8px}' +
     '.mx-card{background:var(--card,var(--panel-2));border-radius:var(--r-sm);padding:18px 20px}' +
     '.mx-h{font-size:var(--f-label);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}' +
     '.mx-dim{color:var(--text-dim)}.mx-empty{padding:36px 12px;text-align:center;color:var(--text-dim)}' +
@@ -53,7 +53,13 @@
   const origNext = nextMatchBodyHtml;
   nextMatchBodyHtml = function (big) {
     const html = origNext.apply(this, arguments);
-    if (!big) return html;
+    const c = C();
+    const watched = (c.fixtures || []).find((fixture) => String(fixture.id) === String(c.uxWatchFixtureId));
+    const watchReady = watched && !watched.played && String(watched.date || '') <= String(c.currentDate || '');
+    if (!big) return html + (watchReady
+      ? '<div class="mx-watch-inline"><button type="button" class="btn primary sm" data-action="ux-watch-live" data-id="' +
+        esc(watched.id) + '">' + esc(tl('Watch queued match live')) + '</button></div>'
+      : '');
     const f = nextFixture();
     let strip = '';
     if (f) {
@@ -61,7 +67,14 @@
       const when = d <= 0 ? tl('Today') : d === 1 ? tl('Tomorrow') : tl('In {n} days', { n: d });
       strip = '<div class="mx-strip"><span class="mx-pill' + (d <= 0 ? ' hot' : '') + '">' + esc(when) + '</span></div>';
     }
-    return '<div class="mx-page mx-next"><div class="mx-card">' + html + strip + '</div></div>';
+    const watchCard = watchReady
+      ? '<div class="mx-card"><div class="mx-h">' + esc(tl('Queued live match')) + '</div><div class="mx-sum"><b>' +
+        esc((teamById(watched.homeId) || {}).name || tl('Unknown participant')) + ' vs ' +
+        esc((teamById(watched.awayId) || {}).name || tl('Unknown participant')) + '</b><span class="mx-dim">' +
+        esc(fmtDateShort(watched.date)) + '</span></div><div style="margin-top:14px"><button type="button" class="btn primary" data-action="ux-watch-live" data-id="' +
+        esc(watched.id) + '">' + esc(tl('Watch live')) + '</button></div></div>'
+      : '';
+    return '<div class="mx-page mx-next"><div class="mx-card">' + html + strip + '</div>' + watchCard + '</div>';
   };
 
   // ---- Recent results ----

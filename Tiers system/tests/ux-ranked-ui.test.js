@@ -49,7 +49,7 @@ async function check(mode) {
   career.uxRanked.worldErrors = ['na: not enough active non-club players for 3v3.'];
   await click({ ranked: 'view', view: 'queue' });
   assert(context.modal.includes('not enough active non-club players for 3v3'), 'world matchmaking errors are visible');
-  assert(context.modal.includes('Other active players target 5–100 games'));
+  assert(context.modal.includes('Other players take ranked rest days when tired'));
   assert(context.modal.includes('3v3 is played 60% less often'), 'weighted rotation is explained');
   await click({ ranked: 'format', format: '3v3' });
   assert(context.modal.includes('Grand Champion II Division III · 1660 MMR'));

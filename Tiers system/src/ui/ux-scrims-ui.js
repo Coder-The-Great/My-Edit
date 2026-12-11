@@ -32,11 +32,12 @@
   document.head.appendChild(st);
 
   const hubAct = (o) => window.hub.placeBet({ kind: 'uxs:' + JSON.stringify(o), ref: 0, teamId: 0, stake: 0 });
-  const mine = () => { try { const c = C(); return c && c.userTeamId != null && !(typeof isPlayerMode === 'function' && isPlayerMode()) ? c : null; } catch (e) { return null; } };
+  const mine = () => { try { const c = C(); return c && c.userTeamId != null ? c : null; } catch (e) { return null; } };
   const me = () => teamById(C().userTeamId);
   const data = () => C().uxScrims || { list: [], history: [] };
   const FMTS = ['3v3', '2v2', '1v1'], BOS = [1, 3, 5, 7], WEEKS = [1, 2, 3], MAX_MONTH = 5;
   const form = { oppId: null, fmt: '3v3', bo: 3, weeks: 1 };
+  const autoForm = { on: false, fmt: '3v3', bo: 3, perWeek: 1, maxFatigue: '', loaded: false };
   let tab = 'create', msg = null;
 
   const top3 = (t) => { const r = (C().players || []).filter((p) => p.teamId === t.id && !p.retired).map((p) => p.rating).sort((a, b) => b - a).slice(0, 3); return r.length ? Math.round(r.reduce((x, y) => x + y, 0) / r.length) : 0; };
@@ -67,7 +68,14 @@
   // The game's helpers take no fixture, so the card / preview builders record which fixture they are drawing.
   let curFx = null;
   // the user's squad for the fixture being drawn: a showdown fixture carries it (fx.sq), a scrim reads the Squad tab's 2v2 / 1v1 picks
-  const smallOf = () => (!curFx ? null : curFx.showId != null && curFx.sq ? curFx.sq.mine : curFx.scrimId != null && (curFx.fmt === '2v2' || curFx.fmt === '1v1') && typeof window.__uxFmtPicks === 'function' ? window.__uxFmtPicks(curFx.fmt) : null);
+  const smallOf = () => {
+    if (!curFx) return null;
+    if (curFx.showId != null && curFx.sq) return curFx.sq.mine;
+    if (curFx.scrimId == null || !['2v2', '1v1'].includes(curFx.fmt) || typeof window.__uxFmtPicks !== 'function') return null;
+    const ids = window.__uxFmtPicks(curFx.fmt).slice(), c = C(), n = Number(curFx.fmt[0]);
+    if (c.mode === 'player' && !ids.includes(c.userPlayerId)) ids.splice(n - 1, 1, c.userPlayerId);
+    return ids;
+  };
   const drawing = (getFx, o) => function () { const prev = curFx; try { curFx = getFx(); } catch (e) { curFx = null; } try { return o.apply(this, arguments); } finally { curFx = prev; } };
   if (typeof squadStartingIds === 'function' && typeof previewPitchHtml === 'function') {
     const oStart = squadStartingIds;
@@ -151,9 +159,18 @@
       '<button type="button" class="btn primary ux-scr-book" data-action="ux-scrims-book"' + (form.oppId == null ? ' disabled' : '') + '>' + esc(tl('Book scrim')) + '</button>' +
       '<div class="ux-scr-msg' + (msg ? ' ' + msg.kind : '') + '">' + (msg ? esc(msg.text) : '') + '</div></div>';
     const up = scheduled();
+    if (!autoForm.loaded) { const a = data().auto; if (a) Object.assign(autoForm, { on: a.on, fmt: a.fmt, bo: a.bo, perWeek: a.perWeek, maxFatigue: a.maxFatigue == null ? '' : String(a.maxFatigue) }); autoForm.loaded = true; }
+    const saved = data().auto;
+    const autoc = '<div class="ux-scr-sec"><div class="ux-scr-h">' + esc(tl('Auto organise')) + '</div><div class="ux-scr-dim">' + esc(tl('Books scrims for you against clubs of similar strength and keeps them lined up while you sim. Ranked auto-queue leaves room for them under the fatigue limit.')) + '</div>' +
+      chips('ux-scrims-aon', 'on', ['on', 'off'], autoForm.on ? 'on' : 'off', (v) => (v === 'on' ? tl('On') : tl('Off'))) +
+      chips('ux-scrims-afmt', 'fmt', FMTS, autoForm.fmt, (v) => v) + chips('ux-scrims-abo', 'bo', BOS, autoForm.bo, (v) => 'BO' + v) +
+      chips('ux-scrims-awk', 'perWeek', [1, 2, 3], autoForm.perWeek, (v) => tl('{n} a week', { n: v })) +
+      '<label>' + esc(tl('Keep fatigue at or below (blank = no limit)')) + ' <input id="ux-scrims-afat" type="number" min="0" max="100" step="1" value="' + esc(autoForm.maxFatigue) + '"></label>' +
+      '<button type="button" class="btn primary ux-scr-book" data-action="ux-scrims-asave">' + esc(tl('Save auto organise')) + '</button>' +
+      (saved && saved.error ? '<div class="ux-scr-msg bad">' + esc(tl(saved.error)) + '</div>' : '') + '</div>';
     const upc = '<div class="ux-scr-sec"><div class="ux-scr-h">' + esc(tl('Booked scrims')) + '</div>' + (up.length ? '<div class="ux-scr-list">' + up.map((x) => '<div class="ux-scr-row" style="grid-template-columns:96px minmax(0,1fr) auto auto"><span>' + esc(dateOf(x.date)) + '</span><span class="ux-scr-team">' + crestOf(x.oppId) + '<span>' + esc(name(x.oppId)) + '</span></span><span class="ux-scr-pill">' + esc(x.fmt + ' · BO' + x.bo) + '</span>' +
       (x.date > cur && !x.fxId ? '<button type="button" class="btn ghost" data-action="ux-scrims-cancel" data-id="' + x.id + '">' + esc(tl('Cancel')) + '</button>' : '<span></span>') + '</div>').join('') + '</div>' : '<div class="ux-scr-dim">' + esc(tl('Nothing booked.')) + '</div>') + '</div>';
-    return '<div class="ux-scr-grid">' + left + right + '</div>' + upc;
+    return '<div class="ux-scr-grid">' + left + right + '</div>' + autoc + upc;
   }
   function historyHtml() {
     const h = data().history.slice().reverse();
@@ -168,7 +185,7 @@
 
   async function refresh() { try { const s = await window.hub.getState(); if (s && s.career) S = s; } catch (e) { /* keep the current view */ } }
 
-  const ACTIONS = ['open', 'tab', 'opp', 'fmt', 'bo', 'wk', 'book', 'cancel', 'view'].map((a) => '[data-action="ux-scrims-' + a + '"]').join(',');
+  const ACTIONS = ['open', 'tab', 'opp', 'fmt', 'bo', 'wk', 'book', 'cancel', 'view', 'aon', 'afmt', 'abo', 'awk', 'asave'].map((a) => '[data-action="ux-scrims-' + a + '"]').join(',');
   document.addEventListener('click', async (e) => {
     const el = e.target.closest && e.target.closest(ACTIONS); if (!el) return;
     e.stopImmediatePropagation(); e.preventDefault();
@@ -179,7 +196,14 @@
     else if (act === 'fmt') form.fmt = v;
     else if (act === 'bo') form.bo = Number(v);
     else if (act === 'wk') form.weeks = Number(v);
-    else if (act === 'book') {
+    else if (act === 'aon') autoForm.on = v === 'on';
+    else if (act === 'afmt') autoForm.fmt = v;
+    else if (act === 'abo') autoForm.bo = Number(v);
+    else if (act === 'awk') autoForm.perWeek = Number(v);
+    else if (act === 'asave') {
+      const r = await hubAct({ a: 'auto', on: autoForm.on, fmt: autoForm.fmt, bo: autoForm.bo, perWeek: autoForm.perWeek, maxFatigue: autoForm.maxFatigue === '' ? null : Number(autoForm.maxFatigue) });
+      if (r && r.ok) { S = r; autoForm.loaded = false; msg = { kind: 'good', text: tl('Auto organise saved.') }; render(); } else { msg = { kind: 'bad', text: (r && r.error) || tl('That is not possible.') }; await refresh(); }
+    } else if (act === 'book') {
       const r = await hubAct({ a: 'book', oppId: form.oppId, fmt: form.fmt, bo: form.bo, weeks: form.weeks });
       if (r && r.ok) { S = r; msg = { kind: 'good', text: tl('Booked for {date}.', { date: dateOf(r.scrim ? r.scrim.date : '') }) + (r.shifted ? ' ' + tl('The day you asked for was full, so it moved on.') : '') }; render(); } else { msg = { kind: 'bad', text: (r && r.error) || tl('That is not possible.') }; await refresh(); }
     } else if (act === 'cancel') {
@@ -193,6 +217,7 @@
     }
     show();
   }, true);
+  document.addEventListener('input', (e) => { if (e.target && e.target.id === 'ux-scrims-afat') autoForm.maxFatigue = e.target.value; });
   document.addEventListener('click', (e) => {
     if (!(e.target.closest && e.target.closest('[data-action="ft-close"]'))) return;
     try { const c = C(); if (c && c.fixtures.some((f) => f.scrimView)) c.fixtures = c.fixtures.filter((f) => !f.scrimView); } catch (x) { /* nothing to clean */ }

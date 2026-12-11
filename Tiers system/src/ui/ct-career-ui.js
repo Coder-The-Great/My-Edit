@@ -37,7 +37,7 @@
   }
   const stageNo = (e) => Math.min(e.at, Math.max(0, e.stages.length - 1));
   // what the game's screens are given
-  const stand = (e) => ({ id: e.id, ctEv: true, kind: 'custom', name: e.name, startDate: e.startDate, endDate: e.endDate, field: e.field, standings: e.standings, championId: e.championId, slots: [], groups: [],
+  const stand = (e) => ({ id: e.id, defId: e.defId, ctEv: true, kind: 'custom', name: e.name, startDate: e.startDate, endDate: e.endDate, field: e.field, standings: e.standings, championId: e.championId, slots: [], groups: [],
     stage: e.status !== 'live' ? e.status : ['single', 'double', 'hybrid'].includes((e.plan[e.at] || {}).type) ? 'playoffs' : 'groups' });
   const stands = () => thisSeason().map(stand);
   const inIt = (e) => (e.field || []).includes(C().userTeamId);

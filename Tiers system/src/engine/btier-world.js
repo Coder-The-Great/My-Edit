@@ -80,23 +80,6 @@ function withoutClaimed(full, data, teams, rosters) {
   return { ...full, regions: full.regions.map((r) => ({ ...r, teams: r.teams.filter((t) => !gone(t)) })) };
 }
 
-// A world from an older game version can list more players than a club has places for now: the last ones are left out.
-// Players the game would ignore anyway are not counted, so a squad it accepts stays as it is.
-function trimSquads(rules, world, ctx) {
-  if (!world || !world.rosters || typeof rules.baseIndex !== 'function') return world;
-  const year = rules.rosterYearOf(world);
-  const idx = rules.baseIndex((ctx.bases && ctx.bases[year]) || ctx.base, ctx.market);
-  const custom = new Set((Array.isArray(world.players) ? world.players : []).map((p) => 'c:' + (p && p.id)));
-  const known = (r) => custom.has(r) || (r.startsWith('r:') && idx.players.has(r.slice(2))) || (r.startsWith('f:') && idx.freeAgents.has(r.slice(2)));
-  const rosters = Object.fromEntries(Object.entries(world.rosters).map(([club, refs]) => {
-    const team = idx.teams.get(club);
-    if (!team || !Array.isArray(refs)) return [club, refs];
-    const places = (team.src.players || []).length, ok = refs.map(String).filter(known);
-    return [club, ok.length > places ? ok.slice(0, places) : refs];
-  }));
-  return { ...world, rosters };
-}
-
 function wrapWorld(worldRules, opts = {}) {
   const log = opts.log || (() => {});
   if (!worldRules || worldRules.__btierWorld || typeof worldRules.checkWorld !== 'function' || typeof worldRules.applyWorld !== 'function') return worldRules;
@@ -108,25 +91,72 @@ function wrapWorld(worldRules, opts = {}) {
       if (x.bases && typeof x.bases === 'object') out.bases = Object.fromEntries(Object.entries(x.bases).map(([y, d]) => [y, fn(d, ctx.bases[y])]));
       return out;
     };
-    let c = ctx, w = world;
+    let c = ctx, w = world && typeof world === 'object' ? world : {};
     try {
       if (ctx && ctx.base) {
         c = mapped(ctx, (d) => withB(d, opts.file));
-        w = trimSquads(worldRules, world, c);
       }
     } catch (e) { log('btier-world: checkWorld without Tier B: ' + e.stack); c = ctx; w = world; }
-    const out = check.call(this, w, c);
-    if (c === ctx || !out.errors.length) return out;
-    try {
-      return check.call(this, w, mapped(c, (full, data) => withoutClaimed(full, data, out.world.teams, w && w.rosters)));
-    } catch (e) { log('btier-world: mod clubs kept in the check: ' + e.stack); return out; }
+    const withoutRosters = { ...w, rosters: {} };
+    let out = check.call(this, withoutRosters, c);
+    if (c !== ctx && out.errors.length) {
+      try {
+        c = mapped(c, (full, data) => withoutClaimed(full, data, out.world.teams, w && w.rosters));
+        out = check.call(this, withoutRosters, c);
+      } catch (e) { log('btier-world: mod clubs kept in the check: ' + e.stack); }
+    }
+    const year = worldRules.rosterYearOf(w);
+    const idx = worldRules.baseIndex((c.bases && c.bases[year]) || c.base, c.market);
+    const made = new Set(out.world.players.map((p) => 'c:' + p.id));
+    const baseRef = (ref) => ref.startsWith('r:') ? idx.players.has(ref.slice(2)) : ref.startsWith('f:') && idx.freeAgents.has(ref.slice(2));
+    const known = (ref) => made.has(ref) || baseRef(ref);
+    const removed = new Set((Array.isArray(w.removedPlayers) ? w.removedPlayers : []).filter((r) => typeof r === 'string' && baseRef(r)));
+    const released = new Set((Array.isArray(w.releasedPlayers) ? w.releasedPlayers : []).filter((r) => typeof r === 'string' && r.startsWith('r:') && baseRef(r) && !removed.has(r)));
+    for (const [club, refs] of Object.entries(w.rosters || {})) {
+      if (!idx.teams.has(club) || !Array.isArray(refs)) continue;
+      const clean = refs.map(String).filter(known);
+      if (clean.length > 5) { out.errors.push(club + ': a squad can have at most 5 players.'); continue; }
+      if (clean.some((ref) => removed.has(ref))) { out.errors.push(club + ': a removed player is still in the squad.'); continue; }
+      const original = (idx.teams.get(club).src.players || []).map((p) => 'r:' + club + '|' + p.name);
+      if (clean.join('\n') !== original.join('\n')) out.world.rosters[club] = clean;
+    }
+    const placed = new Map();
+    for (const club of idx.order) {
+      const refs = worldRules.rosterOf(out.world, idx, club);
+      for (const ref of refs) {
+        if (removed.has(ref)) out.errors.push(club + ': a removed player is still in the squad.');
+        if (placed.has(ref)) out.errors.push('A player is in both ' + placed.get(ref) + ' and ' + club + '.');
+        else placed.set(ref, club);
+      }
+    }
+    if (removed.size) out.world.removedPlayers = [...removed];
+    if (released.size) out.world.releasedPlayers = [...released].filter((ref) => !placed.has(ref));
+    out.errors = [...new Set(out.errors)];
+    return out;
   };
   const apply = worldRules.applyWorld;
   worldRules.applyWorld = function applyWorldWithTierB(real, world) {
     if (!world || !real || !Array.isArray(real.regions)) return apply.apply(this, arguments);
     let withTierB;
     try { withTierB = withoutClaimed(withB(real, opts.file), real, world.teams, world.rosters); }catch (e) { log('btier-world: applyWorld without Tier B: ' + e.stack); return apply.apply(this, arguments); }
-    const out = apply.call(this, withTierB, world);
+    const out = apply.call(this, withTierB, world, arguments[2]);
+    const idx = worldRules.baseIndex(withTierB, arguments[2]);
+    const removed = new Set(world.removedPlayers || []);
+    const placed = new Set(Object.values(world.rosters || {}).flat());
+    for (const ref of world.releasedPlayers || []) {
+      if (removed.has(ref) || placed.has(ref)) continue;
+      const entry = idx.players.get(ref.slice(2));
+      if (!entry) continue;
+      const p = entry.rp;
+      (out.customFreeAgents = out.customFreeAgents || []).push({ ...p, custom: true, rating: p.baseStrength || entry.strength });
+    }
+    if (removed.size) {
+      out.worldRemovedNames = [...removed].map((ref) => {
+        const entry = ref.startsWith('r:') ? idx.players.get(ref.slice(2)) : idx.freeAgents.get(ref.slice(2));
+        return entry && (entry.rp ? entry.rp.name : entry.handle);
+      }).filter(Boolean);
+    }
+    out.worldRosterEdits = Object.keys(world.rosters || {}).map((name) => ((world.teams || {})[name] || {}).name || name);
     const b = out.regions.filter((r) => isB(r.id));
     out.regions = out.regions.filter((r) => !isB(r.id));
     out.__extraA = true; // the extra Tier A clubs are already in (edited); the engine must not add the shipped ones again

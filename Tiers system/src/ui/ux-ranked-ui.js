@@ -12,11 +12,15 @@
   function draw() {
     const c = C(), list = players();
     if (!list.some((p) => p.id === selected)) selected = list.length ? list[0].id : null;
+    const player = list.find((p) => p.id === selected);
+    const fitness = player && player.uxFitness;
+    const restDays = fitness ? Math.max(0, Math.floor((Date.parse(c.currentDate + 'T12:00:00Z') - Date.parse(fitness.date + 'T12:00:00Z')) / 86400000) - 1) : 0;
+    const fatigue = fitness ? Math.max(0, fitness.fatigue - restDays * 25) : 0;
     const mmr = selected == null ? null : R.rating(c, selected, format);
     const data = c.uxRanked || {}, pending = data.pending, fx = data.fixture;
     if (!draft || draftId !== selected) {
       const saved = (data.auto || {})[selected] || {};
-      draft = { games: String(saved.games || 0), formats: (saved.formats || []).slice() };
+      draft = { games: String(saved.games || 0), formats: (saved.formats || []).slice(), maxFatigue: saved.maxFatigue == null ? '' : String(saved.maxFatigue) };
       draftId = selected;
     }
     const match = (data.history || []).slice(-1)[0];
@@ -30,11 +34,12 @@
     }).join('') + (data.worldErrors || []).map((error) => '<p role="status">' + h(tl(error)) + '</p>').join('');
     const automatic = '<hr><h3>' + h(tl('Auto-queue while simulating')) + '</h3><p>' + h(tl('Games per player per day, shared across the selected playlists. Set to 0 to turn off. When multiple playlists are selected, 3v3 is played 60% less often than each other playlist.')) + '</p>' +
       '<p>' + h(tl('Ranked MMR resets every January, April, July and October. A small bonus per match offsets reset losses; displayed MMR is rounded.')) + (data.lastReset ? ' ' + h(tl('Last reset')) + ': ' + h(data.lastReset) + '.' : '') + '</p>' +
-      '<p>' + h(tl('Other active players target 5–100 games each in 1v1 and 2v2, and 2–40 in 3v3 per simulated day when enough regional players are available.')) + '</p>' +
+      '<p>' + h(tl('Other players take ranked rest days when tired. Matches improve players gradually but increase fatigue; match-free days restore fitness.')) + '</p>' +
       '<label for="ranked-games">' + h(tl('Games per day')) + '</label> <input id="ranked-games" type="number" min="0" max="' + R.MAX_DAILY + '" step="1" value="' + h(draft.games) + '">' +
+      '<br><label for="ranked-fatigue">' + h(tl('Keep fatigue at or below (blank = no limit)')) + '</label> <input id="ranked-fatigue" type="number" min="0" max="100" step="1" value="' + h(draft.maxFatigue) + '">' +
       '<div class="btnrow">' + R.FORMATS.map((f) => '<button type="button" class="btn ' + (draft.formats.includes(f) ? 'primary' : 'ghost') + '" data-ranked="auto-format" data-format="' + f + '" aria-pressed="' + draft.formats.includes(f) + '">' + f + '</button>').join('') + '</div>' +
-      '<button type="button" class="btn ghost" data-ranked="auto"' + (busy || selected == null ? ' disabled' : '') + '>' + h(tl('Save auto-queue')) + '</button>' + warnings;
-    const controls = '<p>' + (mmr == null ? h(tl('No active player available.')) : h(tl(R.rank(mmr, format))) + ' · ' + mmr + ' MMR') + '</p>' +
+      '<button type="button" class="btn ghost" data-ranked="auto"' + (busy || selected == null ? ' disabled' : '') + '>' + h(tl('Save auto-queue')) + '</button>' + (c.mode !== 'player' ? ' <button type="button" class="btn ghost" data-ranked="auto-squad"' + (busy || selected == null ? ' disabled' : '') + '>' + h(tl('Save for whole squad')) + '</button>' : '') + warnings;
+    const controls = '<p>' + (mmr == null ? h(tl('No active player available.')) : h(tl(R.rank(mmr, format))) + ' · ' + mmr + ' MMR · ' + h(tl('Fatigue')) + ': ' + Math.round(fatigue) + '/100') + '</p>' +
       (pending && fx ? '<p><b>' + h(tl('Ready to play')) + ' · ' + h(pending.format) + '</b><br>' + pending.sides.map((ids) => ids.map((id) => { const p = (c.players || []).find((x) => x.id === id); return h(p ? p.name : '?'); }).join(', ')).join('<br>' + h(tl('vs')) + ' ') + '</p>' +
         '<div class="btnrow"><button type="button" class="btn primary" data-action="launch-match" data-id="' + fx.id + '">' + h(tl('Play match')) + '</button><button type="button" class="btn ghost" data-ranked="cancel"' + (busy ? ' disabled' : '') + '>' + h(tl('Cancel queue')) + '</button></div>' :
         '<div class="btnrow"><button type="button" class="btn primary" data-ranked="prepare"' + (busy || selected == null ? ' disabled' : '') + '>' + h(tl('Queue to play')) + '</button><button type="button" class="btn ghost" data-ranked="queue"' + (busy || selected == null ? ' disabled' : '') + '>' + h(tl('Simulate match')) + '</button></div>') +
@@ -58,6 +63,7 @@
   });
   document.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'ranked-games' && draft) draft.games = e.target.value;
+    if (e.target && e.target.id === 'ranked-fatigue' && draft) draft.maxFatigue = e.target.value;
   });
   document.addEventListener('click', async (e) => {
     const b = e.target.closest && e.target.closest('[data-ranked]');
@@ -82,11 +88,11 @@
       if (index >= 0) draft.formats.splice(index, 1); else draft.formats.push(f);
       draw(); return;
     }
-    if (!['queue', 'prepare', 'cancel', 'auto'].includes(b.dataset.ranked) || busy) return;
+    if (!['queue', 'prepare', 'cancel', 'auto', 'auto-squad'].includes(b.dataset.ranked) || busy) return;
     busy = true; message = ''; draw();
     try {
-      const r = await window.hub.placeBet({ kind: 'uxrank:' + JSON.stringify({ a: b.dataset.ranked, format, playerId: selected, games: draft.games === '' ? -1 : Number(draft.games), formats: draft.formats }), ref: 0, teamId: 0, stake: 0 });
-      if (r && r.ok && r.career) { S = r; if (b.dataset.ranked === 'auto') message = tl('Auto-queue saved.'); render(); } // eslint-disable-line no-global-assign
+      const r = await window.hub.placeBet({ kind: 'uxrank:' + JSON.stringify({ a: b.dataset.ranked, format, playerId: selected, games: draft.games === '' ? -1 : Number(draft.games), formats: draft.formats, maxFatigue: draft.maxFatigue === '' ? null : Number(draft.maxFatigue) }), ref: 0, teamId: 0, stake: 0 });
+      if (r && r.ok && r.career) { S = r; if (b.dataset.ranked === 'auto' || b.dataset.ranked === 'auto-squad') message = tl('Auto-queue saved.'); render(); } // eslint-disable-line no-global-assign
       else message = (r && r.error) || tl('The ranked match could not be played.');
     } catch (err) {
       console.error(err);

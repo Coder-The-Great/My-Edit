@@ -124,7 +124,7 @@ function createReserve(engine, opts = {}) {
     const R = home(state) && home(state).reserve;
     if (!R || R.lastMid === state.season || typeof engine.transferWindow !== 'function') return;
     const w = engine.transferWindow(state);
-    if (!w || !w.open || w.kind !== 'mid-season') return;
+    if (!w || !w.open || (w.kind !== 'mid-season' && !String(w.kind).startsWith('custom-'))) return;
     R.lastMid = state.season;
     const names = new Set(state.players.map((p) => nameOk(p.name)));
     for (const r of regionsOf(state)) {

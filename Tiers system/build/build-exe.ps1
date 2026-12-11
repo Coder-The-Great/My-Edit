@@ -14,6 +14,7 @@ Copy-Item "$root\launcher\start.js" "$stage\launcher\"
 Copy-Item "$root\src\engine\*" "$stage\src\engine\"
 Copy-Item "$root\src\ui\*.js" "$stage\src\ui\"
 Copy-Item "$root\src\injector\inproc.js" "$stage\src\injector\"
+Copy-Item "$root\src\injector\transfer-hook.js" "$stage\src\injector\"
 Copy-Item "$root\src\teams_logos" "$stage\src\teams_logos" -Recurse
 Copy-Item "$root\src\champions" "$stage\src\champions" -Recurse
 Copy-Item "$root\version.json" "$stage\"

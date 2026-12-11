@@ -58,15 +58,7 @@ function buy(st, rand, buyerHome, wantTier) {
   const p = res.player;
   assert.strictEqual(p.teamId, st.userTeamId);
   assert.ok(engine.teamById(st, st.userTeamId).playerIds.includes(p.id));
-  // training (the bought Tier B player is trainable and gains rating through the game's own system)
-  assert.ok(engine.trainableIds(st).includes(p.id), 'Tier B player is trainable');
-  assert.ok(engine.setTrainingSlot(st, 0, p.id, rand).ok !== false);
-  const before = p.ratingExact == null ? p.rating : p.ratingExact;
-  let ran = 0; let tr;
-  for (let i = 0; i < 40 && ran < 6; i++) { day(st, rand, 1); if (engine.trainingReady(st)) { tr = engine.runTraining(st, rand); if (tr && tr.ok !== false) ran++; } }
-  const after = p.ratingExact == null ? p.rating : p.ratingExact;
-  console.log('   training sessions', ran, 'rating', before.toFixed(2), '->', after.toFixed(2));
-  assert.ok(ran >= 1, 'training ran for a Tier B player');
+  assert.strictEqual(engine.runTraining(st, rand).ok, false, 'standard training is replaced by match development');
   // scouting a different Tier B player
   const other = st.players.find((q) => !q.retired && q.teamId >= 0 && q.id !== p.id && isB(st, q) && q.teamId !== st.userTeamId);
   const sc = engine.startScouting(st, other.id, rand);

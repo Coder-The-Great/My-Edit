@@ -7,6 +7,7 @@
 // The UI talks to it through placeBet kind 'uxs:<json>' (same channel as the club systems).
 const { hash } = require('./ux-persona');
 const simcal = require('./ux-simcal');
+const development = require('./ux-development');
 
 const addDays = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -17,7 +18,6 @@ const SIZE = { '3v3': 3, '2v2': 2, '1v1': 1 };
 const BASE_GOALS = { '3v3': 2.1, '2v2': 2.3, '1v1': 2.5 }; // goals per game for an even match
 const BEST_OF = [1, 3, 5, 7], WEEKS = [1, 2, 3];
 const MAX_MONTH = 5, MAX_DAY = 2, HORIZON = 60, HISTORY_MAX = 300;
-const BOOST = 0.06; // rating points per scrim before scaling (opponent strength, series length); ~0.3 a month at the cap
 
 const ensure = (s) => s.uxScrims || (s.uxScrims = { v: 1, list: [], history: [] });
 const monthOf = (d) => d.slice(0, 7);
@@ -70,6 +70,7 @@ function install(engine, ev, opts = {}) {
       mine = club.fmtLineup(s, sc.fmt);
       theirs = fit(s, opp).sort((a, b) => club.soloScore(b) - club.soloScore(a) || a.id - b.id).slice(0, n).map((p) => p.id);
     }
+    if (s.mode === 'player' && fit(s, me).some((p) => p.id === s.userPlayerId) && !mine.includes(s.userPlayerId)) mine.splice(n - 1, 1, s.userPlayerId);
     return { me, opp, mine, theirs };
   }
   const strength = (s, ids, n) => { const ps = ids.map((id) => player(s, id)).filter(Boolean); return ps.length ? ps.reduce((x, p) => x + engine.matchRating(p) + (n < 3 ? club.mech(p) : 0), 0) / ps.length - (3 - ps.length) * 8 : 50; };
@@ -124,10 +125,6 @@ function install(engine, ev, opts = {}) {
     bestOf: sc.bo, games: [], homeWins: 0, awayWins: 0, homeGoals: 0, awayGoals: 0, scorerIds: [], assistIds: [], mvpId: -1 });
 
   // ---------- result ----------
-  function gainFor(s, sc, mineIds, theirIds) {
-    const diff = strength(s, theirIds, 3) - strength(s, mineIds, 3);
-    return BOOST * clamp(1 + diff / 12, 0.5, 1.6) * (0.75 + 0.05 * sc.bo);
-  }
   function finalize(s, sc, fx) {
     if (sc.status === 'done') return;
     const { me, opp } = { me: user(s), opp: team(s, sc.oppId) };
@@ -135,16 +132,10 @@ function install(engine, ev, opts = {}) {
     let mine = [...new Set(lines.map((l) => l.id))].filter((id) => { const p = player(s, id); return p && p.teamId === me.id; });
     const theirs = [...new Set((fx.games || []).flatMap((g) => (g.awayLines || []).map((l) => l.id)))];
     if (!mine.length) mine = sc.fmt === '3v3' ? engine.userLineup(s).slice(0, 3) : club.fmtLineup(s, sc.fmt);
-    const gain = gainFor(s, sc, mine, theirs), moved = [];
     for (const id of mine) {
       const p = player(s, id); if (!p || p.retired) continue;
       p.form = clamp((p.form || 0) + (won ? 1 : -1), -5, 5);
       p.morale = clamp(Math.round(((p.morale == null ? 70 : p.morale) + (won ? 1 : -0.3)) * 10) / 10, 0, 100);
-      const cap = typeof p.potential === 'number' ? p.potential : 99;
-      if (p.isUser || p.rating >= cap) continue; // the user's own player keeps the game's rules; nobody trains past potential
-      const base = p.ratingExact != null ? p.ratingExact : p.rating, next = Math.min(cap, base + gain);
-      p.ratingExact = Math.round(next * 1000) / 1000; const was = p.rating; p.rating = Math.floor(p.ratingExact + 1e-9);
-      moved.push(p.name + (p.rating > was ? ' (+1 rating)' : ''));
     }
     const a = fx.homeWins, b = fx.awayWins, score = a + '–' + b;
     sc.status = 'done'; sc.result = { a, b, won }; sc.fxId = fx.id;
@@ -153,7 +144,7 @@ function install(engine, ev, opts = {}) {
       fx: JSON.parse(JSON.stringify({ id: fx.id, homeId: fx.homeId, awayId: fx.awayId, date: fx.date || sc.date, bestOf: sc.bo, games: fx.games, homeWins: fx.homeWins, awayWins: fx.awayWins, homeGoals: fx.homeGoals, awayGoals: fx.awayGoals, scorerIds: fx.scorerIds, assistIds: fx.assistIds, mvpId: fx.mvpId, overtime: !!fx.overtime, played: true })) });
     if (u.history.length > HISTORY_MAX) u.history.splice(0, u.history.length - HISTORY_MAX);
     const head = won ? me.name + ' beat ' + opp.name + ' ' + score + ' in a scrim' : opp.name + ' beat ' + me.name + ' ' + score + ' in a scrim';
-    note(s, 'Scrim: ' + (won ? 'win' : 'loss') + ' ' + score + ' vs ' + opp.name, sc.fmt + ', best of ' + sc.bo + '. ' + (won ? 'A good session.' : 'Back to the drawing board.') + (moved.length ? '\nWorked on by: ' + moved.join(', ') + '.' : ''));
+    note(s, 'Scrim: ' + (won ? 'win' : 'loss') + ' ' + score + ' vs ' + opp.name, sc.fmt + ', best of ' + sc.bo + '. ' + (won ? 'A good session.' : 'Back to the drawing board.'));
     if (typeof engine.pushNews === 'function') safe('news', () => engine.pushNews(s, mkRand(hash('scrimnews:' + sc.id)), { category: 'club', headline: head, body: sc.fmt + ' scrim, best of ' + sc.bo + ', ' + score + '.' }));
   }
 
@@ -178,6 +169,7 @@ function install(engine, ev, opts = {}) {
     if (!SIZE[a.fmt]) return { ok: false, error: 'Pick 3v3, 2v2 or 1v1.' };
     if (!BEST_OF.includes(Number(a.bo))) return { ok: false, error: 'Pick BO1, BO3, BO5 or BO7.' };
     if (!WEEKS.includes(Number(a.weeks))) return { ok: false, error: 'Pick 1, 2 or 3 weeks.' };
+    if (s.mode === 'player' && !fit(s, me).some((p) => p.id === s.userPlayerId)) return { ok: false, error: 'Your player is unavailable for this scrim.' };
     const n = SIZE[a.fmt];
     if ((n === 3 ? fit(s, me).length : club.fmtLineup(s, a.fmt).length) < n) return { ok: false, error: 'You do not have enough fit players for a ' + a.fmt + '.' };
     const iv = eventIntervals(s), mine = otherUserDays(s), asked = addDays(s.currentDate, 7 * Number(a.weeks));
@@ -202,6 +194,38 @@ function install(engine, ev, opts = {}) {
     drop(s, sc); sc.status = 'cancelled'; return { ok: true };
   }
 
+  // ---------- auto organise ----------
+  function tooTired(s, sc, limit) {
+    const load = development.LOAD.scrim * ((sc.bo + 1) >> 1);
+    return sides(s, sc).mine.some((id) => { const p = player(s, id); return p && development.fatigue(p, s.currentDate) + load > limit; });
+  }
+  // Books a scrim whenever the newest one is less than a spacing short of a week out, so perWeek scrims a week stay lined up.
+  function autoPlan(s, u) {
+    const a = u.auto, cur = s.currentDate;
+    if (!a || !a.on || a.lastDay === cur) return;
+    a.lastDay = cur; a.error = '';
+    const spacing = Math.ceil(7 / a.perWeek), last = u.list.filter((x) => x.status === 'scheduled').reduce((m, x) => (x.date > m ? x.date : m), '');
+    if (last && last > addDays(cur, 7 - spacing)) return;
+    const me = user(s); if (!me) return;
+    const mine = topAvg(s, me), opps = (s.teams || []).filter((t) => !t.nation && t.region === me.region && t.id !== me.id).sort((x, y) => Math.abs(topAvg(s, x) - mine) - Math.abs(topAvg(s, y) - mine) || x.id - y.id).slice(0, 5);
+    if (!opps.length) { a.error = 'No club of your region is available for scrims.'; return; }
+    const start = (a.n || 0) % opps.length; a.n = (a.n || 0) + 1;
+    for (let i = 0; i < opps.length; i++) {
+      const r = book(s, { oppId: opps[(start + i) % opps.length].id, fmt: a.fmt, bo: a.bo, weeks: 1 });
+      if (r.ok) { r.scrim.auto = true; return; }
+      if (!r.declined) { a.error = r.error; return; }
+    }
+    a.error = 'Every club asked declined the scrim; trying again tomorrow.';
+  }
+  function setAutoScrims(s, a) {
+    if (!SIZE[a.fmt]) return { ok: false, error: 'Pick 3v3, 2v2 or 1v1.' };
+    if (!BEST_OF.includes(Number(a.bo))) return { ok: false, error: 'Pick BO1, BO3, BO5 or BO7.' };
+    if (![1, 2, 3].includes(Number(a.perWeek))) return { ok: false, error: 'Pick 1, 2 or 3 scrims a week.' };
+    if (a.maxFatigue != null && (!Number.isInteger(a.maxFatigue) || a.maxFatigue < 0 || a.maxFatigue > 100)) return { ok: false, error: 'Choose a fatigue limit between 0 and 100.' };
+    ensure(s).auto = { on: !!a.on, fmt: a.fmt, bo: Number(a.bo), perWeek: Number(a.perWeek), maxFatigue: a.maxFatigue == null ? null : a.maxFatigue, n: 0, lastDay: '', error: '' };
+    return { ok: true };
+  }
+
   // ---------- daily tick ----------
   function tick(s) {
     if (!s || !s.teams || !s.fixtures || !s.inbox) return;
@@ -211,9 +235,11 @@ function install(engine, ev, opts = {}) {
       if (fx && fx.played) { safe('finalize', () => finalize(s, sc, fx)); continue; }
       if (!opp || sc.date > cur && iv.some(([a, b]) => sc.date >= a && sc.date <= b)) { drop(s, sc); sc.status = 'cancelled'; note(s, 'Scrim cancelled', (opp ? opp.name : 'The opponent') + ' scrim on ' + sc.date + ' clashes with a tournament.'); continue; }
       // every format gets a real fixture the day before: play it or simulate it
+      if (!fx && sc.auto && u.auto && u.auto.maxFatigue != null && sc.date <= addDays(cur, 1) && sc.date >= cur && tooTired(s, sc, u.auto.maxFatigue)) { sc.status = 'cancelled'; note(s, 'Scrim called off', 'The ' + sc.fmt + ' scrim vs ' + opp.name + ' on ' + sc.date + ' would push the squad past your fatigue limit of ' + u.auto.maxFatigue + '. Auto scrims will book another.'); continue; }
       if (!fx && sc.date <= addDays(cur, 1) && sc.date >= cur) safe('fixture', () => makeFixture(s, sc));
       else if (sc.date < cur) safe('overdue', () => simulate(s, sc, fx || null)); // the day passed without the user playing it
     }
+    safe('auto', () => autoPlan(s, u));
     // fixtures of finished / cancelled scrims leave the game's list; the history keeps the full copy
     const keep = addDays(cur, -2); s.fixtures = s.fixtures.filter((f) => !f.scrimId || (f.played && f.date >= keep) || (u.list.find((x) => x.id === f.scrimId) || {}).status === 'scheduled'); // a played one stays 2 days: the result screen reads it
   }
@@ -224,6 +250,7 @@ function install(engine, ev, opts = {}) {
     switch (a.a) {
       case 'book': return book(s, a);
       case 'cancel': return cancel(s, Number(a.id));
+      case 'auto': return setAutoScrims(s, a);
       default: return { ok: false, error: 'Unknown action.' };
     }
   }
@@ -233,7 +260,7 @@ function install(engine, ev, opts = {}) {
   engine.advance = function advanceWithScrims(s, rand, mode) {
     // The game's own "advance to next match" skips many days in one call, past a scrim whose fixture only appears the day before.
     // With a scrim booked, step day by day (as the Tier B wrapper does) so the fixture exists in time and the advance stops on it.
-    if (s && s.uxScrims && mode && mode !== 'day' && s.uxScrims.list.some((x) => x.status === 'scheduled')) {
+    if (s && s.uxScrims && mode && mode !== 'day' && (s.uxScrims.list.some((x) => x.status === 'scheduled') || (s.uxScrims.auto && s.uxScrims.auto.on))) {
       safe('tick', () => tick(s));
       let r = { stopped: 'day' };
       for (let i = 0; i < 200 && r.stopped === 'day'; i++) { r = advance.call(this, s, rand, 'day'); safe('tick', () => tick(s)); }
@@ -280,7 +307,11 @@ function install(engine, ev, opts = {}) {
     if (fx.ctFormat && fx.sq) return t.id === fx.homeId ? fx.sq.home : t.id === fx.awayId ? fx.sq.away : null;
     if (fx.showId != null && fx.sq) return t.id === s.userTeamId ? fx.sq.mine : fx.sq.opp;
     const f = smallFmt(fx); if (!f) return null;
-    return t.id === s.userTeamId ? club.fmtLineup(s, f) : fit(s, t).sort((a, b) => club.soloScore(b) - club.soloScore(a) || a.id - b.id).slice(0, SIZE[f]).map((p) => p.id);
+    if (t.id === s.userTeamId) {
+      const sc = ensure(s).list.find((item) => item.id === fx.scrimId);
+      return sc ? sides(s, sc).mine : club.fmtLineup(s, f);
+    }
+    return fit(s, t).sort((a, b) => club.soloScore(b) - club.soloScore(a) || a.id - b.id).slice(0, SIZE[f]).map((p) => p.id);
   };
   const sideLineup = engine.sideLineup, lineupFor = engine.lineupFor;
   if (typeof sideLineup === 'function') engine.sideLineup = function sideLineupWithScrims(s, fx) { return squadFor(s, user(s), fx) || sideLineup.apply(this, arguments); };
@@ -339,7 +370,7 @@ function install(engine, ev, opts = {}) {
   };
   const gen = engine.generateLeague;
   engine.generateLeague = function generateLeagueWithScrims() { const st = gen.apply(this, arguments); safe('init', () => ensure(st)); return st; };
-  engine.uxScrims = { ensure, book, cancel, tick, rpc, simulate, finalize, tournamentSquads };
+  engine.uxScrims = { ensure, book, setAutoScrims, cancel, tick, rpc, simulate, finalize, tournamentSquads };
   log('ux-scrims installed');
   return engine.uxScrims;
 }

@@ -64,6 +64,7 @@ function install(engine, apiFor, log = () => {}) {
   const placeBet = engine.placeBet;
   engine.placeBet = function playerBet(s, kind) {
     if (!isPlayer(s) || typeof kind !== 'string') return placeBet.apply(this, arguments);
+    if (kind.indexOf('uxs:') === 0) return placeBet.apply(this, arguments);
     if (kind.indexOf('uxc:') === 0) {
       // of the mod's own commands only the inbox one is a player's; the rest are the manager's
       return kind.indexOf('uxc:{"a":"inboxonly"') === 0 ? placeBet.apply(this, arguments) : { ok: false, error: 'That is the manager\'s job.' };

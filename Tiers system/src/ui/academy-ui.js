@@ -38,7 +38,8 @@
   const origTile = trainingTileHtml;
   // eslint-disable-next-line no-global-assign
   trainingTileHtml = function () {
-    const base = origTile.apply(this, arguments);
+    const base = tileHtml({ title: tl('Practice'), desc: tl('Improve through ranked matches, scrims and tournaments'), icon: '&#9876;', action: 'ux-scrims-open', cls: 'tall' });
+    if (typeof isPlayerMode === 'function' && isPlayerMode()) return '<div class="acad-row">' + origTile.apply(this, arguments) + base + '</div>';
     const s = status();
     if (s === 'hidden') return base;
     const tile = tileHtml({ title: tl('Academy'), desc: tl(LABEL[s]), icon: '&#9733;', action: 'academy-open', cls: 'tall' });
